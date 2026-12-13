@@ -1,0 +1,16 @@
+{
+  "name": "Dark Timeline Explorer",
+  "short_name": "Timeline",
+  "display": "standalone",
+  "start_url": "./",
+  "background_color": "#0c1113",
+  "theme_color": "#101719",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "scope": "./"
+}
