@@ -11,30 +11,7 @@ import type { Item, Illustration } from "../../packages/schema/index.ts";
 import { episodeCode } from "../../packages/temporal-engine/episodes.ts";
 import "./gallery.css";
 
-export const GuideContext = createContext<{
-	enabled: boolean;
-	toggle: (enabled: boolean) => void;
-} | null>(null);
-export function GuideToggle() {
-	const guide = useContext(GuideContext);
-	if (!guide) return null;
-	return (
-		<label className="guide-toggle">
-			<input
-				type="checkbox"
-				checked={guide.enabled}
-				onChange={(event) => guide.toggle(event.target.checked)}
-			/>
-			<span>
-				Show Netflix photos
-				<small>
-					For this tab only. Loading photos shares your IP address with
-					dark.netflix.io.
-				</small>
-			</span>
-		</label>
-	);
-}
+export const GuideContext = createContext(false);
 
 function Reference({
 	picture,
@@ -45,7 +22,7 @@ function Reference({
 	alt?: string;
 	thumbnail?: boolean;
 }) {
-	const enabled = useContext(GuideContext)?.enabled;
+	const enabled = useContext(GuideContext);
 	const guide = enabled ? picture.guide : undefined;
 	return (
 		<Picture
@@ -156,7 +133,6 @@ function PictureViewer({
 	useEffect(() => {
 		dialog.current?.showModal();
 	}, []);
-	const pictures = item.illustrations;
 	const picture = appearance(item, year);
 	if (!picture) return null;
 	return createPortal(
@@ -179,7 +155,6 @@ function PictureViewer({
 			</h2>
 			<Reference picture={picture} alt={caption(item, picture)} />
 			<Years item={item} year={picture.year} choose={choose} />
-			{pictures?.some((p) => p.guide) && <GuideToggle />}
 		</dialog>,
 		document.body,
 	);
@@ -328,7 +303,6 @@ export function Gallery({ items, episode, active, year, open }: Props) {
 					</select>
 				)}
 			</div>
-			<GuideToggle />
 			<p className="gallery-note">
 				{visible.length} references ·{" "}
 				{visible.filter(({ picture }) => picture.guide).length} with photos

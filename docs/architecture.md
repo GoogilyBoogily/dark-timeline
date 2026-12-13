@@ -20,6 +20,8 @@ Each snapshot embeds its available illustrations as data URLs. This duplicates b
 
 ## Online photo references
 
+Photos default on. The viewer checks a path-scoped local opt-out before rendering. An unreadable or invalid value selects illustrations. The photo choice survives progress changes, syncs across tabs and stays out of settings imports and exports. If saving fails, the current tab keeps the choice until reload and shows a warning.
+
 The optional `guide` entry contains an opaque asset code, a separate reveal episode and the number of panels in the source image. The compiler omits the entry until both boundaries are met. The viewer builds URLs only on the pinned guide path and suppresses referrers. Each external image falls back to the embedded illustration if loading fails.
 
 Review the entire source before adding a mapping. Check its character, period and any incidental disclosures. Only use split photos with the target on the right. The browser receives all panels, so gate the entire photo by the latest disclosure. Reject filenames containing combined character codes. Recheck these mappings whenever the guide version changes.

@@ -7,6 +7,18 @@ import {
 export const base = new URL(import.meta.env.BASE_URL, document.baseURI);
 const suffix = base.pathname === "/" ? "" : `:${base.pathname}`;
 export const key = `dt-preferences${suffix}`;
+export const photoKey = `dt-photos${suffix}`;
+export function photosEnabled() {
+	try {
+		const value = localStorage.getItem(photoKey);
+		if (value === null) return true;
+		if (value !== "off")
+			console.warn("Invalid photo preference. Using local illustrations.");
+	} catch {
+		console.warn("Photo preference unavailable. Using local illustrations.");
+	}
+	return false;
+}
 export const initial: Settings = {
 	boundary: 0,
 	compressed: true,

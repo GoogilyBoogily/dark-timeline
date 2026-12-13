@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./browser.ts";
 
 test("project path isolates the offline shell, settings and rollback", async ({
 	page,
@@ -177,6 +177,9 @@ test("illustrations decode locally and the selected appearance follows the inspe
 	await page.goto("/");
 	const gallery = page.getByRole("button", { name: "Gallery", exact: true });
 	await expect(gallery).toHaveCount(0);
+	await page.getByText("Preferences").click();
+	await page.getByLabel(/Show Netflix photos/).uncheck();
+	await page.getByText("Preferences").click();
 	const progress = page.getByLabel("Last completed");
 	await progress.selectOption("13");
 	await gallery.click();
@@ -224,7 +227,7 @@ test("illustrations decode locally and the selected appearance follows the inspe
 	await expect(cards.filter({ hasText: /Claudia/ })).toHaveCount(1);
 });
 
-test("online references require opt-in, fail back locally and reset at zero", async ({
+test("photos default on, fall back locally and retain opt-out across reload and rollback", async ({
 	page,
 }) => {
 	const requests: string[] = [];
@@ -238,14 +241,15 @@ test("online references require opt-in, fail back locally and reset at zero", as
 	await page.goto("/");
 	const progress = page.getByLabel("Last completed");
 	const gallery = page.getByRole("button", { name: "Gallery", exact: true });
-	const toggle = page
-		.locator("article")
-		.getByRole("checkbox", { name: /Show Netflix photos/ });
+	const toggle = page.getByLabel(/Show Netflix photos/);
+	const menu = page.getByText("Preferences", { exact: true });
+	await menu.click();
+	await expect(toggle).toBeChecked();
+	expect(requests).toEqual([]);
+	await menu.click();
 	await progress.selectOption("13");
 	await gallery.click();
-	await expect(toggle).not.toBeChecked();
-	expect(requests).toEqual([]);
-	await toggle.check();
+	await expect(page.locator("article .guide-toggle")).toHaveCount(0);
 	const first = page.locator(".gallery button").first();
 	await expect(first).toContainText("Photo unavailable");
 	await expect(first.locator("img")).toHaveAttribute(
@@ -254,10 +258,23 @@ test("online references require opt-in, fail back locally and reset at zero", as
 	);
 	expect(requests.length).toBeGreaterThan(0);
 	expect(referrers).toEqual([]);
+	await menu.click();
+	await toggle.uncheck();
+	await menu.click();
+	await expect(page.locator('.gallery img[src^="https"]')).toHaveCount(0);
+	await page.reload();
+	await expect(progress).toHaveValue("0");
+	requests.length = 0;
+	await progress.selectOption("13");
+	await gallery.click();
+	await expect(first).toBeVisible();
+	await expect(page.locator('.gallery img[src^="https"]')).toHaveCount(0);
+	expect(requests).toEqual([]);
 	await progress.selectOption("0");
 	await expect(page.getByRole("heading")).toContainText("leave off");
 	await progress.selectOption("1");
 	await gallery.click();
+	await menu.click();
 	await expect(toggle).not.toBeChecked();
 	await expect(page.locator('.gallery img[src^="https"]')).toHaveCount(0);
 });
@@ -267,6 +284,9 @@ test("picture viewer preserves the event and opens people, objects and places", 
 }) => {
 	await page.goto("/");
 	await page.getByLabel("Last completed").selectOption("13");
+	await page.getByText("Preferences").click();
+	await page.getByLabel(/Show Netflix photos/).uncheck();
+	await page.getByText("Preferences").click();
 	await page.locator("[data-event]").first().click();
 	const dialog = page.getByRole("dialog");
 	const link = page.locator(".event-pictures button").first();
@@ -284,7 +304,8 @@ test("picture viewer preserves the event and opens people, objects and places", 
 	for (const view of ["Family", "Objects", "Places"]) {
 		await page.getByRole("button", { name: view, exact: true }).click();
 		const record = page.locator("article .records button:has(img)").first();
-		const label = (await record.innerText()).trim();
+		const label = (await record.textContent())?.trim();
+		if (!label) throw Error("Missing record label");
 		await record.click();
 		const picture = page.locator(".enlarge");
 		await expect(picture).toBeInViewport();
@@ -319,6 +340,11 @@ test("journey portraits follow the selected year on a phone", async ({
 	expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
 		true,
 	);
+	await expect(dialog.locator(".guide-toggle")).toHaveCount(0);
+	await expect(dialog.locator("img")).toHaveAttribute(
+		"src",
+		/^https:\/\/dark\.netflix\.io\//,
+	);
 	const src = await dialog.locator("img").getAttribute("src");
 	await page.keyboard.press("Escape");
 	await expect(page.locator(".enlarge img")).toHaveAttribute(
@@ -335,4 +361,54 @@ test("journey portraits follow the selected year on a phone", async ({
 	await page.locator("h3 .picture-link").click();
 	await expect(dialog.locator("img")).toHaveAttribute("alt", "Claudia · 1986");
 	await expect(dialog.locator(".age-options")).toHaveCount(0);
+});
+
+test("photo preference survives reload with progress saved and fails closed without readable storage", async ({
+	page,
+}) => {
+	const external: string[] = [];
+	page.on("request", (req) => {
+		if (req.url().startsWith("https://dark.netflix.io/"))
+			external.push(req.url());
+	});
+	await page.goto("/");
+	const menu = page.getByText("Preferences", { exact: true });
+	const photos = page.getByLabel(/Show Netflix photos/);
+	await menu.click();
+	await photos.uncheck();
+	await page.getByLabel("Remember on this device").check();
+	await menu.click();
+	await page.getByLabel("Last completed").selectOption("13");
+	await page.reload();
+	await expect(page.getByLabel("Last completed")).toHaveValue("13");
+	const gallery = page.getByRole("button", { name: "Gallery", exact: true });
+	await gallery.click();
+	await expect(page.locator(".gallery img").first()).toHaveAttribute(
+		"src",
+		/^data:image/,
+	);
+	expect(external).toEqual([]);
+	await menu.click();
+	await photos.check();
+	await menu.click();
+	await expect(
+		page.locator('.gallery img[src^="https"]').first(),
+	).toBeVisible();
+	await page.reload();
+	await gallery.click();
+	await expect(
+		page.locator('.gallery img[src^="https"]').first(),
+	).toBeVisible();
+	await page.addInitScript(() => {
+		Object.defineProperty(window, "localStorage", {
+			get() {
+				throw new Error("blocked");
+			},
+		});
+	});
+	await page.reload();
+	await menu.click();
+	await expect(photos).not.toBeChecked();
+	await photos.check();
+	await expect(page.getByText(/Could not save photo preference/)).toBeVisible();
 });

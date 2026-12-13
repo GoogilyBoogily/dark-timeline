@@ -8,6 +8,6 @@ The compiler excludes general media records and their connections. The separate 
 
 ## Optional online photos
 
-The viewer links directly to image files hosted by [Netflix’s Dark guide](https://dark.netflix.io/en) after the viewer opts in. Netflix and the respective rights holders retain their rights. No third-party image files are in the repository, release archive, offline pack or data exports. No license to copy them is granted.
+The viewer links directly to image files hosted by [Netflix’s Dark guide](https://dark.netflix.io/en) by default. Turn off **Show Netflix photos** in Preferences to use local artwork only. Netflix and the respective rights holders retain their rights. No third-party image files are in the repository, release archive, offline pack or data exports. No license to copy them is granted.
 
 The image host receives the IP address and asset requests. The viewer suppresses the referring page and does not put these images in app storage. A browser may keep copies in its HTTP cache even after a rollback. Clear browser cache separately on shared devices. The host controls availability and may change an image at its URL.

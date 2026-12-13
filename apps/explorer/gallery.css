@@ -161,7 +161,8 @@
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	margin: 14px 0;
+	margin: 0;
+	width: min(310px, 100%);
 	cursor: pointer;
 }
 .guide-toggle small {
@@ -235,9 +236,6 @@
 }
 .picture-viewer .age-options {
 	justify-content: center;
-}
-.picture-viewer .guide-toggle {
-	margin-bottom: 0;
 }
 body:has(.picture-viewer[open]) {
 	overflow: hidden;

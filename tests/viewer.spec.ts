@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./browser.ts";
 import { readFileSync } from "node:fs";
 import { snapshot } from "../packages/schema/index.ts";
 const bundle = (i: number) =>

@@ -1,4 +1,4 @@
-import { Gallery, GuideContext, GuideToggle, PictureLink } from "./gallery.tsx";
+import { Gallery, GuideContext, PictureLink } from "./gallery.tsx";
 import { Menu } from "./menu.tsx";
 import { Inspector, Records } from "./records.tsx";
 import { selectView } from "./view-model.ts";
@@ -21,7 +21,17 @@ import {
 } from "../../packages/knowledge-graph/index.ts";
 import { journey } from "../../packages/temporal-engine/index.ts";
 import { Timeline, Network } from "../../packages/visualization/index.tsx";
-import { base, initial, restore, key, load, pin, prune } from "./storage";
+import {
+	base,
+	initial,
+	restore,
+	key,
+	load,
+	pin,
+	prune,
+	photoKey,
+	photosEnabled,
+} from "./storage";
 import "./style.css";
 const options = Array.from({ length: 27 }, (_, i) => (
 	<option key={i} value={i}>
@@ -31,7 +41,26 @@ const options = Array.from({ length: 27 }, (_, i) => (
 const saved = restore();
 const reason = (e: unknown) => (e instanceof Error ? e.message : String(e));
 function App() {
-	const [onlineImages, setOnlineImages] = useState(false);
+	const [onlineImages, setOnlineImages] = useState(photosEnabled);
+	useEffect(() => {
+		function syncPhotos(event: StorageEvent) {
+			if (event.key === photoKey || event.key === null)
+				setOnlineImages(photosEnabled());
+		}
+		window.addEventListener("storage", syncPhotos);
+		return () => window.removeEventListener("storage", syncPhotos);
+	}, []);
+	function changePhotos(enabled: boolean) {
+		setOnlineImages(enabled);
+		try {
+			if (enabled) localStorage.removeItem(photoKey);
+			else localStorage.setItem(photoKey, "off");
+		} catch {
+			notify(
+				"Could not save photo preference. This change applies only to this tab until reload.",
+			);
+		}
+	}
 	const [prefs, set] = useState(saved ?? initial);
 	const [persist, remember] = useState(!!saved);
 	const [message, notify] = useState("");
@@ -39,7 +68,6 @@ function App() {
 	const limit = prefs.boundary;
 	function change(next: Settings) {
 		if (!next.boundary) {
-			setOnlineImages(false);
 			prune(0).catch(() => notify("Offline cleanup failed"));
 		}
 		show(undefined);
@@ -85,9 +113,7 @@ function App() {
 		}
 	}
 	return (
-		<GuideContext.Provider
-			value={{ enabled: onlineImages, toggle: setOnlineImages }}
-		>
+		<GuideContext.Provider value={onlineImages}>
 			<header>
 				<strong className="brand">
 					<img
@@ -108,7 +134,20 @@ function App() {
 					</select>
 				</label>
 				<Menu key={limit} title="Preferences">
-					{limit > 0 && <GuideToggle />}
+					<label className="guide-toggle">
+						<input
+							type="checkbox"
+							checked={onlineImages}
+							onChange={(event) => changePhotos(event.target.checked)}
+						/>
+						<span>
+							Show Netflix photos
+							<small>
+								Loading photos shares your IP address with dark.netflix.io. This
+								choice is saved separately from viewing progress.
+							</small>
+						</span>
+					</label>
 					<label>
 						<input
 							type="checkbox"
