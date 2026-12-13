@@ -6,6 +6,12 @@
 
 A local episode-gated viewer and a separate unrestricted research editor. This is a research build. All 26 episodes have records. The scene inventory and reveal audit remain incomplete.
 
+## Browse illustrations
+
+Select your last completed episode and open **Gallery**. Filter portraits by year or switch to objects and places. Select a card to inspect its record and compare available years. The episode code marks when the illustration becomes available.
+
+Artwork covers appearances through S2E3. These are illustrative interpretations. Saving an episode offline includes its pictures.
+
 ## Start the viewer
 
 With the release archive extracted, use Node 24 from the repository root.

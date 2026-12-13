@@ -11,3 +11,9 @@ The service worker stores a versioned application shell. Hashed static assets ma
 ## Verification scope
 
 Vitest checks all production bundles and data export isolation, field revisions, malformed inputs, cycles, interval scales and media exclusion. Playwright exercises real production builds. The original feasibility tests remain independent. The browser runs cover Chrome. Automated keyboard and viewport checks provide partial accessibility evidence. Screen readers, other browser engines and formal WCAG 2.2 AA conformance remain unverified.
+
+## Illustrations
+
+The compiler joins approved entries in `data/illustrations/index.json` to visible records. Each entry needs a matching episode source and a unique subject and period. The filename is the first 16 hexadecimal digits of the SHA-256 digest. Use metadata-free 256 × 256 VP8 WebP files up to 24 KiB.
+
+Each snapshot embeds its available images as data URLs. This duplicates bytes across the distribution and keeps each episode independently downloadable, with one cache entry to remove on rollback. No separate gallery index, image URL or artwork request can reveal a later appearance. The compiler caps each snapshot at 3 MiB. Extending coverage beyond S2E3 requires reviewing the reveal dates and updating the schema limit.

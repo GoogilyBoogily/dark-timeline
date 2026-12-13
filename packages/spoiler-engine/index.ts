@@ -1,7 +1,9 @@
+import { illustrationsAt } from "./illustrations.ts";
 import { createHmac } from "node:crypto";
 import { type Archive, snapshot, boundary } from "../schema/index.ts";
 export function project(data: Archive, limit: number, key: string) {
 	boundary.parse(limit);
+	const artwork = illustrationsAt(data, limit);
 	const publicId = (id: string) =>
 		createHmac("sha256", key).update(id).digest("hex").slice(0, 16);
 	const visible = (
@@ -44,6 +46,7 @@ export function project(data: Archive, limit: number, key: string) {
 		nodes: included.map((n) => ({
 			...common(n),
 			label: n.label,
+			illustrations: artwork.get(n.id),
 			synopsis: n.synopsis,
 			kind: n.kind,
 			position: n.position,

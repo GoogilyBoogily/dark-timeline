@@ -162,11 +162,38 @@ export const archive = z.strictObject({
 	sources: z.array(source),
 	ledger: z.array(coverage),
 });
+const pictureBoundary = episode.max(13);
+const pictureYear = z.int().min(1000).max(9999).optional();
+export const illustrationManifest = z.array(
+	z.strictObject({
+		id,
+		subject: id,
+		source: id,
+		reveal: pictureBoundary,
+		year: pictureYear,
+		rights: z.literal("original illustration"),
+		review: z.enum(["draft", "approved"]),
+	}),
+);
+const illustration = z.strictObject({
+	reveal: pictureBoundary,
+	year: pictureYear,
+	src: z
+		.string()
+		.max(32800)
+		.regex(/^data:image\/webp;base64,UklGR[A-Za-z0-9+/]+={0,2}$/),
+});
+export type Illustration = z.infer<typeof illustration>;
 const citations = { references: z.array(text).min(1) };
 export const snapshot = z
 	.strictObject({
 		boundary,
-		nodes: z.array(node.extend(citations)),
+		nodes: z.array(
+			node.extend({
+				...citations,
+				illustrations: z.array(illustration).min(1).max(12).optional(),
+			}),
+		),
 		edges: z.array(edge.extend(citations)),
 	})
 	.refine((data) => {
@@ -177,6 +204,18 @@ export const snapshot = z
 				(n) =>
 					n.reveal <= data.boundary &&
 					n.kind !== "media" &&
+					(!n.illustrations ||
+						(new Set(n.illustrations.map((p) => p.year)).size ===
+							n.illustrations.length &&
+							n.illustrations.every(
+								(image) =>
+									image.reveal >= n.reveal &&
+									image.reveal <= data.boundary &&
+									(image.year === undefined
+										? ["object", "copy", "location"]
+										: ["person", "instance", "animal"]
+									).includes(n.kind),
+							))) &&
 					(!n.synopsis || n.kind === "episode") &&
 					(!n.position || n.position.episode <= n.reveal),
 			) &&

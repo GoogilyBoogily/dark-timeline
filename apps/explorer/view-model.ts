@@ -33,15 +33,20 @@ export function selectView(
 	const allowed = (n: Item) =>
 		(!facet || focusIds.has(n.id)) &&
 		(!hits || hits.has(n.id)) &&
-		(!episode || episode === n.reveal);
+		(!episode ||
+			(view === "Gallery" && n.illustrations
+				? n.illustrations.some((p) => p.reveal === episode)
+				: episode === n.reveal));
 	const categories = { ...views };
 	if (data.nodes.some((n) => n.kind === "world"))
 		categories.Worlds = ["world", "reality", "divergence"];
 	const visible = data.nodes.filter(allowed);
 	const rows = visible.filter((n) =>
-		view === "Bookmarks"
-			? bookmarks.includes(n.id)
-			: view === "Search" || categories[view]?.includes(n.kind),
+		view === "Gallery"
+			? !!n.illustrations
+			: view === "Bookmarks"
+				? bookmarks.includes(n.id)
+				: view === "Search" || categories[view]?.includes(n.kind),
 	);
 	if (view === "Timeline") rows.sort(calendarOrder);
 	if (view === "Narrative")

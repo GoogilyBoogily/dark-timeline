@@ -1,3 +1,4 @@
+import { Thumbnail, Artwork } from "./gallery.tsx";
 import { useState, useRef, useEffect } from "react";
 import type { Item, Settings } from "../../packages/schema/index.ts";
 import { episodeCode as code } from "../../packages/temporal-engine/episodes.ts";
@@ -37,6 +38,7 @@ export function Records({
 								aria-current={active === n.id ? true : undefined}
 								onClick={() => pick(n.id)}
 							>
+								<Thumbnail item={n} />
 								{n.label}
 							</button>
 							<small>{n.kind}</small>
@@ -49,6 +51,8 @@ export function Records({
 	);
 }
 type InspectorProps = {
+	chooseYear: (year?: number) => void;
+	year?: number;
 	item: Item;
 	graph: ReturnType<typeof indexGraph>;
 	prefs: Settings;
@@ -59,6 +63,8 @@ type InspectorProps = {
 };
 export function Inspector({
 	item: n,
+	chooseYear,
+	year,
 	graph,
 	prefs,
 	set,
@@ -120,6 +126,7 @@ export function Inspector({
 				{n.kind} / {code(n.reveal)}
 			</small>
 			<h2 aria-live="polite">{n.label}</h2>
+			<Artwork choose={chooseYear} item={n} year={year} />
 			{n.synopsis && (
 				<>
 					<h3>{n.synopsis.heading}</h3>
@@ -128,7 +135,7 @@ export function Inspector({
 				</>
 			)}
 			<p>
-				{dateLabel(n)} · {n.status}
+				{n.when ? dateLabel(n) : "Record"} · {n.status}
 			</p>
 			<p>{n.references.join(" · ")}</p>
 			<button
@@ -234,6 +241,7 @@ export function Inspector({
 						{edge.references.join(" · ")}
 					</small>
 					<button type="button" onClick={() => pick(item.id)}>
+						<Thumbnail item={item} />
 						{item.label}
 					</button>
 				</div>

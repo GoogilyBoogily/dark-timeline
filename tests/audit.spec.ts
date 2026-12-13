@@ -165,3 +165,61 @@ test("active navigation stays visible when the viewport narrows", async ({
 			.toBe(true);
 	}
 });
+
+test("illustrations decode locally and the selected appearance follows the inspector", async ({
+	page,
+}) => {
+	const network: string[] = [];
+	page.on("request", (r) => {
+		if (r.resourceType() === "image" && !r.url().startsWith("data:"))
+			network.push(r.url());
+	});
+	await page.goto("/");
+	const gallery = page.getByRole("button", { name: "Gallery", exact: true });
+	await expect(gallery).toHaveCount(0);
+	const progress = page.getByLabel("Last completed");
+	await progress.selectOption("13");
+	await gallery.click();
+	const cards = page.locator(".gallery button");
+	const claudia = cards.filter({ hasText: /Claudia.*1986/ });
+	await claudia.click();
+	const years = page.locator(".age-options button");
+	await expect(years).toHaveText(["1953", "1954", "1986", "2019"]);
+	await years.nth(1).click();
+	await expect(cards.filter({ hasText: /Claudia.*1954/ })).toHaveAttribute(
+		"aria-pressed",
+		"true",
+	);
+	await claudia.click();
+	await expect(page.locator(".artwork img")).toHaveAttribute("alt", /1986/);
+	for (const [name, count] of [
+		["Portraits", 68],
+		["Objects", 20],
+		["Places", 25],
+	] as const) {
+		await page
+			.locator(".gallery-options button")
+			.filter({ hasText: name })
+			.click();
+		await expect(cards).toHaveCount(count);
+		expect(
+			await cards.locator("img").evaluateAll(async (images) =>
+				Promise.all(
+					images.map(async (el) => {
+						const image = el as HTMLImageElement;
+						image.loading = "eager";
+						await image.decode();
+						return image.naturalWidth === 256 && image.naturalHeight === 256;
+					}),
+				),
+			),
+		).toEqual(Array(count).fill(true));
+	}
+	expect(
+		network.filter((url) => url !== new URL("/icon.svg", page.url()).href),
+	).toEqual([]);
+	await progress.selectOption("3");
+	await gallery.click();
+	await expect(claudia).toHaveCount(1);
+	await expect(cards.filter({ hasText: /Claudia/ })).toHaveCount(1);
+});

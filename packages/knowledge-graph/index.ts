@@ -36,6 +36,7 @@ export const people = ["person", "instance", "alias", "counterpart"];
 export const views: Record<string, string[]> = {
 	Timeline: ["event"],
 	Synopsis: ["episode"],
+	Gallery: [],
 	Narrative: ["event", "scene", "episode"],
 	Journeys: people,
 	Family: people,

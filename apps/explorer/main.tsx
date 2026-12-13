@@ -1,3 +1,4 @@
+import { Gallery } from "./gallery.tsx";
 import { Menu } from "./menu.tsx";
 import { Inspector, Records } from "./records.tsx";
 import { selectView } from "./view-model.ts";
@@ -208,7 +209,9 @@ function Explore({ data, prefs, set }: Props) {
 	const [active, setActive] = useState("");
 	const [filters, showFilters] = useState(false);
 	const opener = useRef<HTMLElement | null>(null);
-	function pick(id: string) {
+	const [year, setYear] = useState<number>();
+	function pick(id: string, appearance?: number) {
+		setYear(appearance);
 		if (
 			document.activeElement instanceof HTMLElement &&
 			!document.activeElement.closest("aside")
@@ -364,15 +367,17 @@ function Explore({ data, prefs, set }: Props) {
 							aria-label="Search"
 							type="search"
 							placeholder={
-								view === "Search" && (episode || facet)
-									? "Search filtered records"
-									: "Search all visible records"
+								view === "Gallery"
+									? "Search illustrated records"
+									: view === "Search" && (episode || facet)
+										? "Search filtered records"
+										: "Search all visible records"
 							}
 							autoComplete="off"
 							value={query}
 							onChange={(e) => {
 								find(e.target.value);
-								if (view !== "Search") navigate("Search");
+								if (view !== "Search" && view !== "Gallery") navigate("Search");
 								else setActive("");
 							}}
 						/>
@@ -478,7 +483,12 @@ function Explore({ data, prefs, set }: Props) {
 							<div className="tools view-title">
 								<h1>{view}</h1>
 								<small>
-									{rows.length} {view === "Timeline" ? "events" : "records"}
+									{rows.length}{" "}
+									{view === "Timeline"
+										? "events"
+										: view === "Gallery"
+											? "illustrated records"
+											: "records"}
 								</small>
 								{view === "Timeline" && (
 									<button
@@ -609,7 +619,15 @@ function Explore({ data, prefs, set }: Props) {
 							{view === "Narrative" && (
 								<p>Grouped by episode. Within-episode order is approximate.</p>
 							)}
-							{rows.length ? (
+							{view === "Gallery" ? (
+								<Gallery
+									items={rows}
+									episode={episode}
+									active={active}
+									year={year}
+									open={pick}
+								/>
+							) : rows.length ? (
 								<Records items={rows} active={active} pick={pick} />
 							) : (
 								<p className="empty">
@@ -621,7 +639,9 @@ function Explore({ data, prefs, set }: Props) {
 						</article>
 						{focused ? (
 							<Inspector
+								chooseYear={setYear}
 								item={focused}
+								year={year}
 								graph={graph}
 								prefs={prefs}
 								set={set}
@@ -637,13 +657,15 @@ function Explore({ data, prefs, set }: Props) {
 								<small>INSPECTOR</small>
 								<h2>{timeline ? "Select an event" : "Select a record"}</h2>
 								<p>
-									{board
-										? "Choose a year or date to move along the timeline. Select an event for details or trace a jump to follow both ends."
-										: timeline
-											? "Choose a row to see the people, places and evidence behind it."
-											: network
-												? "Select a node to explore its connections. Labels describe each record’s role relative to the highlighted one."
-												: "Choose a row to see its evidence and connections."}
+									{view === "Gallery"
+										? "Select an illustration for details. Choose a year to compare appearances. The episode code marks when the illustration becomes available."
+										: board
+											? "Choose a year or date to move along the timeline. Select an event for details or trace a jump to follow both ends."
+											: timeline
+												? "Choose a row to see the people, places and evidence behind it."
+												: network
+													? "Select a node to explore its connections. Labels describe each record’s role relative to the highlighted one."
+													: "Choose a row to see its evidence and connections."}
 								</p>
 								<hr />
 								<p>

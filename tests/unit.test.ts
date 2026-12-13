@@ -12,16 +12,24 @@ import {
 	jumpDirection,
 	visibleJumps,
 } from "../packages/temporal-engine/index.ts";
-import { interval, settings } from "../packages/schema/index.ts";
+import { interval, settings, snapshot } from "../packages/schema/index.ts";
 const data = readArchive();
 const key = readFileSync("data/canon/namespace", "utf8");
 const full = project(data, 26, key);
+function picturesAt(d: typeof full, limit: number) {
+	return d.nodes.flatMap((n) =>
+		(n.illustrations ?? [])
+			.filter((p) => p.reveal <= limit)
+			.map((p) => [n.id, p.year, p.reveal, p.src]),
+	);
+}
 for (let i = 0; i <= 26; i++)
 	test(`isolated distribution ${i}`, () => {
 		const d = project(data, i, key);
 		expect(
 			JSON.parse(readFileSync(`apps/explorer/dist/b/${i}.json`, "utf8")),
 		).toEqual(JSON.parse(JSON.stringify(d)));
+		expect(picturesAt(d, 26)).toEqual(picturesAt(full, i));
 		const ids = new Set(d.nodes.map((n) => n.id));
 		expect(
 			d.edges.every((e) => e.reveal <= i && ids.has(e.from) && ids.has(e.to)),
@@ -245,4 +253,22 @@ test("viewer ships dependency notices and an independent shell version", () => {
 	const worker = readFileSync(`${root}/sw.js`, "utf8");
 	expect(worker.match(/dt-shell-[a-f0-9]{16}/g)).toHaveLength(1);
 	expect(worker).not.toContain("dt-shell-v1");
+});
+
+test("portraits respect appearance boundaries and validated formats", () => {
+	const d = project(data, 3, key);
+	const pictures = d.nodes.find(
+		(n) => n.label.includes("Claudia") && n.illustrations,
+	)?.illustrations;
+	if (!pictures) throw Error("Missing early portrait");
+	expect(pictures.map((p) => p.year)).toEqual([1986]);
+	const first = pictures[0];
+	pictures.push(first);
+	expect(snapshot.safeParse(d).success).toBe(false);
+	pictures.pop();
+	pictures[0] = { ...first, reveal: 4 };
+	expect(snapshot.safeParse(d).success).toBe(false);
+	pictures[0] = { ...first, src: "https://example.org/a.webp" };
+	expect(snapshot.safeParse(d).success).toBe(false);
+	expect(new Set(picturesAt(full, 26).map((p) => p[3])).size).toBe(113);
 });
