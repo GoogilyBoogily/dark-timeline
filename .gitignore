@@ -1,0 +1,6 @@
+node_modules/
+dist/
+apps/explorer/public/b/
+.projection-key
+test-results/
+release/

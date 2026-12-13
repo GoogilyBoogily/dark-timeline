@@ -1,0 +1,167 @@
+import { test, expect } from "@playwright/test";
+
+test("project path isolates the offline shell, settings and rollback", async ({
+	page,
+	context,
+}) => {
+	const url = "http://127.0.0.1:4275/dark-timeline/";
+	const requests: string[] = [];
+	page.on("request", (r) => requests.push(r.url()));
+	await page.goto(url);
+	await expect(page.getByRole("heading")).toContainText("leave off");
+	await page.evaluate(async () => {
+		await caches.open("dt-shell:/sibling/:unrelated");
+		await (await caches.open("dt-snapshots")).put(
+			"/b/26.json",
+			new Response("sibling"),
+		);
+		localStorage.setItem("dt-preferences", "sibling");
+	});
+	await page.getByText("Preferences").click();
+	await page.getByLabel("Remember on this device").check();
+	const progress = page.getByLabel("Last completed");
+	for (const i of [1, 13]) {
+		await progress.selectOption(String(i));
+		await page.getByText("Save episode offline").click();
+		await expect(page.getByText(/Saved offline/)).toBeVisible();
+	}
+	expect(
+		await page.evaluate(
+			async () => (await navigator.serviceWorker.ready).scope,
+		),
+	).toBe(url);
+	expect(requests.every((r) => r.startsWith(url))).toBe(true);
+	expect(requests.filter((r) => r.includes("/b/"))).toEqual([
+		`${url}b/1.json`,
+		`${url}b/13.json`,
+	]);
+	await context.setOffline(true);
+	await page.goto(`${url}index.html?offline`);
+	await expect(page.locator(".date-rail")).toBeVisible();
+	await expect(progress).toHaveValue("13");
+	await progress.selectOption("1");
+	await expect(page.locator(".date-rail")).toBeVisible();
+	await expect
+		.poll(() =>
+			page.evaluate(async () =>
+				(await (await caches.open("dt-snapshots:/dark-timeline/")).keys()).map(
+					(r) => r.url,
+				),
+			),
+		)
+		.toEqual([`${url}b/1.json`]);
+	expect(
+		await page.evaluate(async () => [
+			await caches.has("dt-shell:/sibling/:unrelated"),
+			await (await caches.match("/b/26.json"))?.text(),
+			localStorage.getItem("dt-preferences"),
+		]),
+	).toEqual([true, "sibling", "sibling"]);
+});
+
+test("menus, inspector and search use predictable focus and scope", async ({
+	page,
+}) => {
+	await page.goto("/");
+	await page.getByLabel("Last completed").selectOption("13");
+	const card = page.locator("[data-event]").first();
+	await card.press("Enter");
+	await expect(page.locator(".inspector")).toBeFocused();
+	const prefs = page.getByText("Preferences");
+	await prefs.click();
+	await page.getByLabel("Remember on this device").focus();
+	await page.keyboard.press("Escape");
+	await expect(prefs).toBeFocused();
+	await expect(page.locator(".inspector")).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(card).toBeFocused();
+	await page.getByLabel("Revealed in").selectOption("2");
+	await page
+		.getByRole("combobox", { name: "Focus", exact: true })
+		.selectOption({ index: 1 });
+	await page.getByRole("searchbox").fill("event");
+	await expect(page.getByLabel("Revealed in")).toHaveValue("0");
+	await expect(
+		page.getByRole("combobox", { name: "Focus", exact: true }),
+	).toHaveValue("");
+	const focus = page.getByRole("combobox", { name: "Focus", exact: true });
+	await focus.selectOption({ index: 1 });
+	const selected = await focus.inputValue();
+	await page.getByLabel("Revealed in").selectOption("2");
+	await page.getByRole("searchbox").fill("events");
+	await expect(focus).toHaveValue(selected);
+	await expect(page.getByLabel("Revealed in")).toHaveValue("2");
+	await page.getByText("Clear filters").click();
+	await expect(page.getByRole("searchbox")).toHaveValue("");
+	await page.getByText("Tours", { exact: true }).first().click();
+	await page.locator("tbody button").first().click();
+	await page.getByText("Start tour").click();
+	const next = page.getByRole("button", { name: "Next", exact: true });
+	await expect(next).toBeFocused();
+	await page.keyboard.press("Enter");
+	await expect(next).toBeFocused();
+	await page.keyboard.press("Enter");
+	await expect(page.locator(".inspector .tools")).toContainText("3 / 4");
+	await page.getByRole("button", { name: "Timeline", exact: true }).click();
+	await card.click();
+	await expect(
+		page.getByRole("button", { name: "Next", exact: true }),
+	).toHaveCount(0);
+});
+
+test("mobile editor protects pending edits and limits draft results", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 320, height: 800 });
+	await page.goto("http://127.0.0.1:4274");
+	await page.getByLabel("Evidence locator").fill("Editor audit");
+	await page.getByText("New claim").click();
+	const field = page.getByLabel("Record JSON");
+	const json = await field.inputValue();
+	await field.fill("{");
+	const save = page.getByText("Export archive");
+	await expect(save).toBeDisabled();
+	await expect(page.getByLabel("Import archive")).toBeDisabled();
+	await page.getByText("Validate and apply").click();
+	await expect(field).toHaveValue("{");
+	await expect(save).toBeDisabled();
+	await field.fill(json.replace("Untitled", "Draft audit record"));
+	await page.getByText("Validate and apply").click();
+	await expect(save).toBeEnabled();
+	await page.getByLabel("Review drafts").check();
+	await page.getByLabel("Find record").fill("Draft audit record");
+	await expect(page.locator("tbody tr")).toHaveCount(1);
+	await expect(page.locator("tbody tr")).toContainText("Draft audit record");
+	expect(
+		await page.evaluate(() => document.documentElement.scrollWidth),
+	).toBeLessThanOrEqual(320);
+});
+test("clean imports leave the session clean", async ({ page }) => {
+	await page.goto("http://127.0.0.1:4274");
+	const incoming = page.waitForEvent("download");
+	await page.getByText("Export archive").click();
+	const file = await (await incoming).path();
+	await page.getByLabel("Import archive").setInputFiles(file);
+	await expect(page.getByRole("status")).toHaveText("Archive imported.");
+	await expect(page.locator(".session")).toHaveText("Archive ready");
+});
+test("active navigation stays visible when the viewport narrows", async ({
+	page,
+}) => {
+	await page.goto("/");
+	await page.getByLabel("Last completed").selectOption("13");
+	const tab = page.getByRole("button", { name: "Family", exact: true });
+	await tab.click();
+	for (const width of [390, 320, 900]) {
+		await page.setViewportSize({ width, height: 850 });
+		await expect
+			.poll(() =>
+				tab.evaluate((button) => {
+					const box = button.getBoundingClientRect();
+					const nav = button.closest("nav")?.getBoundingClientRect();
+					return !!nav && box.left >= nav.left && box.right <= nav.right;
+				}),
+			)
+			.toBe(true);
+	}
+});

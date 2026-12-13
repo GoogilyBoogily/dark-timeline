@@ -1,11 +1,51 @@
 # Dark Timeline Explorer
 
-[Open the explorer](https://googilyboogily.github.io/dark-timeline/)
+**Spoilers** — Repository files, diffs and the research editor contain the whole series. Use the hosted viewer to stay within your progress.
 
-Choose the last episode you finished. New visitors start at Episode 0. Explore events, follow a jump or open Synopsis to catch up. Save individual episodes for offline use. Enable local preferences to remember progress on this device.
+[Open the hosted viewer](https://googilyboogily.github.io/dark-timeline/) or use the local build below.
 
-**Spoiler warning** — Files under `site/b` cover the entire series. Opening those files or their diffs bypasses viewing progress. Research is based on secondary sources and may contain errors or incomplete reveal timing.
+A local episode-gated viewer and a separate unrestricted research editor. This is a research build. All 26 episodes have records. The scene inventory and reveal audit remain incomplete.
 
-This repository contains the static viewer distribution. The private research workspace builds and tests the viewer separately. Run `node verify.mjs` in the repository root to check release files, checksums and snapshot boundaries. GitHub Actions deploys only the verified `site/` directory.
+## Start the viewer
 
-The [MIT license](LICENSE) covers project code. Dependency notices are embedded in `site/index.html`. See [data and attribution](DATA-LICENSE.md) for the separate terms covering the research.
+With the release archive extracted, use Node 24 from the repository root.
+
+```sh
+node serve.mjs
+```
+
+Open [the local viewer](http://127.0.0.1:5173). Choose the last episode you finished. A new profile starts at Episode 0. The research editor, source files, raw bundles and external links contain unrestricted spoilers. Keep them closed while watching.
+
+- Choose a view, then select a row or graph node. Press Escape or use the close button to dismiss the inspector. On small screens, Options contains the filters and export controls. Arrows in the inspector indicate incoming and outgoing connections. The table supports keyboard selection. Use Focus to limit the display to a subject and its connections. Entering Search starts across all watched records. Set Focus or Revealed in within Search to narrow subsequent queries. Clear filters restores all records.
+- Timeline runs left to right. Choose a year, pick a date or use the left and right arrow keys on an event. Scroll down within busy dates. Year-only entries have no known placement within their year. Undated events come last. The year scale switches between equal and proportional spacing. Event columns stay equally wide for reading.
+- Trace a jump shows one route at a time. Select From or To to move between the linked events. Their dates can differ from the exact time of travel. Unknown and overlapping dates have no inferred calendar direction. Row view keeps the full plot with range bars and fixed captions.
+- Synopsis opens on your last completed episode. Pick an episode or season. Include earlier episodes starts at the series premiere. Key points only keeps one takeaway per episode. The current season stops at your viewing progress. Changing recap targets leaves progress untouched. If a previously saved snapshot lacks recaps, reconnect and save that episode again.
+- Graphs open on direct connections. Use the selector to change the center and the arrows to page through neighbors. Full network supports pan, zoom and Fit. At small scales, select a node to see its label. The connections table covers the full filtered network.
+- Journeys separates inferred experience sequences from other appearances. Pick a second person to compare. Tours and Trace effects advance manually. A trace visits each reachable record once, including in cycles.
+- Under Preferences, enable local storage to remember progress, scale, split view and bookmarks. Export settings before clearing browser storage. Importing higher progress asks for confirmation.
+- Save episode offline stores the selected cumulative snapshot. Save each boundary you need separately. Reopening without persistence starts at zero. Choosing a lower episode removes higher saved bundles. The browser can evict local storage. Install through a supporting browser on localhost or HTTPS.
+- JSON, GraphML and CSV include the selected episode snapshot. SVG and PNG show the filtered timeline in row view. Unrestricted JSON asks before loading episode 26. Exports remain on disk after rollback.
+
+## Build and verify
+
+Use Node 24, pnpm 12.29.0 and the installed Biome CLI 2.6.10 for lint. Local Playwright runs use installed Chrome. CI installs Playwright Chromium.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm lint
+pnpm build
+pnpm test
+pnpm browser
+node serve.mjs
+```
+
+The build generates public snapshots before bundling. Tests compare against the production files. The original harness and its nine tests are under feasibility/. To run with Docker, use `docker compose up --build` and visit [localhost](http://127.0.0.1:8080). The viewer build supports a domain root or a project subdirectory. The repository contains unrestricted research and editor source. Pages serves only the viewer. See the [GitHub Pages releases](docs/github-pages.md) for the publication review, staging and rollback plan. Anyone with direct access to the static files can deliberately open later episodes.
+
+## Local research editor
+
+Run `pnpm editor` locally. Open the local URL it prints. The editor immediately reveals the full series. Select a record to explore neighbors. Enter evidence and choose a relationship, select Connect from selected, then choose the target. Edit structured records as JSON and validate before approval. Drafts stay out of published snapshots. Export the archive before leaving. Apply or cancel pending JSON edits before exporting or importing. A clean import replaces the current session after confirmation if you have unexported changes.
+
+To build the viewer from a validated export, run `DARK_ARCHIVE=/path/to/archive.json pnpm build`. The editor still opens the repository dataset. Import the archive there to resume work. Rebuild without the variable to use the split JSON files again.
+
+Read [coverage](research/README.md), [architecture](docs/architecture.md), [data terms](DATA-LICENSE.md) and [media terms](MEDIA-RIGHTS.md) before distributing anything.

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "6d663bdebbd74338",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "tour",
+    "label": "Following the letter"
+  },
+  {
+    "id": "411141de7e0d407b",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "tour",
+    "label": "Trace the discovery"
+  },
+  {
+    "id": "10e13e91149446e4",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "tour",
+    "label": "Follow the book"
+  },
+  {
+    "id": "a8d8eef62c5b4c83",
+    "reveal": 16,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "e8824b19243d4b3e",
+        "locator": "Episode 16 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "tour",
+    "label": "A warning returns"
+  },
+  {
+    "id": "6d31644a92574ea3",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "tour",
+    "label": "A final intervention"
+  },
+  {
+    "id": "d4c538295c514d13",
+    "reveal": 2,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "tour",
+    "label": "The first search"
+  },
+  {
+    "id": "00c4675f31c84254",
+    "reveal": 8,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2272a449baba47d7",
+        "locator": "Episode 8 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "tour",
+    "label": "An investigation changes course"
+  },
+  {
+    "id": "20372002c93b4b67",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "tour",
+    "label": "Countdown"
+  },
+  {
+    "id": "1c8faa41b8854f64",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "tour",
+    "label": "Two outcomes"
+  }
+]

@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {project,validate,reachable,positions} from '../build/core.js';
+const dataset=JSON.parse(await readFile('data/synthetic.json','utf8'));
+test('initial boundary contains nothing',()=>assert.deepEqual(project(dataset,0),{boundary:0,events:[],edges:[]}));
+test('future records and canonical IDs omitted',()=>{const early=JSON.stringify(project(dataset,1));assert.doesNotMatch(early,/secret-|Arrival|Return/);assert.equal(project(dataset,1).edges.length,0);});
+test('unrevealed identity is not joined',()=>{const middle=project(dataset,2);assert.notEqual(middle.events[0].identity,middle.events[1].identity);assert.equal(project(dataset,3).events[0].identity,project(dataset,3).events[1].identity);});
+test('forward and backward travel and causal cycle',()=>{const full=project(dataset,3);assert.equal(reachable(full,'event-1').length,3);assert.equal(full.edges.length,3);assert.ok(full.events[0].earliest>full.events[1].earliest);assert.ok(full.events[1].earliest<full.events[2].earliest);});
+test('interval remains intact',()=>assert.equal(project(dataset,3).events[2].latest,'1960-02-01'));
+test('invalid interval fails loudly',()=>{const invalid=structuredClone(dataset);invalid.events[0].latest='1900-01-01';assert.throws(()=>validate(invalid),/Invalid interval/);});
+test('dangling edge fails loudly',()=>{const invalid=structuredClone(dataset);invalid.edges[0].to='missing';assert.throws(()=>validate(invalid),/Invalid edge/);});
+test('calendar and compressed positions',()=>{const full=project(dataset,3);assert.equal(positions(full.events,true).get('event-3'),0.5);assert.equal(positions(full.events,false).get('event-1'),1);});
+test('compiled files match projection',async()=>{for(let boundary=0;boundary<=3;boundary++)assert.deepEqual(JSON.parse(await readFile(`public/bundles/synthetic/${boundary}.json`,'utf8')),project(dataset,boundary));});

@@ -1,0 +1,55 @@
+{
+  "events": [
+    {
+      "id": "disappearance",
+      "label": "Mikkel disappears near the caves",
+      "identity": "Mikkel Nielsen",
+      "earliest": "2019-11-04",
+      "latest": "2019-11-05",
+      "reveal": 1,
+      "identityReveal": 1,
+      "evidence": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "emergence",
+      "label": "Mikkel emerges near the caves in another period",
+      "identity": "Mikkel Nielsen",
+      "earliest": "1986-11-05",
+      "latest": "1986-11-06",
+      "reveal": 3,
+      "identityReveal": 3,
+      "evidence": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "police",
+      "label": "Mikkel encounters Egon and learns the date",
+      "identity": "Mikkel Nielsen",
+      "earliest": "1986-11-05",
+      "latest": "1986-11-06",
+      "reveal": 3,
+      "identityReveal": 3,
+      "evidence": [
+        "R1"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "travel",
+      "from": "disappearance",
+      "to": "emergence",
+      "kind": "travel",
+      "reveal": 3,
+      "evidence": [
+        "R1",
+        "R2"
+      ]
+    }
+  ]
+}

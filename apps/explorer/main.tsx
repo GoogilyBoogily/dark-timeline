@@ -1,0 +1,667 @@
+import { Menu } from "./menu.tsx";
+import { Inspector, Records } from "./records.tsx";
+import { selectView } from "./view-model.ts";
+import { Horizontal } from "../../packages/visualization/horizontal.tsx";
+import { flushSync } from "react-dom";
+import { Synopsis } from "./synopsis.tsx";
+import { episodeCode as code } from "../../packages/temporal-engine/episodes.ts";
+import { useEffect, useState, useRef, useMemo } from "react";
+import { createRoot } from "react-dom/client";
+import {
+	settings,
+	type Settings,
+	type Snapshot,
+} from "../../packages/schema/index.ts";
+import { download, exportFile } from "../../packages/export/index.ts";
+import {
+	indexGraph,
+	networks,
+	people,
+} from "../../packages/knowledge-graph/index.ts";
+import { journey } from "../../packages/temporal-engine/index.ts";
+import { Timeline, Network } from "../../packages/visualization/index.tsx";
+import { base, initial, restore, key, load, pin, prune } from "./storage";
+import "./style.css";
+const options = Array.from({ length: 27 }, (_, i) => (
+	<option key={i} value={i}>
+		{code(i)}
+	</option>
+));
+const saved = restore();
+const reason = (e: unknown) => (e instanceof Error ? e.message : String(e));
+function App() {
+	const [prefs, set] = useState(saved ?? initial);
+	const [persist, remember] = useState(!!saved);
+	const [message, notify] = useState("");
+	const [snapshot, show] = useState<Snapshot>();
+	const limit = prefs.boundary;
+	function change(next: Settings) {
+		if (!next.boundary) prune(0).catch(() => notify("Offline cleanup failed"));
+		show(undefined);
+		notify("");
+		set(next);
+	}
+	useEffect(() => {
+		try {
+			if (persist) localStorage.setItem(key, JSON.stringify(prefs));
+			else localStorage.removeItem(key);
+		} catch {
+			notify("Storage unavailable. Preferences could not be saved.");
+		}
+	}, [prefs, persist]);
+	useEffect(() => {
+		const cancel = new AbortController();
+		if (limit)
+			prune(limit).catch(() =>
+				notify("Could not remove offline files. Clear site storage."),
+			);
+		if (limit)
+			load(limit, cancel.signal)
+				.then((data) => {
+					if (!cancel.signal.aborted) show(data);
+				})
+				.catch((error) => {
+					if (!cancel.signal.aborted) notify(reason(error));
+				});
+		return () => cancel.abort();
+	}, [limit]);
+	async function importPrefs(file: File) {
+		try {
+			const next = settings.parse(JSON.parse(await file.text()));
+			if (
+				next.boundary > limit &&
+				!confirm(`Change progress to ${code(next.boundary)}?`)
+			)
+				return;
+			if (next.boundary === limit) set(next);
+			else change(next);
+		} catch {
+			notify("Invalid preferences file. Your settings have not changed.");
+		}
+	}
+	return (
+		<>
+			<header>
+				<strong className="brand">
+					<img
+						width="32"
+						height="32"
+						alt=""
+						src={new URL("icon.svg", base).href}
+					/>
+					DARK <small> / TIMELINE EXPLORER</small>
+				</strong>
+				<label>
+					<span>Last completed</span>{" "}
+					<select
+						value={limit}
+						onChange={(e) => change({ ...prefs, boundary: +e.target.value })}
+					>
+						{options}
+					</select>
+				</label>
+				<Menu key={limit} title="Preferences">
+					<label>
+						<input
+							type="checkbox"
+							checked={persist}
+							onChange={(e) => remember(e.target.checked)}
+						/>{" "}
+						Remember on this device
+					</label>
+					<button
+						type="button"
+						onClick={() =>
+							download(new Blob([JSON.stringify(prefs)]), "preferences.json")
+						}
+					>
+						Save settings & bookmarks
+					</button>
+					<label>
+						Import settings
+						<input
+							type="file"
+							accept=".json"
+							onChange={(e) => {
+								const f = e.target.files?.[0];
+								if (f) void importPrefs(f);
+								e.target.value = "";
+							}}
+						/>
+					</label>
+				</Menu>
+			</header>
+			<div role="status">{message}</div>
+			{!limit ? (
+				<main className="welcome">
+					<div className="rings" aria-hidden="true">
+						<i />
+						<i />
+						<i />
+					</div>
+					<small>01 — 26 &nbsp; / &nbsp; VIEWING PROGRESS</small>
+					<h1>
+						Where did you
+						<br />
+						leave off?
+					</h1>
+					<p>
+						Choose the last episode you finished. Only information available up
+						to that point will appear.
+					</p>
+					<label>
+						Completed through{" "}
+						<select
+							value={0}
+							onChange={(e) => change({ ...prefs, boundary: +e.target.value })}
+						>
+							{options}
+						</select>
+					</label>
+				</main>
+			) : snapshot?.boundary === limit ? (
+				<Explore key={limit} data={snapshot} prefs={prefs} set={set} />
+			) : (
+				<main>
+					{message ? (
+						<button type="button" onClick={() => location.reload()}>
+							Reload
+						</button>
+					) : (
+						"Loading selected episode…"
+					)}
+				</main>
+			)}
+		</>
+	);
+}
+type Props = { data: Snapshot; prefs: Settings; set: (s: Settings) => void };
+function Explore({ data, prefs, set }: Props) {
+	function navigate(name: string) {
+		setActive("");
+		go(name);
+		showFilters(false);
+		if (name === "Search" && view !== "Search") {
+			filterBy("");
+			narrow(0);
+		}
+	}
+	const [view, go] = useState("Timeline");
+	const navigation = useRef<HTMLElement>(null);
+	useEffect(() => {
+		const strip = navigation.current;
+		const selected = strip?.querySelector<HTMLButtonElement>(
+			'[aria-pressed="true"]',
+		);
+		if (!strip || !selected) return;
+		function centerTab() {
+			if (strip && selected)
+				strip.scrollLeft =
+					selected.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2;
+		}
+		centerTab();
+		const observer = new ResizeObserver(centerTab);
+		observer.observe(strip);
+		return () => observer.disconnect();
+	}, [view]);
+	const [query, find] = useState("");
+	const [active, setActive] = useState("");
+	const [filters, showFilters] = useState(false);
+	const opener = useRef<HTMLElement | null>(null);
+	function pick(id: string) {
+		if (
+			document.activeElement instanceof HTMLElement &&
+			!document.activeElement.closest("aside")
+		)
+			opener.current = document.activeElement;
+		setActive(id);
+	}
+	function close() {
+		setActive("");
+		opener.current?.focus({ preventScroll: true });
+	}
+	useEffect(() => {
+		if (!active) return;
+		function handleEscape(e: KeyboardEvent) {
+			if (
+				e.key === "Escape" &&
+				!e.defaultPrevented &&
+				!(e.target instanceof HTMLSelectElement)
+			)
+				close();
+		}
+		document.addEventListener("keydown", handleEscape);
+		return () => document.removeEventListener("keydown", handleEscape);
+	}, [active]);
+	const [horizontal, setHorizontal] = useState(true);
+	const board = view === "Timeline" && horizontal;
+	const [zoom, magnify] = useState(1);
+	const [first, choose] = useState("");
+	const [second, compare] = useState("");
+	const [facet, filterBy] = useState("");
+	const [episode, narrow] = useState(0);
+	const [status, say] = useState("");
+	const graph = useMemo(() => indexGraph(data), [data]);
+	const focused = graph.items.get(active);
+
+	const persons = data.nodes.filter((n) => people.includes(n.kind));
+	const subject = first || persons[0]?.id;
+	const characters = (exclude?: string) =>
+		persons
+			.filter((n) => n.id !== exclude)
+			.map((n) => (
+				<option key={n.id} value={n.id}>
+					{n.label}
+				</option>
+			));
+	const timeline = view === "Timeline" || prefs.split;
+	const network = !!networks[view] || prefs.split;
+	const { bookmarks } = prefs;
+	const { categories, allowed, rows, times, nodes, edges } = useMemo(
+		() =>
+			selectView(data, graph, {
+				view,
+				query,
+				facet,
+				episode,
+				bookmarks,
+				subject,
+				second,
+			}),
+		[data, graph, view, query, facet, episode, bookmarks, subject, second],
+	);
+	function path(id: string) {
+		const sequence = journey(data, id, graph).filter(allowed);
+		const ordered = graph
+			.related(id, ["experience"], true)
+			.map((r) => r.item)
+			.filter(allowed);
+		const other = sequence.filter((item) => !ordered.includes(item));
+		return (
+			<section>
+				<h3>{graph.items.get(id)?.label}</h3>
+				{!ordered.length && !other.length && (
+					<p>No appearances match these filters.</p>
+				)}
+				{!!ordered.length && (
+					<>
+						<small>Experience order · inferred</small>
+						<Records items={ordered} active={active} pick={pick} />
+					</>
+				)}
+				{!!other.length && (
+					<>
+						<small>Other appearances · episode order</small>
+						<Records items={other} active={active} pick={pick} />
+					</>
+				)}
+			</section>
+		);
+	}
+	const timelineProps = {
+		nodes: times,
+		edges: data.edges,
+		active,
+		select: pick,
+		compressed: prefs.compressed,
+		zoom,
+	};
+	async function save(format: string, full = false) {
+		try {
+			if (
+				full &&
+				!confirm(
+					"Export all 26 episodes? This file contains unrestricted spoilers.",
+				)
+			)
+				return;
+			const input = full ? await load(26, new AbortController().signal) : data;
+			if (board && (format === "svg" || format === "png")) {
+				const host = document.createElement("div");
+				const root = createRoot(host);
+				try {
+					flushSync(() =>
+						root.render(<Timeline {...timelineProps} printWidth={960} />),
+					);
+					await exportFile(input, format, host.querySelector(".scroll svg"));
+				} finally {
+					root.unmount();
+				}
+			} else
+				await exportFile(input, format, document.querySelector(".scroll svg"));
+		} catch (e) {
+			say(reason(e));
+		}
+	}
+	return (
+		<main className="explorer">
+			<nav ref={navigation} aria-label="Explorer views">
+				{Object.keys(categories).map((name) => (
+					<button
+						type="button"
+						key={name}
+						aria-pressed={name === view}
+						onClick={() => navigate(name)}
+					>
+						{name}
+					</button>
+				))}
+			</nav>
+			{view === "Synopsis" ? (
+				<Synopsis data={data} />
+			) : (
+				<>
+					<div className="tools filters">
+						<button
+							className="mobile-toggle"
+							type="button"
+							aria-expanded={filters}
+							onClick={() => showFilters(!filters)}
+						>
+							Options{facet || episode ? " •" : ""}
+						</button>
+						<input
+							aria-label="Search"
+							type="search"
+							placeholder={
+								view === "Search" && (episode || facet)
+									? "Search filtered records"
+									: "Search all visible records"
+							}
+							autoComplete="off"
+							value={query}
+							onChange={(e) => {
+								find(e.target.value);
+								if (view !== "Search") navigate("Search");
+								else setActive("");
+							}}
+						/>
+						{facet || episode || query ? (
+							<button
+								type="button"
+								onClick={() => {
+									setActive("");
+									filterBy("");
+									narrow(0);
+									find("");
+								}}
+							>
+								Clear filters
+							</button>
+						) : null}
+						<div className={filters ? "extras expanded" : "extras"}>
+							<label>
+								Focus{" "}
+								<select
+									className="focus-select"
+									value={facet}
+									onChange={(e) => {
+										setActive("");
+										filterBy(e.target.value);
+									}}
+								>
+									<option value="">All records</option>
+									{data.nodes
+										.filter((n) =>
+											[
+												...people,
+												"object",
+												"copy",
+												"location",
+												"world",
+												"reality",
+											].includes(n.kind),
+										)
+										.map((n) => (
+											<option key={n.id} value={n.id}>
+												{n.kind} · {n.label}
+											</option>
+										))}
+								</select>
+							</label>
+							<label>
+								Revealed in{" "}
+								<select
+									value={episode}
+									onChange={(e) => {
+										setActive("");
+										narrow(+e.target.value);
+									}}
+								>
+									<option value={0}>All watched</option>
+									{options.slice(1, data.boundary + 1)}
+								</select>
+							</label>
+							<label>
+								<input
+									type="checkbox"
+									checked={prefs.split}
+									onChange={() => set({ ...prefs, split: !prefs.split })}
+								/>{" "}
+								Split screen
+							</label>
+							<button
+								type="button"
+								onClick={() =>
+									pin(data)
+										.then(() => say(`Saved offline · ${code(data.boundary)}`))
+										.catch((e) => say(reason(e)))
+								}
+							>
+								Save episode offline
+							</button>
+							<Menu title="Export">
+								{board && <small>Images use the row layout</small>}
+								{[
+									"json",
+									"csv",
+									"graphml",
+									...(timeline ? ["svg", "png"] : []),
+								].map((format) => (
+									<button
+										type="button"
+										key={format}
+										onClick={() => void save(format)}
+									>
+										{format.toUpperCase()}
+									</button>
+								))}
+								<button type="button" onClick={() => void save("json", true)}>
+									Unrestricted JSON…
+								</button>
+							</Menu>
+						</div>
+					</div>
+					<div role="status">{status}</div>
+					<div className="workspace">
+						<article>
+							<div className="tools view-title">
+								<h1>{view}</h1>
+								<small>
+									{rows.length} {view === "Timeline" ? "events" : "records"}
+								</small>
+								{view === "Timeline" && (
+									<button
+										type="button"
+										onClick={() => setHorizontal(!horizontal)}
+									>
+										{horizontal ? "Row view" : "Horizontal view"}
+									</button>
+								)}
+								{timeline && (
+									<>
+										<button
+											type="button"
+											onClick={() =>
+												set({ ...prefs, compressed: !prefs.compressed })
+											}
+										>
+											{prefs.compressed ? "Compressed" : "Proportional"}
+										</button>
+										<label>
+											Zoom{" "}
+											<input
+												type="range"
+												min="1"
+												max="4"
+												step=".25"
+												value={zoom}
+												onChange={(e) => magnify(+e.target.value)}
+											/>
+										</label>
+									</>
+								)}
+							</div>
+							{view === "Journeys" && subject && (
+								<>
+									<div className="tools">
+										<label>
+											Character{" "}
+											<select
+												value={subject}
+												onChange={(e) => {
+													setActive("");
+													choose(e.target.value);
+													if (second === e.target.value) compare("");
+												}}
+											>
+												{characters()}
+											</select>
+										</label>
+										<label>
+											Compare{" "}
+											<select
+												value={second}
+												onChange={(e) => {
+													setActive("");
+													compare(e.target.value);
+												}}
+											>
+												<option value="">None</option>
+												{characters(subject)}
+											</select>
+										</label>
+									</div>
+									<div className={second ? "dual" : ""}>
+										{path(subject)}
+										{second && path(second)}
+									</div>
+								</>
+							)}
+							<div className={prefs.split ? "dual" : ""}>
+								{board ? (
+									<Horizontal {...timelineProps} items={graph.items} />
+								) : (
+									timeline && <Timeline {...timelineProps} />
+								)}
+								{network &&
+									(nodes.length ? (
+										<Network
+											preferred={
+												facet || (view === "Journeys" ? subject : undefined)
+											}
+											nodes={nodes}
+											edges={edges}
+											select={pick}
+											active={active}
+										/>
+									) : (
+										<p>No connections match this view.</p>
+									))}
+							</div>
+							{network && (
+								<details>
+									<summary>Connections table ({edges.length})</summary>
+									<table>
+										<thead>
+											<tr>
+												<th>From</th>
+												<th>Relationship</th>
+												<th>To</th>
+											</tr>
+										</thead>
+										<tbody>
+											{edges.map((e) => (
+												<tr key={e.id}>
+													<td>
+														<button type="button" onClick={() => pick(e.from)}>
+															{graph.items.get(e.from)?.label}
+														</button>
+													</td>
+													<td>
+														{e.kind}{" "}
+														{e.travelers
+															?.map((id) => graph.items.get(id)?.label)
+															.join(", ")}{" "}
+														→
+													</td>
+													<td>
+														<button type="button" onClick={() => pick(e.to)}>
+															{graph.items.get(e.to)?.label}
+														</button>
+													</td>
+												</tr>
+											))}
+										</tbody>
+									</table>
+								</details>
+							)}
+							{view === "Narrative" && (
+								<p>Grouped by episode. Within-episode order is approximate.</p>
+							)}
+							{rows.length ? (
+								<Records items={rows} active={active} pick={pick} />
+							) : (
+								<p className="empty">
+									{view === "Bookmarks" && !bookmarks.length
+										? "Select a record and choose Bookmark to save it here."
+										: "No records match this view."}
+								</p>
+							)}
+						</article>
+						{focused ? (
+							<Inspector
+								item={focused}
+								graph={graph}
+								prefs={prefs}
+								set={set}
+								close={close}
+								pick={pick}
+								seeJourney={(id) => {
+									choose(id);
+									navigate("Journeys");
+								}}
+							/>
+						) : (
+							<aside className="hint">
+								<small>INSPECTOR</small>
+								<h2>{timeline ? "Select an event" : "Select a record"}</h2>
+								<p>
+									{board
+										? "Choose a year or date to move along the timeline. Select an event for details or trace a jump to follow both ends."
+										: timeline
+											? "Choose a row to see the people, places and evidence behind it."
+											: network
+												? "Select a node to explore its connections. Labels describe each record’s role relative to the highlighted one."
+												: "Choose a row to see its evidence and connections."}
+								</p>
+								<hr />
+								<p>
+									Selected scenes reconstructed from secondary sources. Dates
+									and personal sequences can be incomplete.
+								</p>
+							</aside>
+						)}
+					</div>
+				</>
+			)}
+		</main>
+	);
+}
+const root = document.getElementById("root");
+if (!root) throw Error("Missing mount point");
+createRoot(root).render(<App />);
+if (import.meta.env.PROD && navigator.serviceWorker)
+	navigator.serviceWorker
+		.register(new URL("sw.js", base))
+		.catch(() => console.warn("Offline shell unavailable"));

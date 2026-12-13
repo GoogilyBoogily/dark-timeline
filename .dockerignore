@@ -1,0 +1,8 @@
+.git
+**/node_modules
+**/dist
+apps/explorer/public/b
+release
+test-results
+feasibility
+.projection-key

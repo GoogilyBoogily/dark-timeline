@@ -1,0 +1,5410 @@
+[
+  {
+    "id": "3c884517828744dd",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 1 · Episode 1",
+    "synopsis": {
+      "heading": "A second disappearance",
+      "story": "Jonas returns to school after his father Michael’s suicide. His friend Bartosz is dating Martha, the girl Jonas still has feelings for. While Ulrich investigates the disappearance of Erik Obendorf, he’s also hiding an affair with Jonas’s mother Hannah. The teenagers head to the caves to find Erik’s stash. When the lights flicker and everyone runs, Martha’s little brother Mikkel disappears.",
+      "takeaway": "Two boys are missing. The body found in the woods is neither Mikkel nor Erik. Ines has kept Michael’s letter."
+    }
+  },
+  {
+    "id": "fb51dc7c104f46f2",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 1 · Studio attic",
+    "position": {
+      "episode": 1,
+      "order": 1
+    }
+  },
+  {
+    "id": "105ce4b2f17f4efd",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 2 · Kahnwald house",
+    "position": {
+      "episode": 1,
+      "order": 2
+    }
+  },
+  {
+    "id": "b0bb3d98ff944f35",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 3 · School",
+    "position": {
+      "episode": 1,
+      "order": 3
+    }
+  },
+  {
+    "id": "9c4cff1e12a94102",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 4 · Police station",
+    "position": {
+      "episode": 1,
+      "order": 4
+    }
+  },
+  {
+    "id": "ebc91cbb6a514ba5",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 5 · Kahnwald house",
+    "position": {
+      "episode": 1,
+      "order": 5
+    }
+  },
+  {
+    "id": "28f5ca29ceef44eb",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 6 · Caves",
+    "position": {
+      "episode": 1,
+      "order": 6
+    }
+  },
+  {
+    "id": "63f8d2fc776940ea",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 7 · Forest",
+    "position": {
+      "episode": 1,
+      "order": 7
+    }
+  },
+  {
+    "id": "a4a02df3797b4dbe",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 8 · Forest",
+    "position": {
+      "episode": 1,
+      "order": 8
+    }
+  },
+  {
+    "id": "5824a3d7947e4b62",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 9 · Decorated room",
+    "position": {
+      "episode": 1,
+      "order": 9
+    }
+  },
+  {
+    "id": "cd9fa6e57f7048ee",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 10 · Police station",
+    "position": {
+      "episode": 1,
+      "order": 10
+    }
+  },
+  {
+    "id": "4292a92f955f4126",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 11 · Winden",
+    "position": {
+      "episode": 1,
+      "order": 11
+    }
+  },
+  {
+    "id": "bbdda2c2667144f5",
+    "reveal": 1,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3289c556c61c4bfa",
+        "locator": "Episode 1 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "1 / 12 · Caves",
+    "position": {
+      "episode": 1,
+      "order": 12
+    }
+  },
+  {
+    "id": "b0115f164ca34408",
+    "reveal": 2,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 1 · Episode 2",
+    "synopsis": {
+      "heading": "The wrong year",
+      "story": "Ulrich searches the caves and finds a locked entrance to the power plant. Its director, Aleksander, refuses access. The unidentified boy’s injuries and outdated clothes puzzle Charlotte. A stranger checks into Regina’s hotel, and birds fall from the sky. Mikkel makes it home, but the people at the house are wrong for the life he remembers.",
+      "takeaway": "Mikkel reads the date on a newspaper. He’s in Winden on November 5, 1986, 33 years before he disappeared."
+    }
+  },
+  {
+    "id": "ab7ee517035b4098",
+    "reveal": 2,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "2 / 1 · Caves",
+    "position": {
+      "episode": 2,
+      "order": 1
+    }
+  },
+  {
+    "id": "a0f054348ea44a5e",
+    "reveal": 2,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "2 / 2 · Power plant",
+    "position": {
+      "episode": 2,
+      "order": 2
+    }
+  },
+  {
+    "id": "2db12d576c054e6f",
+    "reveal": 2,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "2 / 3 · Morgue",
+    "position": {
+      "episode": 2,
+      "order": 3
+    }
+  },
+  {
+    "id": "acfb59ba8065420a",
+    "reveal": 2,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "2 / 4 · Hotel",
+    "position": {
+      "episode": 2,
+      "order": 4
+    }
+  },
+  {
+    "id": "88473bfc1c584867",
+    "reveal": 2,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "2 / 5 · Winden",
+    "position": {
+      "episode": 2,
+      "order": 5
+    }
+  },
+  {
+    "id": "552693bd68e04bf1",
+    "reveal": 2,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "2 / 6 · Decorated room",
+    "position": {
+      "episode": 2,
+      "order": 6
+    }
+  },
+  {
+    "id": "58ecf18ce05b4249",
+    "reveal": 2,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "2 / 7 · Nielsen home",
+    "position": {
+      "episode": 2,
+      "order": 7
+    }
+  },
+  {
+    "id": "9784b382d0b24226",
+    "reveal": 2,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "2 / 8 · Police station",
+    "position": {
+      "episode": 2,
+      "order": 8
+    }
+  },
+  {
+    "id": "01e2ba6c6039487b",
+    "reveal": 2,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "2 / 9 · Winden",
+    "position": {
+      "episode": 2,
+      "order": 9
+    }
+  },
+  {
+    "id": "b16fb8b1dc52455e",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 1 · Episode 3",
+    "synopsis": {
+      "heading": "Familiar faces in 1986",
+      "story": "Egon Tiedemann questions Mikkel, who recognizes his parents as teenagers. Ines, a nurse, offers him shelter at the hospital. Egon is already investigating the disappearance of Ulrich’s younger brother Mads. Claudia takes over the power plant and learns that her predecessor Bernd hid radioactive waste in the caves. Helge gives her a book about time travel.",
+      "takeaway": "Mikkel calls out in the caves. Ulrich hears him from 2019. The dead birds and livestock suggest that the disturbances span both periods."
+    }
+  },
+  {
+    "id": "bdbd8e4990734cba",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 1 · Police station",
+    "position": {
+      "episode": 3,
+      "order": 1
+    }
+  },
+  {
+    "id": "edac387243934e9d",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 2 · Hospital",
+    "position": {
+      "episode": 3,
+      "order": 2
+    }
+  },
+  {
+    "id": "269d3d7bb0d44847",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 3 · Power plant",
+    "position": {
+      "episode": 3,
+      "order": 3
+    }
+  },
+  {
+    "id": "d63715c70cd14df9",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 4 · Power plant",
+    "position": {
+      "episode": 3,
+      "order": 4
+    }
+  },
+  {
+    "id": "31a51c40068a44f8",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 5 · Winden",
+    "position": {
+      "episode": 3,
+      "order": 5
+    }
+  },
+  {
+    "id": "c280ca84454a470c",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 6 · Farm",
+    "position": {
+      "episode": 3,
+      "order": 6
+    }
+  },
+  {
+    "id": "df22f04e25f74e4d",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 7 · Caves",
+    "position": {
+      "episode": 3,
+      "order": 7
+    }
+  },
+  {
+    "id": "2219aaadd83d4f6a",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 8 · Caves",
+    "position": {
+      "episode": 3,
+      "order": 8
+    }
+  },
+  {
+    "id": "c3e521a0a6b34f55",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 9 · School",
+    "position": {
+      "episode": 3,
+      "order": 9
+    }
+  },
+  {
+    "id": "c16ecd99ca9f4bce",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 10 · Winden",
+    "position": {
+      "episode": 3,
+      "order": 10
+    }
+  },
+  {
+    "id": "dec42687588e43d8",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 11 · Power plant",
+    "position": {
+      "episode": 3,
+      "order": 11
+    }
+  },
+  {
+    "id": "3fbdbbef91804346",
+    "reveal": 3,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "cd0343b12f0a4921",
+        "locator": "Episode 3 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "3 / 12 · Caves",
+    "position": {
+      "episode": 3,
+      "order": 12
+    }
+  },
+  {
+    "id": "973770f68a484ecd",
+    "reveal": 4,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "004d54e0874c4937",
+        "locator": "Episode 4 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 1 · Episode 4",
+    "synopsis": {
+      "heading": "A watch for Charlotte",
+      "story": "Jonas finds his father’s maps of the caves. Charlotte connects the dead birds to the boy’s injuries and finds evidence that Peter was driving on the night Mikkel vanished. Their daughter Elisabeth returns late with a pocket watch bearing Charlotte’s name. A man called Noah gave it to her. Peter’s father Helge is wandering the woods, determined to stop Noah.",
+      "takeaway": "Noah’s name turns up again when a stranger approaches Elisabeth’s friend Yasin. Charlotte’s family now has several links to the case."
+    }
+  },
+  {
+    "id": "4f9c777bd47c4bb1",
+    "reveal": 4,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "004d54e0874c4937",
+        "locator": "Episode 4 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "4 / 1 · Studio attic",
+    "position": {
+      "episode": 4,
+      "order": 1
+    }
+  },
+  {
+    "id": "0f1b60d7c71f4fc2",
+    "reveal": 4,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "004d54e0874c4937",
+        "locator": "Episode 4 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "4 / 2 · Police station",
+    "position": {
+      "episode": 4,
+      "order": 2
+    }
+  },
+  {
+    "id": "63d9890bba384b82",
+    "reveal": 4,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "004d54e0874c4937",
+        "locator": "Episode 4 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "4 / 3 · School",
+    "position": {
+      "episode": 4,
+      "order": 3
+    }
+  },
+  {
+    "id": "ea76d7e112ec468e",
+    "reveal": 4,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "004d54e0874c4937",
+        "locator": "Episode 4 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "4 / 4 · Doppler residence",
+    "position": {
+      "episode": 4,
+      "order": 4
+    }
+  },
+  {
+    "id": "5e4bdd7c6a6d4343",
+    "reveal": 4,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "004d54e0874c4937",
+        "locator": "Episode 4 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "4 / 5 · Forest",
+    "position": {
+      "episode": 4,
+      "order": 5
+    }
+  },
+  {
+    "id": "0ea281a337a84667",
+    "reveal": 4,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "004d54e0874c4937",
+        "locator": "Episode 4 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "4 / 6 · Winden",
+    "position": {
+      "episode": 4,
+      "order": 6
+    }
+  },
+  {
+    "id": "a0466b564c9c4c33",
+    "reveal": 4,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "004d54e0874c4937",
+        "locator": "Episode 4 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "4 / 7 · Doppler residence",
+    "position": {
+      "episode": 4,
+      "order": 7
+    }
+  },
+  {
+    "id": "ec99142ce6f84c46",
+    "reveal": 4,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "004d54e0874c4937",
+        "locator": "Episode 4 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "4 / 8 · Winden",
+    "position": {
+      "episode": 4,
+      "order": 8
+    }
+  },
+  {
+    "id": "b74a59ff583f49c5",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 1 · Episode 5",
+    "synopsis": {
+      "heading": "Michael’s letter",
+      "story": "In 1986, Noah visits Mikkel in the hospital. Hannah falsely accuses Ulrich of assaulting Katharina, and Egon arrests him. In 2019, Yasin is missing. A call on Erik’s phone brings Bartosz to Noah. The stranger arranges for Jonas to receive a lamp, a Geiger counter and Michael’s letter.",
+      "takeaway": "Mikkel grew up with Ines, took the name Michael Kahnwald and became Jonas’s father. Martha is Jonas’s aunt."
+    }
+  },
+  {
+    "id": "bb04d0c102604730",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "5 / 1 · Hospital",
+    "position": {
+      "episode": 5,
+      "order": 1
+    }
+  },
+  {
+    "id": "29c3c8d74181416d",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "5 / 2 · Police station",
+    "position": {
+      "episode": 5,
+      "order": 2
+    }
+  },
+  {
+    "id": "1f8431f88a93497f",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "5 / 3 · Police station",
+    "position": {
+      "episode": 5,
+      "order": 3
+    }
+  },
+  {
+    "id": "f76c2c96c75b463d",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "5 / 4 · Hotel",
+    "position": {
+      "episode": 5,
+      "order": 4
+    }
+  },
+  {
+    "id": "4fa212973d66457a",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "5 / 5 · Cemetery",
+    "position": {
+      "episode": 5,
+      "order": 5
+    }
+  },
+  {
+    "id": "0e9a1a87926a4a20",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "5 / 6 · Winden",
+    "position": {
+      "episode": 5,
+      "order": 6
+    }
+  },
+  {
+    "id": "ecaf59b1df134cdd",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "5 / 7 · School",
+    "position": {
+      "episode": 5,
+      "order": 7
+    }
+  },
+  {
+    "id": "2b20d9279ce14349",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "5 / 8 · Kahnwald house",
+    "position": {
+      "episode": 5,
+      "order": 8
+    }
+  },
+  {
+    "id": "28bc642dba1a43ea",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "5 / 9 · Winden",
+    "position": {
+      "episode": 5,
+      "order": 9
+    }
+  },
+  {
+    "id": "326caea2707445fb",
+    "reveal": 5,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "04979d14fb144a68",
+        "locator": "Episode 5 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "5 / 10 · Winden",
+    "position": {
+      "episode": 5,
+      "order": 10
+    }
+  },
+  {
+    "id": "5061a7d8104248f7",
+    "reveal": 6,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "dd89638a32ed475c",
+        "locator": "Episode 6 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 1 · Episode 6",
+    "synopsis": {
+      "heading": "The boy in the woods",
+      "story": "Ulrich learns that his father Tronte was seeing Claudia when Mads vanished. Regina, who has just learned she has cancer, helps Ulrich realize Hannah was behind his arrest in 1986. At the morgue he recognizes a scar on the dead boy. Jonas takes the stranger’s equipment and follows the map through a door in the caves.",
+      "takeaway": "The body is Mads, still a child after 33 years. Jonas emerges in 1986 and sees a missing-person notice for him."
+    }
+  },
+  {
+    "id": "6f73ac02259c4323",
+    "reveal": 6,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "dd89638a32ed475c",
+        "locator": "Episode 6 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "6 / 1 · Winden",
+    "position": {
+      "episode": 6,
+      "order": 1
+    }
+  },
+  {
+    "id": "a067c2e21ee24845",
+    "reveal": 6,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "dd89638a32ed475c",
+        "locator": "Episode 6 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "6 / 2 · Hotel",
+    "position": {
+      "episode": 6,
+      "order": 2
+    }
+  },
+  {
+    "id": "c8874bbb4d2a4c3f",
+    "reveal": 6,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "dd89638a32ed475c",
+        "locator": "Episode 6 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "6 / 3 · Kahnwald house",
+    "position": {
+      "episode": 6,
+      "order": 3
+    }
+  },
+  {
+    "id": "8df05e11f0b34a3e",
+    "reveal": 6,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "dd89638a32ed475c",
+        "locator": "Episode 6 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "6 / 4 · Morgue",
+    "position": {
+      "episode": 6,
+      "order": 4
+    }
+  },
+  {
+    "id": "5138f3502b02467e",
+    "reveal": 6,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "dd89638a32ed475c",
+        "locator": "Episode 6 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "6 / 5 · Caves",
+    "position": {
+      "episode": 6,
+      "order": 5
+    }
+  },
+  {
+    "id": "8594f2684a334945",
+    "reveal": 6,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "dd89638a32ed475c",
+        "locator": "Episode 6 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "6 / 6 · Road",
+    "position": {
+      "episode": 6,
+      "order": 6
+    }
+  },
+  {
+    "id": "f2c05a7c3a094a2f",
+    "reveal": 6,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "dd89638a32ed475c",
+        "locator": "Episode 6 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "6 / 7 · Winden",
+    "position": {
+      "episode": 6,
+      "order": 7
+    }
+  },
+  {
+    "id": "dac0e37e9df14ddf",
+    "reveal": 6,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "dd89638a32ed475c",
+        "locator": "Episode 6 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "6 / 8 · Kahnwald house",
+    "position": {
+      "episode": 6,
+      "order": 8
+    }
+  },
+  {
+    "id": "0921af1c1be04355",
+    "reveal": 7,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "db62bda53e354b23",
+        "locator": "Episode 7 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 1 · Episode 7",
+    "synopsis": {
+      "heading": "The cost of bringing Mikkel home",
+      "story": "The stranger finds Jonas near the hospital and explains what bringing Mikkel back would mean for Jonas’s own existence. In 2019, Charlotte finds a sealed door beneath the plant. Egon’s old notes lead Ulrich to Helge. Suspended after confronting him, Ulrich follows the older man into the caves.",
+      "takeaway": "Ulrich suspects Helge is moving children through time. In 1953, Noah and Helge are together in the bunker with Yasin’s body."
+    }
+  },
+  {
+    "id": "da945fb863ee4127",
+    "reveal": 7,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "db62bda53e354b23",
+        "locator": "Episode 7 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "7 / 1 · Police station",
+    "position": {
+      "episode": 7,
+      "order": 1
+    }
+  },
+  {
+    "id": "a213785541f14595",
+    "reveal": 7,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "db62bda53e354b23",
+        "locator": "Episode 7 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "7 / 2 · Hospital",
+    "position": {
+      "episode": 7,
+      "order": 2
+    }
+  },
+  {
+    "id": "21d532e1de504e7b",
+    "reveal": 7,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "db62bda53e354b23",
+        "locator": "Episode 7 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "7 / 3 · Caves",
+    "position": {
+      "episode": 7,
+      "order": 3
+    }
+  },
+  {
+    "id": "c47be0e0f6fe409e",
+    "reveal": 7,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "db62bda53e354b23",
+        "locator": "Episode 7 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "7 / 4 · Nursing home",
+    "position": {
+      "episode": 7,
+      "order": 4
+    }
+  },
+  {
+    "id": "d54c5a81a6244cda",
+    "reveal": 7,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "db62bda53e354b23",
+        "locator": "Episode 7 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "7 / 5 · Caves",
+    "position": {
+      "episode": 7,
+      "order": 5
+    }
+  },
+  {
+    "id": "59370e3419ac473f",
+    "reveal": 7,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "db62bda53e354b23",
+        "locator": "Episode 7 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "7 / 6 · Bunker",
+    "position": {
+      "episode": 7,
+      "order": 6
+    }
+  },
+  {
+    "id": "45f10ce624e84815",
+    "reveal": 7,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "db62bda53e354b23",
+        "locator": "Episode 7 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "7 / 7 · Police station",
+    "position": {
+      "episode": 7,
+      "order": 7
+    }
+  },
+  {
+    "id": "1bce2c907315437c",
+    "reveal": 7,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "db62bda53e354b23",
+        "locator": "Episode 7 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "7 / 8 · Police station",
+    "position": {
+      "episode": 7,
+      "order": 8
+    }
+  },
+  {
+    "id": "5bdeaf96f83844de",
+    "reveal": 7,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "db62bda53e354b23",
+        "locator": "Episode 7 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "7 / 9 · Winden",
+    "position": {
+      "episode": 7,
+      "order": 9
+    }
+  },
+  {
+    "id": "403a8b29f7354c05",
+    "reveal": 8,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2272a449baba47d7",
+        "locator": "Episode 8 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 1 · Episode 8",
+    "synopsis": {
+      "heading": "Ulrich’s intervention",
+      "story": "Ulrich emerges in 1953, where two children’s bodies have been found at the future site of the plant. He meets his father Tronte as a boy and shows clockmaker H. G. Tannhaus a book he hasn’t written yet. Convinced he can prevent the abductions, Ulrich attacks young Helge and leaves him in the bunker.",
+      "takeaway": "Ulrich leaves his phone in the clock shop. In 1986, the stranger brings Tannhaus a damaged machine, and the clockmaker has a second version."
+    }
+  },
+  {
+    "id": "638bf786cf3e412a",
+    "reveal": 8,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2272a449baba47d7",
+        "locator": "Episode 8 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "8 / 1 · Power plant",
+    "position": {
+      "episode": 8,
+      "order": 1
+    }
+  },
+  {
+    "id": "46597f7db49f4ae5",
+    "reveal": 8,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2272a449baba47d7",
+        "locator": "Episode 8 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "8 / 2 · Road",
+    "position": {
+      "episode": 8,
+      "order": 2
+    }
+  },
+  {
+    "id": "f8e3fbf959194ee9",
+    "reveal": 8,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2272a449baba47d7",
+        "locator": "Episode 8 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "8 / 3 · Clock shop",
+    "position": {
+      "episode": 8,
+      "order": 3
+    }
+  },
+  {
+    "id": "e2ae845ded874a89",
+    "reveal": 8,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2272a449baba47d7",
+        "locator": "Episode 8 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "8 / 4 · Bunker",
+    "position": {
+      "episode": 8,
+      "order": 4
+    }
+  },
+  {
+    "id": "dfafa3e3fc6f4f50",
+    "reveal": 8,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2272a449baba47d7",
+        "locator": "Episode 8 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "8 / 5 · Clock shop",
+    "position": {
+      "episode": 8,
+      "order": 5
+    }
+  },
+  {
+    "id": "afd5ddbcad9a4afd",
+    "reveal": 8,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2272a449baba47d7",
+        "locator": "Episode 8 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "8 / 6 · Clock shop",
+    "position": {
+      "episode": 8,
+      "order": 6
+    }
+  },
+  {
+    "id": "cdeb88cb12ee4aaa",
+    "reveal": 8,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2272a449baba47d7",
+        "locator": "Episode 8 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "8 / 7 · Caves",
+    "position": {
+      "episode": 8,
+      "order": 7
+    }
+  },
+  {
+    "id": "c304abe4ea2246b2",
+    "reveal": 8,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2272a449baba47d7",
+        "locator": "Episode 8 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "8 / 8 · Winden",
+    "position": {
+      "episode": 8,
+      "order": 8
+    }
+  },
+  {
+    "id": "55f6a33f3cf34898",
+    "reveal": 8,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2272a449baba47d7",
+        "locator": "Episode 8 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "8 / 9 · Winden",
+    "position": {
+      "episode": 8,
+      "order": 9
+    }
+  },
+  {
+    "id": "cddb82195528418a",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 1 · Episode 9",
+    "synopsis": {
+      "heading": "Secrets used as leverage",
+      "story": "In 1986, Hannah discovers that the young man calling himself Aleksander Köhler has papers identifying him as Boris Niewald. Claudia hires him to seal the waste away. She also finds her childhood dog Gretchen, unchanged since disappearing in 1953. In 2019, Hannah uses Aleksander’s secret against him, and Bartosz agrees to work with Noah.",
+      "takeaway": "Egon arrests Ulrich in 1953. An older Claudia gives Tannhaus plans for the machine the stranger will later bring him."
+    }
+  },
+  {
+    "id": "475717667be34b02",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "9 / 1 · Forest",
+    "position": {
+      "episode": 9,
+      "order": 1
+    }
+  },
+  {
+    "id": "8442af188d1b4700",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "9 / 2 · Power plant",
+    "position": {
+      "episode": 9,
+      "order": 2
+    }
+  },
+  {
+    "id": "027cdad2f2f64585",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "9 / 3 · Power plant",
+    "position": {
+      "episode": 9,
+      "order": 3
+    }
+  },
+  {
+    "id": "1f4c9598e3894346",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "9 / 4 · Hotel",
+    "position": {
+      "episode": 9,
+      "order": 4
+    }
+  },
+  {
+    "id": "7719aeb46599485a",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "9 / 5 · Winden",
+    "position": {
+      "episode": 9,
+      "order": 5
+    }
+  },
+  {
+    "id": "a15621a5bd3c4032",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "9 / 6 · Winden",
+    "position": {
+      "episode": 9,
+      "order": 6
+    }
+  },
+  {
+    "id": "5c61c90fb7b9468b",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "9 / 7 · Police station",
+    "position": {
+      "episode": 9,
+      "order": 7
+    }
+  },
+  {
+    "id": "6ed18d1ef78c402d",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "9 / 8 · Clock shop",
+    "position": {
+      "episode": 9,
+      "order": 8
+    }
+  },
+  {
+    "id": "d65a9ed45c3443e9",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "9 / 9 · Caves",
+    "position": {
+      "episode": 9,
+      "order": 9
+    }
+  },
+  {
+    "id": "c37d7cf89c98490f",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "9 / 10 · Winden",
+    "position": {
+      "episode": 9,
+      "order": 10
+    }
+  },
+  {
+    "id": "637f601d1e4442ac",
+    "reveal": 9,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9c1a2fc37aaf47e8",
+        "locator": "Episode 9 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "9 / 11 · Winden",
+    "position": {
+      "episode": 9,
+      "order": 11
+    }
+  },
+  {
+    "id": "4834d05ef871434e",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 1 · Episode 10",
+    "synopsis": {
+      "heading": "The bunker opens",
+      "story": "Peter saw Mads’s body appear in the bunker. Claudia instructed him and Tronte to move it to the woods. Older Helge tries to stop his younger self and dies in a crash. Jonas returns to rescue Mikkel, but Noah and Helge imprison him. The stranger visits and explains why he won’t let Jonas out.",
+      "takeaway": "The stranger is Jonas as an adult. When he activates the machine, a rift connects the boys in the bunker. Young Helge moves from 1953 to 1986, and Jonas wakes in a devastated future."
+    }
+  },
+  {
+    "id": "32819f50d50a4d95",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 1 · Bunker",
+    "position": {
+      "episode": 10,
+      "order": 1
+    }
+  },
+  {
+    "id": "9cc7b12015f1461a",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 2 · Bunker",
+    "position": {
+      "episode": 10,
+      "order": 2
+    }
+  },
+  {
+    "id": "2c07ae9989054946",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 3 · Road",
+    "position": {
+      "episode": 10,
+      "order": 3
+    }
+  },
+  {
+    "id": "6b417de1b8f74f9f",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 4 · Bunker",
+    "position": {
+      "episode": 10,
+      "order": 4
+    }
+  },
+  {
+    "id": "04d8734bb98a454a",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 5 · Bunker",
+    "position": {
+      "episode": 10,
+      "order": 5
+    }
+  },
+  {
+    "id": "8375d7721b5142aa",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 6 · Clock shop",
+    "position": {
+      "episode": 10,
+      "order": 6
+    }
+  },
+  {
+    "id": "617b8dd6742c40ae",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 7 · Caves",
+    "position": {
+      "episode": 10,
+      "order": 7
+    }
+  },
+  {
+    "id": "7e4374452517432e",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 8 · Winden",
+    "position": {
+      "episode": 10,
+      "order": 8
+    }
+  },
+  {
+    "id": "41f43bcf854d4cbc",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 9 · Bunker",
+    "position": {
+      "episode": 10,
+      "order": 9
+    }
+  },
+  {
+    "id": "948caf08ebad4f41",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 10 · Bunker",
+    "position": {
+      "episode": 10,
+      "order": 10
+    }
+  },
+  {
+    "id": "b3d7e771f06f49e4",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 11 · Winden",
+    "position": {
+      "episode": 10,
+      "order": 11
+    }
+  },
+  {
+    "id": "34a23f4751174097",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 12 · Caves",
+    "position": {
+      "episode": 10,
+      "order": 12
+    }
+  },
+  {
+    "id": "f8f91c5d41b64e53",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 13 · Winden",
+    "position": {
+      "episode": 10,
+      "order": 13
+    }
+  },
+  {
+    "id": "d1e5a5ff05a8427d",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 14 · Police station",
+    "position": {
+      "episode": 10,
+      "order": 14
+    }
+  },
+  {
+    "id": "714aa73880de45b3",
+    "reveal": 10,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "c256b663e9304e88",
+        "locator": "Episode 10 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "10 / 15 · Winden",
+    "position": {
+      "episode": 10,
+      "order": 15
+    }
+  },
+  {
+    "id": "53eeb9fd9a5649c6",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 2 · Episode 1",
+    "synopsis": {
+      "heading": "Six days left",
+      "story": "In 1921, a young Noah kills his fellow excavator. His older self takes orders from Adam, the leader of Sic Mundus, who wants missing diary pages. In June 2020, investigator Clausen joins Charlotte’s inquiry. Katharina searches for her family, and the adult Jonas reveals himself to Hannah. In 2053, Elisabeth leads the survivors and forbids entry to the power plant.",
+      "takeaway": "An apocalypse is due on June 27, 2020. In the ruins of the plant, teenage Jonas discovers a suspended mass of dark matter."
+    }
+  },
+  {
+    "id": "8443045e6fc24b7b",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "11 / 1 · Caves",
+    "position": {
+      "episode": 11,
+      "order": 1
+    }
+  },
+  {
+    "id": "fb9a198a0fb34167",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "11 / 2 · Meeting hall",
+    "position": {
+      "episode": 11,
+      "order": 2
+    }
+  },
+  {
+    "id": "77503b8c74fa4be9",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "11 / 3 · Police station",
+    "position": {
+      "episode": 11,
+      "order": 3
+    }
+  },
+  {
+    "id": "a6c3bb8448714d0d",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "11 / 4 · Caves",
+    "position": {
+      "episode": 11,
+      "order": 4
+    }
+  },
+  {
+    "id": "2b060f0b09cc46f9",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "11 / 5 · Kahnwald house",
+    "position": {
+      "episode": 11,
+      "order": 5
+    }
+  },
+  {
+    "id": "a0fd0486c4c4486e",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "11 / 6 · Power plant",
+    "position": {
+      "episode": 11,
+      "order": 6
+    }
+  },
+  {
+    "id": "0f204473a25a475b",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "11 / 7 · Power plant",
+    "position": {
+      "episode": 11,
+      "order": 7
+    }
+  },
+  {
+    "id": "337653a93c854c82",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "11 / 8 · Power plant",
+    "position": {
+      "episode": 11,
+      "order": 8
+    }
+  },
+  {
+    "id": "08343a663bac49d4",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "11 / 9 · Winden",
+    "position": {
+      "episode": 11,
+      "order": 9
+    }
+  },
+  {
+    "id": "82ccbdd7c39b44a1",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "11 / 10 · Meeting hall",
+    "position": {
+      "episode": 11,
+      "order": 10
+    }
+  },
+  {
+    "id": "ae7f1646aad54ea9",
+    "reveal": 11,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "3046f752c72844f0",
+        "locator": "Episode 11 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "11 / 11 · Winden",
+    "position": {
+      "episode": 11,
+      "order": 11
+    }
+  },
+  {
+    "id": "09f3752bd2394848",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 2 · Episode 2",
+    "synopsis": {
+      "heading": "A visit to the past",
+      "story": "Claudia’s older self visits her in 1987 and supplies the coordinates of a buried time machine. Retired Egon questions Helge and visits an elderly Ulrich in a psychiatric facility. In 2020, Regina turns over the stranger’s papers. Adult Jonas takes Hannah to 1987 to see Mikkel for herself.",
+      "takeaway": "Hannah understands who Michael was. In 2053, Claudia’s recordings help teenage Jonas stabilize the mass. With Silja’s help he enters it, leaving his destination unknown."
+    }
+  },
+  {
+    "id": "64e4ddd6254a4701",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "12 / 1 · Power plant",
+    "position": {
+      "episode": 12,
+      "order": 1
+    }
+  },
+  {
+    "id": "b20ec1857f3248a2",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "12 / 2 · Psychiatric clinic",
+    "position": {
+      "episode": 12,
+      "order": 2
+    }
+  },
+  {
+    "id": "66862a1f42a44d13",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "12 / 3 · Hotel",
+    "position": {
+      "episode": 12,
+      "order": 3
+    }
+  },
+  {
+    "id": "3b734723845d4fca",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "12 / 4 · Kahnwald house",
+    "position": {
+      "episode": 12,
+      "order": 4
+    }
+  },
+  {
+    "id": "d6af125703a948f7",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "12 / 5 · Ines’s home",
+    "position": {
+      "episode": 12,
+      "order": 5
+    }
+  },
+  {
+    "id": "418dd6625c704e87",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "12 / 6 · Power plant",
+    "position": {
+      "episode": 12,
+      "order": 6
+    }
+  },
+  {
+    "id": "9500db8579864488",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "12 / 7 · Prison",
+    "position": {
+      "episode": 12,
+      "order": 7
+    }
+  },
+  {
+    "id": "18a7854a05bd4f34",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "12 / 8 · Power plant",
+    "position": {
+      "episode": 12,
+      "order": 8
+    }
+  },
+  {
+    "id": "29ec6e05ceb9420c",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "12 / 9 · Claudia’s garden",
+    "position": {
+      "episode": 12,
+      "order": 9
+    }
+  },
+  {
+    "id": "e513439a875e4ba2",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "12 / 10 · Power plant",
+    "position": {
+      "episode": 12,
+      "order": 10
+    }
+  },
+  {
+    "id": "9983586c15564aba",
+    "reveal": 12,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "98ae364c74cf4aa4",
+        "locator": "Episode 12 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "12 / 11 · Psychiatric clinic",
+    "position": {
+      "episode": 12,
+      "order": 11
+    }
+  },
+  {
+    "id": "a88222eb2fe34da5",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 2 · Episode 3",
+    "synopsis": {
+      "heading": "The missing pages",
+      "story": "Young Helge returns to 1954. Agnes gives her brother Noah information about Claudia, who delivers Tannhaus a copy of his own book before he writes it. Noah kills Claudia, reads the missing pages and conceals what he learned from Adam. In 1987, Egon shows the elderly Ulrich a photo of Mikkel and gets a desperate reaction.",
+      "takeaway": "Egon tells Claudia he has cancer. She uses the machine to reach 2020 and sees Regina gravely ill. The book raises a question about where its contents originated."
+    }
+  },
+  {
+    "id": "d877fc2279a441b3",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 1 · Bunker",
+    "position": {
+      "episode": 13,
+      "order": 1
+    }
+  },
+  {
+    "id": "5228c73120e649de",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 2 · Doppler residence",
+    "position": {
+      "episode": 13,
+      "order": 2
+    }
+  },
+  {
+    "id": "42648f7452c54d9d",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 3 · Winden",
+    "position": {
+      "episode": 13,
+      "order": 3
+    }
+  },
+  {
+    "id": "2d288391b2c34dee",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 4 · Clock shop",
+    "position": {
+      "episode": 13,
+      "order": 4
+    }
+  },
+  {
+    "id": "e6dbe40f23914ef7",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 5 · Forest",
+    "position": {
+      "episode": 13,
+      "order": 5
+    }
+  },
+  {
+    "id": "1d3752c26c364a82",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 6 · Psychiatric clinic",
+    "position": {
+      "episode": 13,
+      "order": 6
+    }
+  },
+  {
+    "id": "32bdba4abaf74579",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 7 · Caves",
+    "position": {
+      "episode": 13,
+      "order": 7
+    }
+  },
+  {
+    "id": "96daa05525c64e68",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 8 · Winden",
+    "position": {
+      "episode": 13,
+      "order": 8
+    }
+  },
+  {
+    "id": "09db268ba6524d45",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 9 · Clock shop",
+    "position": {
+      "episode": 13,
+      "order": 9
+    }
+  },
+  {
+    "id": "9c7590c92ef143fe",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 10 · Winden",
+    "position": {
+      "episode": 13,
+      "order": 10
+    }
+  },
+  {
+    "id": "5451e38d4e2e4e66",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 11 · Power plant",
+    "position": {
+      "episode": 13,
+      "order": 11
+    }
+  },
+  {
+    "id": "5c476509428d4d7e",
+    "reveal": 13,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "13 / 12 · Meeting hall",
+    "position": {
+      "episode": 13,
+      "order": 12
+    }
+  },
+  {
+    "id": "0c842b418b3a4224",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 2 · Episode 4",
+    "synopsis": {
+      "heading": "Behind the unfinished passage",
+      "story": "The injured Jonas reaches 1921, where the tunnel isn’t open yet. Young Noah takes him to Adam. In 2020, the adult Jonas and Hannah share what they know with the Dopplers and Katharina. A school photograph convinces Katharina that Mikkel was in 1986. Martha and the others find Bartosz carrying a time machine and take it from him.",
+      "takeaway": "Adam identifies himself as an older Jonas. Claudia finds a report of Egon’s death in the library and returns to 1987 knowing when she could lose him."
+    }
+  },
+  {
+    "id": "0582bddab0024b4f",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "14 / 1 · Winden",
+    "position": {
+      "episode": 14,
+      "order": 1
+    }
+  },
+  {
+    "id": "94692c6e3a9a4dcb",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "14 / 2 · Caves",
+    "position": {
+      "episode": 14,
+      "order": 2
+    }
+  },
+  {
+    "id": "489d32d8e65b4811",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "14 / 3 · Meeting hall",
+    "position": {
+      "episode": 14,
+      "order": 3
+    }
+  },
+  {
+    "id": "0d86850e689b437f",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "14 / 4 · Bunker",
+    "position": {
+      "episode": 14,
+      "order": 4
+    }
+  },
+  {
+    "id": "7a8bf4f4f1924b13",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "14 / 5 · Library",
+    "position": {
+      "episode": 14,
+      "order": 5
+    }
+  },
+  {
+    "id": "cf4340e54d0c461e",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "14 / 6 · Winden",
+    "position": {
+      "episode": 14,
+      "order": 6
+    }
+  },
+  {
+    "id": "a14f18647c20430a",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "14 / 7 · Caves",
+    "position": {
+      "episode": 14,
+      "order": 7
+    }
+  },
+  {
+    "id": "e722009a254b4ac9",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "14 / 8 · School",
+    "position": {
+      "episode": 14,
+      "order": 8
+    }
+  },
+  {
+    "id": "cb1a5901ca81489e",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "14 / 9 · Power plant",
+    "position": {
+      "episode": 14,
+      "order": 9
+    }
+  },
+  {
+    "id": "e374e2b962594a14",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "14 / 10 · Police station",
+    "position": {
+      "episode": 14,
+      "order": 10
+    }
+  },
+  {
+    "id": "1b10b385cd574dfd",
+    "reveal": 14,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ef6c5ab2002a4c49",
+        "locator": "Episode 14 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "14 / 11 · Bunker",
+    "position": {
+      "episode": 14,
+      "order": 11
+    }
+  },
+  {
+    "id": "23ed040a67014ea0",
+    "reveal": 15,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2580351ac0604d3e",
+        "locator": "Episode 15 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 2 · Episode 5",
+    "synopsis": {
+      "heading": "A route outside the cycle",
+      "story": "Adam shows Jonas a portal that can reach a chosen day without following the usual 33-year interval. Jonas wants to prevent Michael’s suicide. In 1987, Ulrich escapes the clinic and reunites with Mikkel, but police catch them before they can leave together. Bartosz demonstrates his machine by taking the others back to 1987.",
+      "takeaway": "Noah tells Charlotte he is her father. Jonas chooses to visit the day before Michael’s death."
+    }
+  },
+  {
+    "id": "323a3d0af1b64a56",
+    "reveal": 15,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2580351ac0604d3e",
+        "locator": "Episode 15 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "15 / 1 · Meeting hall",
+    "position": {
+      "episode": 15,
+      "order": 1
+    }
+  },
+  {
+    "id": "e439d7f20c364341",
+    "reveal": 15,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2580351ac0604d3e",
+        "locator": "Episode 15 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "15 / 2 · Ines’s home",
+    "position": {
+      "episode": 15,
+      "order": 2
+    }
+  },
+  {
+    "id": "541b63685f244edf",
+    "reveal": 15,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2580351ac0604d3e",
+        "locator": "Episode 15 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "15 / 3 · Caves",
+    "position": {
+      "episode": 15,
+      "order": 3
+    }
+  },
+  {
+    "id": "2837279b4a2e4f97",
+    "reveal": 15,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2580351ac0604d3e",
+        "locator": "Episode 15 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "15 / 4 · Caves",
+    "position": {
+      "episode": 15,
+      "order": 4
+    }
+  },
+  {
+    "id": "24a161554f504209",
+    "reveal": 15,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2580351ac0604d3e",
+        "locator": "Episode 15 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "15 / 5 · Caves",
+    "position": {
+      "episode": 15,
+      "order": 5
+    }
+  },
+  {
+    "id": "3d55983063934968",
+    "reveal": 15,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2580351ac0604d3e",
+        "locator": "Episode 15 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "15 / 6 · Clock shop",
+    "position": {
+      "episode": 15,
+      "order": 6
+    }
+  },
+  {
+    "id": "0f070d058212465d",
+    "reveal": 15,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2580351ac0604d3e",
+        "locator": "Episode 15 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "15 / 7 · Winden",
+    "position": {
+      "episode": 15,
+      "order": 7
+    }
+  },
+  {
+    "id": "2d3242860bd34db1",
+    "reveal": 15,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2580351ac0604d3e",
+        "locator": "Episode 15 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "15 / 8 · Doppler residence",
+    "position": {
+      "episode": 15,
+      "order": 8
+    }
+  },
+  {
+    "id": "b438c228f1244280",
+    "reveal": 16,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "e8824b19243d4b3e",
+        "locator": "Episode 16 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 2 · Episode 6",
+    "synopsis": {
+      "heading": "The warning that starts it",
+      "story": "On June 20, 2019, the visiting Jonas sees his younger self at the lake. At the Nielsens’ party, relationships begin that will shape the months ahead. Jonas goes to Michael with the letter, only to learn that Michael had no plan to die. Michael recalls that Jonas himself guided Mikkel into the passage.",
+      "takeaway": "The warning gives Michael the idea Jonas hoped to prevent. Claudia persuades them that these events are necessary for Jonas to exist."
+    }
+  },
+  {
+    "id": "87f0a9f7469f4952",
+    "reveal": 16,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "e8824b19243d4b3e",
+        "locator": "Episode 16 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "16 / 1 · Lake",
+    "position": {
+      "episode": 16,
+      "order": 1
+    }
+  },
+  {
+    "id": "e2888d6de09146d1",
+    "reveal": 16,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "e8824b19243d4b3e",
+        "locator": "Episode 16 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "16 / 2 · Lake",
+    "position": {
+      "episode": 16,
+      "order": 2
+    }
+  },
+  {
+    "id": "3a548ff06e994877",
+    "reveal": 16,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "e8824b19243d4b3e",
+        "locator": "Episode 16 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "16 / 3 · Nielsen home",
+    "position": {
+      "episode": 16,
+      "order": 3
+    }
+  },
+  {
+    "id": "395090d2657b4883",
+    "reveal": 16,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "e8824b19243d4b3e",
+        "locator": "Episode 16 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "16 / 4 · Kahnwald house",
+    "position": {
+      "episode": 16,
+      "order": 4
+    }
+  },
+  {
+    "id": "fb92fbf5cfe64eeb",
+    "reveal": 16,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "e8824b19243d4b3e",
+        "locator": "Episode 16 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "16 / 5 · Kahnwald house",
+    "position": {
+      "episode": 16,
+      "order": 5
+    }
+  },
+  {
+    "id": "7a94a6684cd24c73",
+    "reveal": 16,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "e8824b19243d4b3e",
+        "locator": "Episode 16 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "16 / 6 · Caves",
+    "position": {
+      "episode": 16,
+      "order": 6
+    }
+  },
+  {
+    "id": "2a77a958e4ae451b",
+    "reveal": 16,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "e8824b19243d4b3e",
+        "locator": "Episode 16 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "16 / 7 · Meeting hall",
+    "position": {
+      "episode": 16,
+      "order": 7
+    }
+  },
+  {
+    "id": "ef78f627bb7d4fdd",
+    "reveal": 16,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "e8824b19243d4b3e",
+        "locator": "Episode 16 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "16 / 8 · Kahnwald house",
+    "position": {
+      "episode": 16,
+      "order": 8
+    }
+  },
+  {
+    "id": "e890617b8c3d43e4",
+    "reveal": 16,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "e8824b19243d4b3e",
+        "locator": "Episode 16 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "16 / 9 · Nielsen home",
+    "position": {
+      "episode": 16,
+      "order": 9
+    }
+  },
+  {
+    "id": "21b213fc85d84b23",
+    "reveal": 17,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4e413fc65c234f74",
+        "locator": "Episode 17 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 2 · Episode 7",
+    "synopsis": {
+      "heading": "Trying to save Egon",
+      "story": "Hannah takes the machine to 1954, visits Ulrich and leaves him imprisoned. In 1987, Egon realizes Claudia knows about the caves. As they struggle over a call to the police, he falls and suffers a fatal injury. Jonas arrives to take Claudia with him. In 2020, Martha meets the adult Jonas.",
+      "takeaway": "Claudia’s attempt to save Egon helped cause his death. Clausen’s missing brother was named Aleksander Köhler, the name the plant director took."
+    }
+  },
+  {
+    "id": "10c243aa47914acb",
+    "reveal": 17,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4e413fc65c234f74",
+        "locator": "Episode 17 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "17 / 1 · Psychiatric clinic",
+    "position": {
+      "episode": 17,
+      "order": 1
+    }
+  },
+  {
+    "id": "c43f4ea108dc41c0",
+    "reveal": 17,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4e413fc65c234f74",
+        "locator": "Episode 17 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "17 / 2 · Winden",
+    "position": {
+      "episode": 17,
+      "order": 2
+    }
+  },
+  {
+    "id": "df70864f26d44dff",
+    "reveal": 17,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4e413fc65c234f74",
+        "locator": "Episode 17 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "17 / 3 · Winden",
+    "position": {
+      "episode": 17,
+      "order": 3
+    }
+  },
+  {
+    "id": "32662adbfba443e9",
+    "reveal": 17,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4e413fc65c234f74",
+        "locator": "Episode 17 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "17 / 4 · Winden",
+    "position": {
+      "episode": 17,
+      "order": 4
+    }
+  },
+  {
+    "id": "e6654ccb8eb641de",
+    "reveal": 17,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4e413fc65c234f74",
+        "locator": "Episode 17 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "17 / 5 · Kahnwald house",
+    "position": {
+      "episode": 17,
+      "order": 5
+    }
+  },
+  {
+    "id": "110b531797b04b28",
+    "reveal": 17,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4e413fc65c234f74",
+        "locator": "Episode 17 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "17 / 6 · Police station",
+    "position": {
+      "episode": 17,
+      "order": 6
+    }
+  },
+  {
+    "id": "a1481ad7c54d41ea",
+    "reveal": 17,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4e413fc65c234f74",
+        "locator": "Episode 17 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "17 / 7 · Kahnwald house",
+    "position": {
+      "episode": 17,
+      "order": 7
+    }
+  },
+  {
+    "id": "21a98bf6b4c44525",
+    "reveal": 17,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4e413fc65c234f74",
+        "locator": "Episode 17 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "17 / 8 · Police station",
+    "position": {
+      "episode": 17,
+      "order": 8
+    }
+  },
+  {
+    "id": "029d9f7170384d23",
+    "reveal": 17,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4e413fc65c234f74",
+        "locator": "Episode 17 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "17 / 9 · Winden",
+    "position": {
+      "episode": 17,
+      "order": 9
+    }
+  },
+  {
+    "id": "6f958b60993c49c0",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 2 · Episode 8",
+    "synopsis": {
+      "heading": "The day of the disaster",
+      "story": "In 1921, Noah confronts Adam and Agnes kills Noah. Adam explains that Elisabeth is Charlotte’s mother as well as her daughter. In 2020, Clausen has the waste containers opened. Charlotte and Elisabeth see one another across a portal. Several survivors gather in the bunker, while adult Jonas escapes with Magnus, Franziska and Bartosz.",
+      "takeaway": "Adam kills Martha in front of teenage Jonas. Another Martha appears with a golden sphere and says she comes from a different world."
+    }
+  },
+  {
+    "id": "d68e44d7058d4979",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 1 · Meeting hall",
+    "position": {
+      "episode": 18,
+      "order": 1
+    }
+  },
+  {
+    "id": "ccc2f6db30f34dca",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 2 · Bunker",
+    "position": {
+      "episode": 18,
+      "order": 2
+    }
+  },
+  {
+    "id": "1d1b8832e9d14975",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 3 · Kahnwald house",
+    "position": {
+      "episode": 18,
+      "order": 3
+    }
+  },
+  {
+    "id": "23fc4687b776425a",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 4 · Power plant",
+    "position": {
+      "episode": 18,
+      "order": 4
+    }
+  },
+  {
+    "id": "a0d71ce76f2e470a",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 5 · Power plant",
+    "position": {
+      "episode": 18,
+      "order": 5
+    }
+  },
+  {
+    "id": "80c3e645802d46e9",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 6 · Winden",
+    "position": {
+      "episode": 18,
+      "order": 6
+    }
+  },
+  {
+    "id": "4a38ff01dea2458e",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 7 · Kahnwald house",
+    "position": {
+      "episode": 18,
+      "order": 7
+    }
+  },
+  {
+    "id": "d9619cb1256448d9",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 8 · Meeting hall",
+    "position": {
+      "episode": 18,
+      "order": 8
+    }
+  },
+  {
+    "id": "0a8131440dba4b9a",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 9 · Kahnwald house",
+    "position": {
+      "episode": 18,
+      "order": 9
+    }
+  },
+  {
+    "id": "2d6f8f1b9fc849ea",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 10 · Caves",
+    "position": {
+      "episode": 18,
+      "order": 10
+    }
+  },
+  {
+    "id": "eb8110a626a04322",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 11 · Caves",
+    "position": {
+      "episode": 18,
+      "order": 11
+    }
+  },
+  {
+    "id": "a9bffef512304558",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 12 · Caves",
+    "position": {
+      "episode": 18,
+      "order": 12
+    }
+  },
+  {
+    "id": "22c05c19869c4025",
+    "reveal": 18,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "932e7eeb3e68446e",
+        "locator": "Episode 18 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "18 / 13 · Meeting hall",
+    "position": {
+      "episode": 18,
+      "order": 13
+    }
+  },
+  {
+    "id": "57054f644a674975",
+    "reveal": 19,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2ca4c369c5d7420b",
+        "locator": "Episode 19 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 3 · Episode 1",
+    "synopsis": {
+      "heading": "A world without Jonas",
+      "story": "The visiting Martha takes Jonas to November 2019 in a second Winden. He has no counterpart there. Martha is dating Kilian, Ulrich is married to Hannah, and the teenagers find Mads’s body in the bunker. An older Martha warns Jonas that this world faces destruction too. Three figures of different ages burn the Sic Mundus headquarters and steal the plant keys.",
+      "takeaway": "The group that escaped with adult Jonas is stranded in 1888. The visiting Martha finds him there, but he doesn’t remember being rescued by her."
+    }
+  },
+  {
+    "id": "e46112c5d92c4d6b",
+    "reveal": 19,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2ca4c369c5d7420b",
+        "locator": "Episode 19 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "19 / 1 · Meeting hall",
+    "position": {
+      "episode": 19,
+      "order": 1
+    }
+  },
+  {
+    "id": "0db84250e61f4e86",
+    "reveal": 19,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2ca4c369c5d7420b",
+        "locator": "Episode 19 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "19 / 2 · Doppler residence",
+    "position": {
+      "episode": 19,
+      "order": 2
+    }
+  },
+  {
+    "id": "0b6f9c43199c499d",
+    "reveal": 19,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2ca4c369c5d7420b",
+        "locator": "Episode 19 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "19 / 3 · Caves · II",
+    "position": {
+      "episode": 19,
+      "order": 3
+    }
+  },
+  {
+    "id": "515aa915b7894acd",
+    "reveal": 19,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2ca4c369c5d7420b",
+        "locator": "Episode 19 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "19 / 4 · School · II",
+    "position": {
+      "episode": 19,
+      "order": 4
+    }
+  },
+  {
+    "id": "725dfd877a584f0c",
+    "reveal": 19,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2ca4c369c5d7420b",
+        "locator": "Episode 19 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "19 / 5 · Nielsen home · II",
+    "position": {
+      "episode": 19,
+      "order": 5
+    }
+  },
+  {
+    "id": "e6fee0675d0241b1",
+    "reveal": 19,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2ca4c369c5d7420b",
+        "locator": "Episode 19 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "19 / 6 · Bunker · II",
+    "position": {
+      "episode": 19,
+      "order": 6
+    }
+  },
+  {
+    "id": "8b35867010ff47c7",
+    "reveal": 19,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2ca4c369c5d7420b",
+        "locator": "Episode 19 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "19 / 7 · Winden · II",
+    "position": {
+      "episode": 19,
+      "order": 7
+    }
+  },
+  {
+    "id": "311a744599e74c3e",
+    "reveal": 19,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2ca4c369c5d7420b",
+        "locator": "Episode 19 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "19 / 8 · Factory",
+    "position": {
+      "episode": 19,
+      "order": 8
+    }
+  },
+  {
+    "id": "c1d28493022c497a",
+    "reveal": 19,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2ca4c369c5d7420b",
+        "locator": "Episode 19 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "19 / 9 · Factory",
+    "position": {
+      "episode": 19,
+      "order": 9
+    }
+  },
+  {
+    "id": "1c4a3636136f4289",
+    "reveal": 19,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "2ca4c369c5d7420b",
+        "locator": "Episode 19 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "19 / 10 · Winden · II",
+    "position": {
+      "episode": 19,
+      "order": 10
+    }
+  },
+  {
+    "id": "9d7f10162c0c483b",
+    "reveal": 20,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "00d16e0db67d4ae9",
+        "locator": "Episode 20 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 3 · Episode 2",
+    "synopsis": {
+      "heading": "The other family tree",
+      "story": "In 1888, Martha explains the second world to the stranded travelers and tells Bartosz that Jonas becomes Adam. In 1987, Katharina finds Ulrich at the clinic and promises to free him. In the aftermath of the disaster, Tronte kills the dying Regina. Peter and Elisabeth keep searching for their family.",
+      "takeaway": "The older Martha shows Jonas a genealogy connecting both worlds. The second Winden has only three days until its own apocalypse."
+    }
+  },
+  {
+    "id": "15dee49469c04377",
+    "reveal": 20,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "00d16e0db67d4ae9",
+        "locator": "Episode 20 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "20 / 1 · Factory",
+    "position": {
+      "episode": 20,
+      "order": 1
+    }
+  },
+  {
+    "id": "abd3fb3e6f574ee1",
+    "reveal": 20,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "00d16e0db67d4ae9",
+        "locator": "Episode 20 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "20 / 2 · Meeting hall",
+    "position": {
+      "episode": 20,
+      "order": 2
+    }
+  },
+  {
+    "id": "e6e7c9b676e246c0",
+    "reveal": 20,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "00d16e0db67d4ae9",
+        "locator": "Episode 20 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "20 / 3 · Psychiatric clinic",
+    "position": {
+      "episode": 20,
+      "order": 3
+    }
+  },
+  {
+    "id": "bd821709c9bf4b9a",
+    "reveal": 20,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "00d16e0db67d4ae9",
+        "locator": "Episode 20 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "20 / 4 · Power plant",
+    "position": {
+      "episode": 20,
+      "order": 4
+    }
+  },
+  {
+    "id": "0fa4360274164d3e",
+    "reveal": 20,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "00d16e0db67d4ae9",
+        "locator": "Episode 20 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "20 / 5 · Winden",
+    "position": {
+      "episode": 20,
+      "order": 5
+    }
+  },
+  {
+    "id": "68330f8764b34839",
+    "reveal": 20,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "00d16e0db67d4ae9",
+        "locator": "Episode 20 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "20 / 6 · Winden",
+    "position": {
+      "episode": 20,
+      "order": 6
+    }
+  },
+  {
+    "id": "2b12ba865d9e4826",
+    "reveal": 20,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "00d16e0db67d4ae9",
+        "locator": "Episode 20 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "20 / 7 · Meeting hall · II",
+    "position": {
+      "episode": 20,
+      "order": 7
+    }
+  },
+  {
+    "id": "79c43b0c4b944ffc",
+    "reveal": 20,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "00d16e0db67d4ae9",
+        "locator": "Episode 20 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "20 / 8 · Caves",
+    "position": {
+      "episode": 20,
+      "order": 8
+    }
+  },
+  {
+    "id": "73b059b9a4064366",
+    "reveal": 20,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "00d16e0db67d4ae9",
+        "locator": "Episode 20 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "20 / 9 · Road",
+    "position": {
+      "episode": 20,
+      "order": 9
+    }
+  },
+  {
+    "id": "7b2e7a3003584625",
+    "reveal": 20,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "00d16e0db67d4ae9",
+        "locator": "Episode 20 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "20 / 10 · Caves",
+    "position": {
+      "episode": 20,
+      "order": 10
+    }
+  },
+  {
+    "id": "939756f5d18f4632",
+    "reveal": 21,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "091a0acba6614846",
+        "locator": "Episode 21 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 3 · Episode 3",
+    "synopsis": {
+      "heading": "Eva’s bargain",
+      "story": "In 1888, Martha gives the adult Jonas a sample of dark matter. His experiment fails, and she travels to Adam in 2053. The older Martha calls herself Eva. She tells Jonas that preserving both worlds depends on guiding the younger Martha. The three visitors bring Eva the keys, while Helge confesses to killing Mads.",
+      "takeaway": "Jonas takes the younger Martha through the caves. They emerge in a barren 2052 and meet her adult self."
+    }
+  },
+  {
+    "id": "520048ea9ce94bde",
+    "reveal": 21,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "091a0acba6614846",
+        "locator": "Episode 21 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "21 / 1 · Winden",
+    "position": {
+      "episode": 21,
+      "order": 1
+    }
+  },
+  {
+    "id": "f6365f9be2814287",
+    "reveal": 21,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "091a0acba6614846",
+        "locator": "Episode 21 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "21 / 2 · Factory",
+    "position": {
+      "episode": 21,
+      "order": 2
+    }
+  },
+  {
+    "id": "2bc9ed4200504d77",
+    "reveal": 21,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "091a0acba6614846",
+        "locator": "Episode 21 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "21 / 3 · Meeting hall",
+    "position": {
+      "episode": 21,
+      "order": 3
+    }
+  },
+  {
+    "id": "2c053457d0d14ce3",
+    "reveal": 21,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "091a0acba6614846",
+        "locator": "Episode 21 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "21 / 4 · Meeting hall · II",
+    "position": {
+      "episode": 21,
+      "order": 4
+    }
+  },
+  {
+    "id": "4b5fb3f575ee4ca9",
+    "reveal": 21,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "091a0acba6614846",
+        "locator": "Episode 21 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "21 / 5 · Police station · II",
+    "position": {
+      "episode": 21,
+      "order": 5
+    }
+  },
+  {
+    "id": "85da7bd1a5b346a5",
+    "reveal": 21,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "091a0acba6614846",
+        "locator": "Episode 21 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "21 / 6 · Caves · II",
+    "position": {
+      "episode": 21,
+      "order": 6
+    }
+  },
+  {
+    "id": "ee27d97796054eac",
+    "reveal": 21,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "091a0acba6614846",
+        "locator": "Episode 21 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "21 / 7 · Winden · II",
+    "position": {
+      "episode": 21,
+      "order": 7
+    }
+  },
+  {
+    "id": "1ff3f98ea84441ef",
+    "reveal": 21,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "091a0acba6614846",
+        "locator": "Episode 21 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "21 / 8 · Winden · II",
+    "position": {
+      "episode": 21,
+      "order": 8
+    }
+  },
+  {
+    "id": "d2211b88c07a42d1",
+    "reveal": 21,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "091a0acba6614846",
+        "locator": "Episode 21 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "21 / 9 · Winden · II",
+    "position": {
+      "episode": 21,
+      "order": 9
+    }
+  },
+  {
+    "id": "c8c053924b304dfb",
+    "reveal": 21,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "091a0acba6614846",
+        "locator": "Episode 21 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "21 / 10 · Meeting hall · II",
+    "position": {
+      "episode": 21,
+      "order": 10
+    }
+  },
+  {
+    "id": "d48fc415992f47e5",
+    "reveal": 22,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4fcd7a33aae8425f",
+        "locator": "Episode 22 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 3 · Episode 4",
+    "synopsis": {
+      "heading": "The child at the center",
+      "story": "In 1954, Hannah becomes pregnant by Egon and meets a young Helene Albers. The mysterious visitor hints that he is Tronte’s father and secures approval for construction of the plant. In the second world, adult Martha tells Jonas and her younger self to prevent the barrels from being opened. The pair return to 2019 and sleep together.",
+      "takeaway": "Adam says the three visitors are one person at different ages, the son of Jonas and the other Martha. He believes the child is the origin of the knot."
+    }
+  },
+  {
+    "id": "b6ceb00cebe54bac",
+    "reveal": 22,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4fcd7a33aae8425f",
+        "locator": "Episode 22 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "22 / 1 · Forest",
+    "position": {
+      "episode": 22,
+      "order": 1
+    }
+  },
+  {
+    "id": "5b98f88723204d94",
+    "reveal": 22,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4fcd7a33aae8425f",
+        "locator": "Episode 22 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "22 / 2 · Winden",
+    "position": {
+      "episode": 22,
+      "order": 2
+    }
+  },
+  {
+    "id": "b8d4116942644f49",
+    "reveal": 22,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4fcd7a33aae8425f",
+        "locator": "Episode 22 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "22 / 3 · Winden",
+    "position": {
+      "episode": 22,
+      "order": 3
+    }
+  },
+  {
+    "id": "3646eba157a04d23",
+    "reveal": 22,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4fcd7a33aae8425f",
+        "locator": "Episode 22 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "22 / 4 · Town hall",
+    "position": {
+      "episode": 22,
+      "order": 4
+    }
+  },
+  {
+    "id": "29d1dafad70049ef",
+    "reveal": 22,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4fcd7a33aae8425f",
+        "locator": "Episode 22 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "22 / 5 · Winden · II",
+    "position": {
+      "episode": 22,
+      "order": 5
+    }
+  },
+  {
+    "id": "9e6fab042eb8463a",
+    "reveal": 22,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4fcd7a33aae8425f",
+        "locator": "Episode 22 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "22 / 6 · Nielsen home · II",
+    "position": {
+      "episode": 22,
+      "order": 6
+    }
+  },
+  {
+    "id": "7708bda69c0442b3",
+    "reveal": 22,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4fcd7a33aae8425f",
+        "locator": "Episode 22 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "22 / 7 · Meeting hall",
+    "position": {
+      "episode": 22,
+      "order": 7
+    }
+  },
+  {
+    "id": "0d7ffbd07db141ef",
+    "reveal": 22,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4fcd7a33aae8425f",
+        "locator": "Episode 22 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "22 / 8 · Winden",
+    "position": {
+      "episode": 22,
+      "order": 8
+    }
+  },
+  {
+    "id": "9586ce603ebc45a6",
+    "reveal": 22,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "4fcd7a33aae8425f",
+        "locator": "Episode 22 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "22 / 9 · Meeting hall",
+    "position": {
+      "episode": 22,
+      "order": 9
+    }
+  },
+  {
+    "id": "ee2c438a4d7b4ea5",
+    "reveal": 23,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ad95013f7cb243cc",
+        "locator": "Episode 23 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 3 · Episode 5",
+    "synopsis": {
+      "heading": "The path repeats",
+      "story": "Katharina tries to obtain a key to free Ulrich. Her own mother Helene kills her by the lake. Tannhaus tells Charlotte that two women brought her to him after his family died in a crash. After the apocalypse, Peter is killed defending Elisabeth. She turns to Noah, and Claudia receives a journal from her counterpart.",
+      "takeaway": "Jonas recognizes the cut on Martha’s face and realizes they’re repeating events. At Eva’s headquarters, another version of young Martha shoots him dead."
+    }
+  },
+  {
+    "id": "b1307cb85be74c2a",
+    "reveal": 23,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ad95013f7cb243cc",
+        "locator": "Episode 23 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "23 / 1 · Lake",
+    "position": {
+      "episode": 23,
+      "order": 1
+    }
+  },
+  {
+    "id": "475a144217564eda",
+    "reveal": 23,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ad95013f7cb243cc",
+        "locator": "Episode 23 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "23 / 2 · Road",
+    "position": {
+      "episode": 23,
+      "order": 2
+    }
+  },
+  {
+    "id": "3939989d1f3e4ff7",
+    "reveal": 23,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ad95013f7cb243cc",
+        "locator": "Episode 23 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "23 / 3 · Clock shop",
+    "position": {
+      "episode": 23,
+      "order": 3
+    }
+  },
+  {
+    "id": "85853a2fecb04d39",
+    "reveal": 23,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ad95013f7cb243cc",
+        "locator": "Episode 23 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "23 / 4 · Trailer",
+    "position": {
+      "episode": 23,
+      "order": 4
+    }
+  },
+  {
+    "id": "8d72d5bbd37f402c",
+    "reveal": 23,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ad95013f7cb243cc",
+        "locator": "Episode 23 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "23 / 5 · Caves",
+    "position": {
+      "episode": 23,
+      "order": 5
+    }
+  },
+  {
+    "id": "35436c0858dd49c3",
+    "reveal": 23,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ad95013f7cb243cc",
+        "locator": "Episode 23 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "23 / 6 · Winden",
+    "position": {
+      "episode": 23,
+      "order": 6
+    }
+  },
+  {
+    "id": "79673c0500524fd4",
+    "reveal": 23,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ad95013f7cb243cc",
+        "locator": "Episode 23 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "23 / 7 · Power plant · II",
+    "position": {
+      "episode": 23,
+      "order": 7
+    }
+  },
+  {
+    "id": "9c264e3fec1f48e4",
+    "reveal": 23,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ad95013f7cb243cc",
+        "locator": "Episode 23 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "23 / 8 · Meeting hall · II",
+    "position": {
+      "episode": 23,
+      "order": 8
+    }
+  },
+  {
+    "id": "4aae5ddda18c43f2",
+    "reveal": 23,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "ad95013f7cb243cc",
+        "locator": "Episode 23 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "23 / 9 · Winden",
+    "position": {
+      "episode": 23,
+      "order": 9
+    }
+  },
+  {
+    "id": "0ada10ec857c4297",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 3 · Episode 6",
+    "synopsis": {
+      "heading": "Two outcomes",
+      "story": "A surviving Jonas works with Claudia on the dormant mass. Eva describes two outcomes at the moment of the disaster. In one, Martha saves Jonas. In another, he survives alone and goes on to become Adam. The three visitors cause the 1986 plant incident in both worlds. In the second Winden, opening the barrels brings the apocalypse.",
+      "takeaway": "Adam uses the energy of both disasters to kill the pregnant Martha who rescued Jonas. He expects this to end the knot."
+    }
+  },
+  {
+    "id": "e89a63fcc19e4498",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "24 / 1 · Power plant",
+    "position": {
+      "episode": 24,
+      "order": 1
+    }
+  },
+  {
+    "id": "a441fc721e024ee0",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "24 / 2 · Meeting hall · II",
+    "position": {
+      "episode": 24,
+      "order": 2
+    }
+  },
+  {
+    "id": "833d99b86d824bae",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "24 / 3 · Road · II",
+    "position": {
+      "episode": 24,
+      "order": 3
+    }
+  },
+  {
+    "id": "71d8bd4524e94131",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "24 / 4 · Power plant",
+    "position": {
+      "episode": 24,
+      "order": 4
+    }
+  },
+  {
+    "id": "783e13b7125f4042",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "24 / 5 · Power plant · II",
+    "position": {
+      "episode": 24,
+      "order": 5
+    }
+  },
+  {
+    "id": "6daebe44cf9f4ca4",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "24 / 6 · Power plant · II",
+    "position": {
+      "episode": 24,
+      "order": 6
+    }
+  },
+  {
+    "id": "1649f49b27dc4ab5",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "24 / 7 · Meeting hall",
+    "position": {
+      "episode": 24,
+      "order": 7
+    }
+  },
+  {
+    "id": "6d326820d43d4cd3",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "24 / 8 · Road · II",
+    "position": {
+      "episode": 24,
+      "order": 8
+    }
+  },
+  {
+    "id": "d1c719cd50cd4c0b",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "24 / 9 · Caves · II",
+    "position": {
+      "episode": 24,
+      "order": 9
+    }
+  },
+  {
+    "id": "c6b59ef005a24d0c",
+    "reveal": 24,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "6d8ed3f328e14d73",
+        "locator": "Episode 24 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "24 / 10 · Winden · II",
+    "position": {
+      "episode": 24,
+      "order": 10
+    }
+  },
+  {
+    "id": "1ae78935f4dd464b",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 3 · Episode 7",
+    "synopsis": {
+      "heading": "How the pieces fit",
+      "story": "In one branch, Bartosz stops Martha before she can rescue Jonas. In the past, Bartosz and Silja become parents to Hanno, who becomes Noah, and Agnes. Hannah brings a younger Silja to Jonas, who kills Hannah. Charlotte and Elisabeth take baby Charlotte into the past and leave her with Tannhaus. Noah’s search for his daughter brings him to Adam.",
+      "takeaway": "Claudia has replaced her counterpart and studied both worlds. When Adam’s attempt to destroy the knot fails, she arrives with an explanation."
+    }
+  },
+  {
+    "id": "cda552e9eaae4ed3",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 1 · Kahnwald house",
+    "position": {
+      "episode": 25,
+      "order": 1
+    }
+  },
+  {
+    "id": "5c63e3e6791e4c56",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 2 · Winden",
+    "position": {
+      "episode": 25,
+      "order": 2
+    }
+  },
+  {
+    "id": "13cab650fea94994",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 3 · Winden",
+    "position": {
+      "episode": 25,
+      "order": 3
+    }
+  },
+  {
+    "id": "512903d012354b4a",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 4 · Winden",
+    "position": {
+      "episode": 25,
+      "order": 4
+    }
+  },
+  {
+    "id": "1a7460799fc043f1",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 5 · Meeting hall",
+    "position": {
+      "episode": 25,
+      "order": 5
+    }
+  },
+  {
+    "id": "898bd5843cea4759",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 6 · Meeting hall",
+    "position": {
+      "episode": 25,
+      "order": 6
+    }
+  },
+  {
+    "id": "2fa5f7dd06ce4399",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 7 · Winden",
+    "position": {
+      "episode": 25,
+      "order": 7
+    }
+  },
+  {
+    "id": "651bdd3a91d3409e",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 8 · Winden",
+    "position": {
+      "episode": 25,
+      "order": 8
+    }
+  },
+  {
+    "id": "a1500595bdf44e25",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 9 · Clock shop",
+    "position": {
+      "episode": 25,
+      "order": 9
+    }
+  },
+  {
+    "id": "a93fc046532441ea",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 10 · Meeting hall",
+    "position": {
+      "episode": 25,
+      "order": 10
+    }
+  },
+  {
+    "id": "ef192caf50bd4b1e",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 11 · Winden",
+    "position": {
+      "episode": 25,
+      "order": 11
+    }
+  },
+  {
+    "id": "eb3b3ff58b234e4e",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 12 · Meeting hall",
+    "position": {
+      "episode": 25,
+      "order": 12
+    }
+  },
+  {
+    "id": "a123f5c479a842b0",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 13 · Winden",
+    "position": {
+      "episode": 25,
+      "order": 13
+    }
+  },
+  {
+    "id": "81bbd5eb4de44042",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 14 · Winden",
+    "position": {
+      "episode": 25,
+      "order": 14
+    }
+  },
+  {
+    "id": "d8b6ef6732484e38",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 15 · Power plant",
+    "position": {
+      "episode": 25,
+      "order": 15
+    }
+  },
+  {
+    "id": "9238a7835649442c",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 16 · Kahnwald house",
+    "position": {
+      "episode": 25,
+      "order": 16
+    }
+  },
+  {
+    "id": "18666267c8b94046",
+    "reveal": 25,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "9f4c9bc3a794420b",
+        "locator": "Episode 25 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "25 / 17 · Winden",
+    "position": {
+      "episode": 25,
+      "order": 17
+    }
+  },
+  {
+    "id": "fed04b756bf84caf",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "episode",
+    "label": "Season 3 · Episode 8",
+    "synopsis": {
+      "heading": "The road home",
+      "story": "Claudia explains that a third world came first. Tannhaus tried to undo the crash that killed his son Marek and Marek’s family. His experiment split his world into Adam’s and Eva’s. Adam uses the moment of the apocalypse to send Jonas for Martha. Together they reach the original world and persuade Marek to turn back before the crash.",
+      "takeaway": "With his family alive, Tannhaus has no reason to build the machine. The two dependent worlds dissolve. At dinner in the surviving world, Hannah considers the name Jonas for her unborn child."
+    }
+  },
+  {
+    "id": "f133af33fc654719",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "26 / 1 · Meeting hall",
+    "position": {
+      "episode": 26,
+      "order": 1
+    }
+  },
+  {
+    "id": "74fdadf870184534",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "26 / 2 · Bunker · II",
+    "position": {
+      "episode": 26,
+      "order": 2
+    }
+  },
+  {
+    "id": "7038dab9c1a44795",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "26 / 3 · Bunker · III",
+    "position": {
+      "episode": 26,
+      "order": 3
+    }
+  },
+  {
+    "id": "a69d87144aa5491c",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "26 / 4 · Kahnwald house",
+    "position": {
+      "episode": 26,
+      "order": 4
+    }
+  },
+  {
+    "id": "ff629438461d4ca4",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "26 / 5 · Road · II",
+    "position": {
+      "episode": 26,
+      "order": 5
+    }
+  },
+  {
+    "id": "5436b58372414866",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "26 / 6 · Caves",
+    "position": {
+      "episode": 26,
+      "order": 6
+    }
+  },
+  {
+    "id": "925babe7ede94259",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "26 / 7 · Road · III",
+    "position": {
+      "episode": 26,
+      "order": 7
+    }
+  },
+  {
+    "id": "44be8dc412364dad",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "26 / 8 · Meeting hall · II",
+    "position": {
+      "episode": 26,
+      "order": 8
+    }
+  },
+  {
+    "id": "78d3e66af2a74dc2",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "26 / 9 · Kahnwald house · III",
+    "position": {
+      "episode": 26,
+      "order": 9
+    }
+  },
+  {
+    "id": "716f8a4f785d4da0",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "26 / 10 · Kahnwald house · III",
+    "position": {
+      "episode": 26,
+      "order": 10
+    }
+  },
+  {
+    "id": "ef6efb4d3bbf4642",
+    "reveal": 26,
+    "status": "confirmed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "scene",
+    "label": "26 / 11 · Kahnwald house · III",
+    "position": {
+      "episode": 26,
+      "order": 11
+    }
+  }
+]

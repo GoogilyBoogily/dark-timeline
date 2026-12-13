@@ -1,0 +1,156 @@
+[
+  {
+    "id": "9990d6ea270d4e68",
+    "reveal": 2,
+    "status": "plausible",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "interpretation",
+    "label": "Mikkel may be dreaming",
+    "revisions": [
+      {
+        "reveal": 5,
+        "status": "contradicted",
+        "evidence": [
+          {
+            "source": "04979d14fb144a68",
+            "locator": "Episode 5 recap"
+          },
+          {
+            "source": "b2df47094a424ccf",
+            "locator": "Episode 5 synopsis"
+          }
+        ],
+        "review": "approved"
+      }
+    ]
+  },
+  {
+    "id": "746be5f10b124cff",
+    "reveal": 2,
+    "status": "plausible",
+    "evidence": [
+      {
+        "source": "554442f15e0c4cc7",
+        "locator": "Episode 2 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "interpretation",
+    "label": "Mikkel may have crossed into the past",
+    "revisions": [
+      {
+        "reveal": 5,
+        "status": "confirmed",
+        "evidence": [
+          {
+            "source": "04979d14fb144a68",
+            "locator": "Episode 5 recap"
+          },
+          {
+            "source": "b2df47094a424ccf",
+            "locator": "Episode 5 synopsis"
+          }
+        ],
+        "review": "approved"
+      }
+    ]
+  },
+  {
+    "id": "b0fc0e33d1634013",
+    "reveal": 13,
+    "status": "plausible",
+    "evidence": [
+      {
+        "source": "466c76149ad941d5",
+        "locator": "Episode 13 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "interpretation",
+    "label": "The book’s information may have no first author"
+  },
+  {
+    "id": "342a9539142f4fc1",
+    "reveal": 26,
+    "status": "strong inference",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "adjudication",
+    "label": "The final family photograph favors Bernd over Tronte"
+  },
+  {
+    "id": "b41fdcbd0d26435d",
+    "reveal": 26,
+    "status": "plausible",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "interpretation",
+    "label": "A single consistent history can include the intervention"
+  },
+  {
+    "id": "a57f3b11b88e4f2b",
+    "reveal": 26,
+    "status": "disputed",
+    "evidence": [
+      {
+        "source": "8207c024e5fc47e0",
+        "locator": "Episode 26 recap"
+      }
+    ],
+    "review": "approved",
+    "kind": "interpretation",
+    "label": "Repeated cycles may lead to a changed outcome"
+  },
+  {
+    "id": "1876f5bfa334492c",
+    "reveal": 13,
+    "status": "disputed",
+    "evidence": [
+      {
+        "source": "0430a3dd51174bdf",
+        "locator": "Arrival chronology"
+      },
+      {
+        "source": "b2df47094a424ccf",
+        "locator": "Episode 13"
+      }
+    ],
+    "review": "approved",
+    "kind": "adjudication",
+    "label": "The accounts disagree on the departure year. Leave it undated."
+  },
+  {
+    "id": "13cc8f8d1eec453e",
+    "reveal": 25,
+    "status": "disputed",
+    "evidence": [
+      {
+        "source": "0430a3dd51174bdf",
+        "locator": "Arrival chronology"
+      },
+      {
+        "source": "b2df47094a424ccf",
+        "locator": "Episode 25"
+      }
+    ],
+    "review": "approved",
+    "kind": "adjudication",
+    "label": "The recap and synopsis favor 2041. The reconstruction says 2040. Retain uncertainty."
+  }
+]

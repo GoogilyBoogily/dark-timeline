@@ -1,0 +1,204 @@
+import { z } from "zod";
+export const boundary = z.int().min(0).max(26);
+export const episode = boundary.min(1);
+const id = z.string().regex(/^[a-f\d]{16}$/);
+const text = z.string().trim().min(1);
+export const position = z.strictObject({
+	episode,
+	order: z.int().positive(),
+	seconds: z.number().nonnegative().optional(),
+});
+export const coordinate = z.union([z.iso.date(), z.string().regex(/^\d{4}$/)]);
+export const interval = z
+	.strictObject({ start: coordinate, end: coordinate })
+	.refine((d) => d.start <= d.end);
+export const evidence = z.strictObject({
+	source: id,
+	locator: text,
+	seconds: z.number().nonnegative().optional(),
+});
+export const source = z.strictObject({
+	id,
+	title: text,
+	url: z.url({ protocol: /^https$/ }),
+	category: z.enum(["official", "recap", "reference", "fan", "primary"]),
+});
+export const coverage = z.strictObject({
+	episode,
+	status: z.enum(["source-limited", "reviewed"]),
+	limitations: text,
+	sources: z.array(id).min(1),
+});
+export const status = z.enum([
+	"confirmed",
+	"strong inference",
+	"plausible",
+	"disputed",
+	"unknown",
+	"contradicted",
+]);
+export const kinds = [
+	"episode",
+	"scene",
+	"event",
+	"person",
+	"animal",
+	"counterpart",
+	"instance",
+	"world",
+	"reality",
+	"divergence",
+	"object",
+	"copy",
+	"location",
+	"belief",
+	"goal",
+	"motivation",
+	"deception",
+	"knowledge",
+	"claim",
+	"interpretation",
+	"mystery",
+	"paradox",
+	"tour",
+	"alias",
+	"adjudication",
+	"correction",
+	"media",
+] as const;
+export const relations = [
+	"contains",
+	"depicts",
+	"appearance",
+	"identity",
+	"counterpart",
+	"instance",
+	"parent",
+	"sibling",
+	"partner",
+	"kin",
+	"cause",
+	"information",
+	"loop",
+	"before",
+	"experience",
+	"jump",
+	"departure",
+	"arrival",
+	"ownership",
+	"transfer",
+	"custody",
+	"copy",
+	"at",
+	"branch",
+	"diverges",
+	"exists",
+	"superseded",
+	"believes",
+	"knows",
+	"wants",
+	"deceives",
+	"reveals",
+	"contradicts",
+	"corrects",
+	"explains",
+	"step",
+	"involves",
+] as const;
+const base = { id, reveal: episode, status };
+export const synopsis = z.strictObject({
+	heading: text,
+	story: text,
+	takeaway: text,
+});
+const node = z.strictObject({
+	synopsis: synopsis.optional(),
+	...base,
+	kind: z.enum(kinds),
+	label: text,
+	when: interval.optional(),
+	position: position.optional(),
+});
+const edge = z.strictObject({
+	...base,
+	from: id,
+	travelers: z.array(id).min(1).optional(),
+	to: id,
+	kind: z.enum(relations),
+	order: z.int().positive().optional(),
+});
+const provenance = {
+	evidence: z.array(evidence).min(1),
+	review: z.enum(["draft", "approved"]),
+};
+export const record = node
+	.extend({
+		...provenance,
+		revisions: z
+			.array(
+				z.strictObject({
+					reveal: episode,
+					label: text.optional(),
+					status: status.optional(),
+					when: interval.optional(),
+					kind: z.enum(kinds).exclude(["media"]).optional(),
+					...provenance,
+				}),
+			)
+			.optional(),
+		media: z
+			.strictObject({
+				rights: text,
+				file: id,
+				mime: z.enum(["image/png", "image/jpeg"]),
+			})
+			.optional(),
+	})
+	.refine((n) => (n.kind === "media" ? !!n.media : !n.media));
+export const link = edge.extend(provenance);
+export const archive = z.strictObject({
+	nodes: z.array(record),
+	edges: z.array(link),
+	sources: z.array(source),
+	ledger: z.array(coverage),
+});
+const citations = { references: z.array(text).min(1) };
+export const snapshot = z
+	.strictObject({
+		boundary,
+		nodes: z.array(node.extend(citations)),
+		edges: z.array(edge.extend(citations)),
+	})
+	.refine((data) => {
+		const ids = new Set(data.nodes.map((n) => n.id));
+		return (
+			ids.size === data.nodes.length &&
+			data.nodes.every(
+				(n) =>
+					n.reveal <= data.boundary &&
+					n.kind !== "media" &&
+					(!n.synopsis || n.kind === "episode") &&
+					(!n.position || n.position.episode <= n.reveal),
+			) &&
+			data.edges.every(
+				(e) =>
+					e.reveal <= data.boundary &&
+					ids.has(e.from) &&
+					ids.has(e.to) &&
+					(e.kind === "jump"
+						? !!e.travelers?.every((id) => ids.has(id))
+						: e.travelers === undefined),
+			)
+		);
+	}, "Invalid snapshot closure");
+export type Archive = z.infer<typeof archive>;
+export type Snapshot = z.infer<typeof snapshot>;
+export type Item = Snapshot["nodes"][number];
+export type Edge = Snapshot["edges"][number];
+export const settings = z.strictObject({
+	boundary,
+	bookmarks: z.array(id),
+	compressed: z.boolean(),
+	split: z.boolean(),
+});
+export type Settings = z.infer<typeof settings>;

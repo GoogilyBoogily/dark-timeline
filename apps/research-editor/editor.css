@@ -1,0 +1,72 @@
+.editor {
+	padding: 0 3vw 3vw;
+}
+.editor header {
+	padding: 18px 0;
+	background: none;
+	justify-content: space-between;
+}
+.editor header h1 {
+	margin: 0;
+	font-size: 30px;
+}
+.editor .session {
+	color: var(--gold);
+	margin: 16px 0 8px;
+	font-size: 14px;
+}
+.editor section {
+	padding: 18px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	overflow-wrap: anywhere;
+}
+.editor .dual {
+	gap: 18px;
+	align-items: start;
+}
+.editor h2 {
+	font-size: 22px;
+	margin: 0 0 16px;
+}
+.editor .tools {
+	margin: 0 0 16px;
+	gap: 10px;
+}
+.editor label {
+	font-size: 14px;
+}
+.editor .record-filters input:not([type="checkbox"]) {
+	flex: 1;
+}
+.editor input::placeholder {
+	color: var(--muted);
+}
+.editor textarea {
+	margin: 15px 0;
+	tab-size: 2;
+}
+.editor td:last-child {
+	width: 64px;
+}
+.editor [role="status"]:not(:empty) {
+	padding: 12px 0;
+	overflow: auto;
+	max-height: 20vh;
+	overflow-wrap: anywhere;
+}
+.editor input[type="file"] {
+	width: min(100%, 330px);
+}
+.editor .dual section > small {
+	display: block;
+}
+@media (max-width: 840px) {
+	.editor section {
+		padding: 12px;
+	}
+	.editor .tools label {
+		max-width: 100%;
+	}
+}
