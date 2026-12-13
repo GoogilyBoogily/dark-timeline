@@ -1,4 +1,12 @@
-import { useState, createContext, useContext } from "react";
+import {
+	useState,
+	useRef,
+	useId,
+	useEffect,
+	createContext,
+	useContext,
+} from "react";
+import { createPortal } from "react-dom";
 import type { Item, Illustration } from "../../packages/schema/index.ts";
 import { episodeCode } from "../../packages/temporal-engine/episodes.ts";
 import "./gallery.css";
@@ -100,52 +108,150 @@ function Picture({
 	);
 }
 
-export function Thumbnail({ item }: { item: Item }) {
-	const first = item.illustrations?.[0];
-	return first ? <Reference picture={first} thumbnail /> : null;
+function appearance(item: Item, year?: number) {
+	return (
+		item.illustrations?.find((p) => p.year === year) ?? item.illustrations?.[0]
+	);
+}
+export function Thumbnail({ item, year }: { item: Item; year?: number }) {
+	const picture = appearance(item, year);
+	return picture ? <Reference picture={picture} thumbnail /> : null;
 }
 
 function caption(item: Item, image: Illustration) {
 	return image.year ? `${item.label} · ${image.year}` : item.label;
 }
 
-export function Artwork({
+type Selection = { item: Item; year?: number; choose: (year?: number) => void };
+
+function Years({ item, year, choose }: Selection) {
+	const pictures = item.illustrations;
+	if (!pictures || pictures.length < 2) return null;
+	return (
+		<fieldset className="age-options" aria-label="Appearances">
+			{pictures
+				.toSorted((a, b) => (a.year ?? 0) - (b.year ?? 0))
+				.map((p) => (
+					<button
+						key={p.year}
+						type="button"
+						aria-pressed={p.year === year}
+						onClick={() => choose(p.year)}
+					>
+						{p.year}
+					</button>
+				))}
+		</fieldset>
+	);
+}
+
+function PictureViewer({
 	item,
 	year,
 	choose,
+	close,
+}: Selection & { close: () => void }) {
+	const dialog = useRef<HTMLDialogElement>(null);
+	const title = useId();
+	useEffect(() => {
+		dialog.current?.showModal();
+	}, []);
+	const pictures = item.illustrations;
+	const picture = appearance(item, year);
+	if (!picture) return null;
+	return createPortal(
+		<dialog
+			ref={dialog}
+			className="picture-viewer"
+			aria-labelledby={title}
+			onClose={close}
+		>
+			<button
+				type="button"
+				className="dismiss"
+				aria-label="Close picture"
+				onClick={() => dialog.current?.close()}
+			>
+				×
+			</button>
+			<h2 id={title} aria-live="polite">
+				{caption(item, picture)}
+			</h2>
+			<Reference picture={picture} alt={caption(item, picture)} />
+			<Years item={item} year={picture.year} choose={choose} />
+			{pictures?.some((p) => p.guide) && <GuideToggle />}
+		</dialog>,
+		document.body,
+	);
+}
+
+export function PictureLink({
+	item,
+	selection,
 }: {
 	item: Item;
-	year?: number;
-	choose: (year?: number) => void;
+	selection?: Omit<Selection, "item">;
 }) {
-	const pictures = item.illustrations;
-	if (!pictures) return null;
-	const picture = pictures.find((p) => p.year === year) ?? pictures[0];
+	const [open, setOpen] = useState(false);
+	const [localYear, setLocalYear] = useState<number>();
+	const { year, choose } = selection ?? {
+		year: localYear,
+		choose: setLocalYear,
+	};
+	if (!item.illustrations) return null;
+	return (
+		<>
+			<button
+				type="button"
+				className="picture-link"
+				aria-haspopup="dialog"
+				onClick={() => setOpen(true)}
+			>
+				<Thumbnail item={item} year={year} />
+				{item.label}
+			</button>
+			{open && (
+				<PictureViewer
+					item={item}
+					year={year}
+					choose={choose}
+					close={() => setOpen(false)}
+				/>
+			)}
+		</>
+	);
+}
+
+export function Artwork({ item, year, choose }: Selection) {
+	const [open, setOpen] = useState(false);
+	const picture = appearance(item, year);
+	if (!picture) return null;
 	return (
 		<figure className="artwork">
-			<Reference picture={picture} alt={caption(item, picture)} />
+			<button
+				type="button"
+				className="enlarge"
+				aria-label={`Enlarge picture of ${caption(item, picture)}`}
+				aria-haspopup="dialog"
+				onClick={() => setOpen(true)}
+			>
+				<Reference picture={picture} alt={caption(item, picture)} />
+			</button>
 			<figcaption>
-				{pictures.length > 1 && (
-					<fieldset className="age-options" aria-label="Appearances">
-						{pictures
-							.toSorted((a, b) => (a.year ?? 0) - (b.year ?? 0))
-							.map((p) => (
-								<button
-									key={p.year}
-									type="button"
-									aria-pressed={p === picture}
-									onClick={() => choose(p.year)}
-								>
-									{p.year}
-								</button>
-							))}
-					</fieldset>
-				)}
+				<Years item={item} year={picture.year} choose={choose} />
 				<small aria-live="polite">
 					{picture.year && `${picture.year} · `}
 					{episodeCode(picture.reveal)}
 				</small>
 			</figcaption>
+			{open && (
+				<PictureViewer
+					item={item}
+					year={year}
+					choose={choose}
+					close={() => setOpen(false)}
+				/>
+			)}
 		</figure>
 	);
 }

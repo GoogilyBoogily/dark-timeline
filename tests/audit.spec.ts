@@ -261,3 +261,78 @@ test("online references require opt-in, fail back locally and reset at zero", as
 	await expect(toggle).not.toBeChecked();
 	await expect(page.locator('.gallery img[src^="https"]')).toHaveCount(0);
 });
+
+test("picture viewer preserves the event and opens people, objects and places", async ({
+	page,
+}) => {
+	await page.goto("/");
+	await page.getByLabel("Last completed").selectOption("13");
+	await page.locator("[data-event]").first().click();
+	const dialog = page.getByRole("dialog");
+	const link = page.locator(".event-pictures button").first();
+	await link.click();
+	await expect(dialog).toBeVisible();
+	await expect(dialog.locator("img")).toHaveAttribute(
+		"src",
+		/^data:image\/webp/,
+	);
+	await page.keyboard.press("Escape");
+	await expect(dialog).toHaveCount(0);
+	await expect(link).toBeFocused();
+	await page.keyboard.press("Escape");
+	await expect(page.locator(".inspector")).toHaveCount(0);
+	for (const view of ["Family", "Objects", "Places"]) {
+		await page.getByRole("button", { name: view, exact: true }).click();
+		const record = page.locator("article .records button:has(img)").first();
+		const label = (await record.innerText()).trim();
+		await record.click();
+		const picture = page.locator(".enlarge");
+		await expect(picture).toBeInViewport();
+		await picture.click();
+		await expect(dialog.getByRole("heading")).toContainText(label);
+		await dialog.getByLabel("Close picture").click();
+		await expect(picture).toBeFocused();
+		await page.getByLabel("Close inspector").click();
+	}
+});
+
+test("journey portraits follow the selected year on a phone", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/");
+	await page.getByLabel("Last completed").selectOption("13");
+	await page.getByRole("button", { name: "Journeys", exact: true }).click();
+	const select = page.getByRole("combobox", { name: "Character", exact: true });
+	await select.focus();
+	await select.selectOption({ label: "Martha" });
+	await expect(page.locator(".enlarge img")).toHaveAttribute("alt", /Martha/);
+	await page.keyboard.press("Escape");
+	await expect(page.locator(".inspector")).toHaveCount(0);
+	await expect(select).toBeFocused();
+	await select.selectOption({ label: "Claudia" });
+	await expect(select).toBeFocused();
+	await page.locator(".enlarge").click();
+	const dialog = page.getByRole("dialog");
+	await dialog.getByRole("button", { name: "1953" }).click();
+	await expect(dialog.locator("img")).toHaveAttribute("alt", "Claudia · 1953");
+	expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+		true,
+	);
+	const src = await dialog.locator("img").getAttribute("src");
+	await page.keyboard.press("Escape");
+	await expect(page.locator(".enlarge img")).toHaveAttribute(
+		"alt",
+		"Claudia · 1953",
+	);
+	expect(await page.locator("h3 .picture-link img").getAttribute("src")).toBe(
+		src,
+	);
+	await page.getByLabel("Close inspector").click();
+	await page.getByLabel("Last completed").selectOption("3");
+	await page.getByRole("button", { name: "Journeys", exact: true }).click();
+	await select.selectOption({ label: "Claudia" });
+	await page.locator("h3 .picture-link").click();
+	await expect(dialog.locator("img")).toHaveAttribute("alt", "Claudia · 1986");
+	await expect(dialog.locator(".age-options")).toHaveCount(0);
+});

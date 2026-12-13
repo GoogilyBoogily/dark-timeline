@@ -58,7 +58,7 @@
 .artwork {
 	margin: 0 0 18px;
 }
-.artwork .reference {
+.artwork .enlarge {
 	max-width: 256px;
 	border-radius: var(--radius);
 }
@@ -96,7 +96,7 @@
 		gap: 12px;
 		align-items: center;
 	}
-	.artwork .reference {
+	.artwork .enlarge {
 		max-width: min(42%, 160px);
 	}
 	.gallery {
@@ -171,4 +171,74 @@
 	line-height: 1.4;
 	margin-top: 3px;
 	color: var(--muted);
+}
+
+.event-pictures {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 14px;
+}
+.picture-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 10px 4px 4px;
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.25;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+.artwork .enlarge {
+	position: relative;
+	display: block;
+	width: 100%;
+	flex: none;
+	overflow: hidden;
+	cursor: zoom-in;
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+.enlarge::after {
+	content: "⤢";
+	position: absolute;
+	right: 6px;
+	top: 6px;
+	background: #071010da;
+	color: white;
+	border-radius: 4px;
+	font-size: 20px;
+	line-height: 28px;
+	width: 28px;
+}
+.picture-viewer {
+	width: min(92vw, 620px);
+	max-height: 92dvh;
+	padding: 18px;
+	color: inherit;
+	background: var(--surface);
+	border: 1px solid var(--control-line);
+	border-radius: var(--radius);
+}
+.picture-viewer::backdrop {
+	background: #040808dd;
+}
+.picture-viewer h2 {
+	margin: 4px 0 18px;
+}
+.picture-viewer .reference {
+	width: min(100%, 60dvh);
+	margin: auto;
+	border-radius: 8px;
+}
+.picture-viewer .age-options {
+	justify-content: center;
+}
+.picture-viewer .guide-toggle {
+	margin-bottom: 0;
+}
+body:has(.picture-viewer[open]) {
+	overflow: hidden;
 }

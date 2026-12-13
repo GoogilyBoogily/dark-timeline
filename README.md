@@ -8,9 +8,11 @@ A local episode-gated viewer and a separate unrestricted research editor. This i
 
 ## Browse photos and illustrations
 
-Select your last completed episode and open **Gallery**. Filter portraits by year or switch to objects and places. Select a card to inspect its record and compare available years. The episode code marks when the illustration becomes available.
+Select a person, object or place to see its picture in the inspector. Click the picture to enlarge it. From a timeline event, click a pictured name to open the viewer without leaving the event. Use the year buttons to compare appearances. Press Escape to return.
 
-Turn on **Show Netflix photos** in Gallery or Preferences to load matching images directly from the [official guide](https://dark.netflix.io/en). This sends your IP address and requested image identifiers to Netflix. The switch resets on reload or return to Episode 0.
+For the full collection at your progress, open **Gallery**. Filter portraits by year or switch to objects and places. Select a card to inspect its record and compare available years. The episode code marks when the illustration becomes available.
+
+Turn on **Show Netflix photos** in the picture viewer, Gallery or Preferences to load matching images directly from the [official guide](https://dark.netflix.io/en). This sends your IP address and requested image identifiers to Netflix. The switch resets on reload or return to Episode 0.
 
 Photo coverage ends at S2E3. A photo can unlock later than its illustration if it contains more information. Unmatched or unavailable photos use labeled illustrations. Offline saves include illustrations only.
 

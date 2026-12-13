@@ -1,4 +1,4 @@
-import { Gallery, GuideContext, GuideToggle } from "./gallery.tsx";
+import { Gallery, GuideContext, GuideToggle, PictureLink } from "./gallery.tsx";
 import { Menu } from "./menu.tsx";
 import { Inspector, Records } from "./records.tsx";
 import { selectView } from "./view-model.ts";
@@ -236,7 +236,9 @@ function Explore({ data, prefs, set }: Props) {
 			if (
 				e.key === "Escape" &&
 				!e.defaultPrevented &&
-				!(e.target instanceof HTMLSelectElement)
+				!document.querySelector("dialog[open]") &&
+				(!(e.target instanceof HTMLSelectElement) ||
+					e.target === opener.current)
 			)
 				close();
 		}
@@ -281,6 +283,7 @@ function Explore({ data, prefs, set }: Props) {
 		[data, graph, view, query, facet, episode, bookmarks, subject, second],
 	);
 	function path(id: string) {
+		const person = graph.items.get(id);
 		const sequence = journey(data, id, graph).filter(allowed);
 		const ordered = graph
 			.related(id, ["experience"], true)
@@ -289,7 +292,17 @@ function Explore({ data, prefs, set }: Props) {
 		const other = sequence.filter((item) => !ordered.includes(item));
 		return (
 			<section>
-				<h3>{graph.items.get(id)?.label}</h3>
+				<h3>
+					{person?.illustrations ? (
+						<PictureLink
+							key={person.id}
+							item={person}
+							selection={active === id ? { year, choose: setYear } : undefined}
+						/>
+					) : (
+						person?.label
+					)}
+				</h3>
 				{!ordered.length && !other.length && (
 					<p>No appearances match these filters.</p>
 				)}
@@ -408,7 +421,7 @@ function Explore({ data, prefs, set }: Props) {
 									className="focus-select"
 									value={facet}
 									onChange={(e) => {
-										setActive("");
+										pick(e.target.value);
 										filterBy(e.target.value);
 									}}
 								>
@@ -537,7 +550,7 @@ function Explore({ data, prefs, set }: Props) {
 											<select
 												value={subject}
 												onChange={(e) => {
-													setActive("");
+													pick(e.target.value);
 													choose(e.target.value);
 													if (second === e.target.value) compare("");
 												}}
@@ -550,7 +563,7 @@ function Explore({ data, prefs, set }: Props) {
 											<select
 												value={second}
 												onChange={(e) => {
-													setActive("");
+													pick(e.target.value);
 													compare(e.target.value);
 												}}
 											>

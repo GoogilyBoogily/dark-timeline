@@ -1,4 +1,4 @@
-import { Thumbnail, Artwork } from "./gallery.tsx";
+import { Thumbnail, Artwork, PictureLink } from "./gallery.tsx";
 import { useState, useRef, useEffect } from "react";
 import type { Item, Settings } from "../../packages/schema/index.ts";
 import { episodeCode as code } from "../../packages/temporal-engine/episodes.ts";
@@ -90,7 +90,7 @@ export function Inspector({
 	const panel = useRef<HTMLElement>(null);
 	useEffect(() => {
 		const current = panel.current;
-		if (!current) return;
+		if (!current || document.activeElement instanceof HTMLSelectElement) return;
 		const control =
 			track[step] === active
 				? current.querySelector<HTMLButtonElement>(
@@ -103,9 +103,16 @@ export function Inspector({
 				current.scrollTop = control.offsetTop - current.clientHeight / 2;
 		} else current.focus({ preventScroll: true });
 	}, [active, step, track]);
-	const details = graph
-		.related(n.id)
-		.filter((r) => r.edge.kind !== "experience");
+	const related = graph.related(n.id);
+	const details = related.filter((r) => r.edge.kind !== "experience");
+	const pictured =
+		n.kind === "event"
+			? [
+					...new Set(
+						related.map((r) => r.item).filter((item) => item.illustrations),
+					),
+				]
+			: [];
 	return (
 		<aside
 			className="inspector"
@@ -127,6 +134,17 @@ export function Inspector({
 			</small>
 			<h2 aria-live="polite">{n.label}</h2>
 			<Artwork choose={chooseYear} item={n} year={year} />
+			{!n.illustrations &&
+				[...people, "location", "object", "copy", "animal"].includes(
+					n.kind,
+				) && <p>No picture available at this progress.</p>}
+			{pictured.length > 0 && (
+				<div className="event-pictures">
+					{pictured.map((item) => (
+						<PictureLink key={item.id} item={item} />
+					))}
+				</div>
+			)}
 			{n.synopsis && (
 				<>
 					<h3>{n.synopsis.heading}</h3>
