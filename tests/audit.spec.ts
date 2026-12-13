@@ -223,3 +223,41 @@ test("illustrations decode locally and the selected appearance follows the inspe
 	await expect(claudia).toHaveCount(1);
 	await expect(cards.filter({ hasText: /Claudia/ })).toHaveCount(1);
 });
+
+test("online references require opt-in, fail back locally and reset at zero", async ({
+	page,
+}) => {
+	const requests: string[] = [];
+	const referrers: string[] = [];
+	await page.route("https://dark.netflix.io/**", (route) => {
+		const r = route.request();
+		requests.push(r.url());
+		if (r.headers().referer) referrers.push(r.headers().referer);
+		return route.abort();
+	});
+	await page.goto("/");
+	const progress = page.getByLabel("Last completed");
+	const gallery = page.getByRole("button", { name: "Gallery", exact: true });
+	const toggle = page
+		.locator("article")
+		.getByRole("checkbox", { name: /Show Netflix photos/ });
+	await progress.selectOption("13");
+	await gallery.click();
+	await expect(toggle).not.toBeChecked();
+	expect(requests).toEqual([]);
+	await toggle.check();
+	const first = page.locator(".gallery button").first();
+	await expect(first).toContainText("Photo unavailable");
+	await expect(first.locator("img")).toHaveAttribute(
+		"src",
+		/^data:image\/webp/,
+	);
+	expect(requests.length).toBeGreaterThan(0);
+	expect(referrers).toEqual([]);
+	await progress.selectOption("0");
+	await expect(page.getByRole("heading")).toContainText("leave off");
+	await progress.selectOption("1");
+	await gallery.click();
+	await expect(toggle).not.toBeChecked();
+	await expect(page.locator('.gallery img[src^="https"]')).toHaveCount(0);
+});

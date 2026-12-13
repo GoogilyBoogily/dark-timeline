@@ -16,4 +16,10 @@ Vitest checks all production bundles and data export isolation, field revisions,
 
 The compiler joins approved entries in `data/illustrations/index.json` to visible records. Each entry needs a matching episode source and a unique subject and period. The filename is the first 16 hexadecimal digits of the SHA-256 digest. Use metadata-free 256 × 256 VP8 WebP files up to 24 KiB.
 
-Each snapshot embeds its available images as data URLs. This duplicates bytes across the distribution and keeps each episode independently downloadable, with one cache entry to remove on rollback. No separate gallery index, image URL or artwork request can reveal a later appearance. The compiler caps each snapshot at 3 MiB. Extending coverage beyond S2E3 requires reviewing the reveal dates and updating the schema limit.
+Each snapshot embeds its available illustrations as data URLs. This duplicates bytes across the distribution and keeps each episode independently downloadable, with one cache entry to remove on rollback. The offline gallery needs no external index. The compiler caps each snapshot at 3 MiB. Extending coverage beyond S2E3 requires reviewing the reveal dates and updating the schema limit.
+
+## Online photo references
+
+The optional `guide` entry contains an opaque asset code, a separate reveal episode and the number of panels in the source image. The compiler omits the entry until both boundaries are met. The viewer builds URLs only on the pinned guide path and suppresses referrers. Each external image falls back to the embedded illustration if loading fails.
+
+Review the entire source before adding a mapping. Check its character, period and any incidental disclosures. Only use split photos with the target on the right. The browser receives all panels, so gate the entire photo by the latest disclosure. Reject filenames containing combined character codes. Recheck these mappings whenever the guide version changes.

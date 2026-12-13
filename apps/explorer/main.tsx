@@ -1,4 +1,4 @@
-import { Gallery } from "./gallery.tsx";
+import { Gallery, GuideContext, GuideToggle } from "./gallery.tsx";
 import { Menu } from "./menu.tsx";
 import { Inspector, Records } from "./records.tsx";
 import { selectView } from "./view-model.ts";
@@ -31,13 +31,17 @@ const options = Array.from({ length: 27 }, (_, i) => (
 const saved = restore();
 const reason = (e: unknown) => (e instanceof Error ? e.message : String(e));
 function App() {
+	const [onlineImages, setOnlineImages] = useState(false);
 	const [prefs, set] = useState(saved ?? initial);
 	const [persist, remember] = useState(!!saved);
 	const [message, notify] = useState("");
 	const [snapshot, show] = useState<Snapshot>();
 	const limit = prefs.boundary;
 	function change(next: Settings) {
-		if (!next.boundary) prune(0).catch(() => notify("Offline cleanup failed"));
+		if (!next.boundary) {
+			setOnlineImages(false);
+			prune(0).catch(() => notify("Offline cleanup failed"));
+		}
 		show(undefined);
 		notify("");
 		set(next);
@@ -81,7 +85,9 @@ function App() {
 		}
 	}
 	return (
-		<>
+		<GuideContext.Provider
+			value={{ enabled: onlineImages, toggle: setOnlineImages }}
+		>
 			<header>
 				<strong className="brand">
 					<img
@@ -102,6 +108,7 @@ function App() {
 					</select>
 				</label>
 				<Menu key={limit} title="Preferences">
+					{limit > 0 && <GuideToggle />}
 					<label>
 						<input
 							type="checkbox"
@@ -173,7 +180,7 @@ function App() {
 					)}
 				</main>
 			)}
-		</>
+		</GuideContext.Provider>
 	);
 }
 type Props = { data: Snapshot; prefs: Settings; set: (s: Settings) => void };
@@ -658,7 +665,7 @@ function Explore({ data, prefs, set }: Props) {
 								<h2>{timeline ? "Select an event" : "Select a record"}</h2>
 								<p>
 									{view === "Gallery"
-										? "Select an illustration for details. Choose a year to compare appearances. The episode code marks when the illustration becomes available."
+										? "Select a card to compare appearances by year. Episode codes mark when each appearance becomes available. Photos can unlock later."
 										: board
 											? "Choose a year or date to move along the timeline. Select an event for details or trace a jump to follow both ends."
 											: timeline

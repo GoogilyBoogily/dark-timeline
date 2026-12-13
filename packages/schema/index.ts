@@ -164,6 +164,13 @@ export const archive = z.strictObject({
 });
 const pictureBoundary = episode.max(13);
 const pictureYear = z.int().min(1000).max(9999).optional();
+const guideImage = z
+	.strictObject({
+		asset: z.string().regex(/^(?:[CO]\d{2}|[COT]\d{2}E\d{1,2}(?:-[12])?)$/),
+		reveal: pictureBoundary,
+		panels: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+	})
+	.optional();
 export const illustrationManifest = z.array(
 	z.strictObject({
 		id,
@@ -171,6 +178,7 @@ export const illustrationManifest = z.array(
 		source: id,
 		reveal: pictureBoundary,
 		year: pictureYear,
+		guide: guideImage,
 		rights: z.literal("original illustration"),
 		review: z.enum(["draft", "approved"]),
 	}),
@@ -178,6 +186,7 @@ export const illustrationManifest = z.array(
 const illustration = z.strictObject({
 	reveal: pictureBoundary,
 	year: pictureYear,
+	guide: guideImage,
 	src: z
 		.string()
 		.max(32800)
@@ -211,6 +220,9 @@ export const snapshot = z
 								(image) =>
 									image.reveal >= n.reveal &&
 									image.reveal <= data.boundary &&
+									(!image.guide ||
+										(image.guide.reveal >= image.reveal &&
+											image.guide.reveal <= data.boundary)) &&
 									(image.year === undefined
 										? ["object", "copy", "location"]
 										: ["person", "instance", "animal"]

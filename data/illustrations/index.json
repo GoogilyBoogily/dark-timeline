@@ -6,7 +6,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C01",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "58efc0c20064dd17",
@@ -15,7 +20,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C08",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "6973fd61f1ffd344",
@@ -24,7 +34,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C25",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "9750bfc9fb1c2a2d",
@@ -33,7 +48,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C09",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "ed90576cc037f0bf",
@@ -42,7 +62,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C10",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "c2fe1cf2138f9651",
@@ -51,7 +76,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C18",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "33325c13f1e7e3bc",
@@ -60,7 +90,12 @@
     "year": 2019,
     "source": "004d54e0874c4937",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C19",
+      "reveal": 4,
+      "panels": 1
+    }
   },
   {
     "id": "05f7d6453c11341b",
@@ -69,7 +104,12 @@
     "year": 2019,
     "source": "004d54e0874c4937",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O13E3",
+      "reveal": 5,
+      "panels": 1
+    }
   },
   {
     "id": "542a1bf1c7563641",
@@ -78,7 +118,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C11",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "c804776758f3460f",
@@ -87,7 +132,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C12",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "e06505f790b0de53",
@@ -96,7 +146,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C05",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "783edcf9a5da9753",
@@ -105,7 +160,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C04",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "66797f88235d66ed",
@@ -114,7 +174,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C21",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "3dbbc47aab280e0f",
@@ -123,7 +188,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C20",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "2402041d3cc6fb62",
@@ -132,7 +202,12 @@
     "year": 2019,
     "source": "554442f15e0c4cc7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C27",
+      "reveal": 2,
+      "panels": 1
+    }
   },
   {
     "id": "079cf21b718e4ea9",
@@ -141,7 +216,12 @@
     "year": 2019,
     "source": "554442f15e0c4cc7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C26",
+      "reveal": 2,
+      "panels": 1
+    }
   },
   {
     "id": "e21c0e78fe6609a1",
@@ -150,7 +230,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C11E0-1",
+      "reveal": 3,
+      "panels": 2
+    }
   },
   {
     "id": "d14f5ffe0c5c4dd1",
@@ -159,7 +244,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C12E0-1",
+      "reveal": 3,
+      "panels": 2
+    }
   },
   {
     "id": "c3ef16da430cd125",
@@ -168,7 +258,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C05E0-1",
+      "reveal": 3,
+      "panels": 2
+    }
   },
   {
     "id": "9aa2e98a9d04a747",
@@ -177,7 +272,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C27E0-1",
+      "reveal": 9,
+      "panels": 2
+    }
   },
   {
     "id": "2817b30da00ebe01",
@@ -186,7 +286,12 @@
     "year": 1986,
     "source": "9c1a2fc37aaf47e8",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C26E0-1",
+      "reveal": 9,
+      "panels": 2
+    }
   },
   {
     "id": "5e66ef8b178c72c8",
@@ -195,7 +300,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C21E0-1",
+      "reveal": 3,
+      "panels": 2
+    }
   },
   {
     "id": "320209546d60a187",
@@ -204,7 +314,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C06E0-1",
+      "reveal": 3,
+      "panels": 2
+    }
   },
   {
     "id": "d34f58c06b7fc2c9",
@@ -213,7 +328,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C06",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "50aebca3af83a7cf",
@@ -222,7 +342,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C28",
+      "reveal": 3,
+      "panels": 1
+    }
   },
   {
     "id": "0ab2eace35a09d22",
@@ -231,7 +356,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C30",
+      "reveal": 3,
+      "panels": 1
+    }
   },
   {
     "id": "d04d862496180cdb",
@@ -240,7 +370,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C22E0-1",
+      "reveal": 3,
+      "panels": 2
+    }
   },
   {
     "id": "9c30828e1f7c4640",
@@ -249,7 +384,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C23",
+      "reveal": 3,
+      "panels": 1
+    }
   },
   {
     "id": "6f0c0e82a84a4d53",
@@ -258,7 +398,12 @@
     "year": 1986,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C37",
+      "reveal": 8,
+      "panels": 1
+    }
   },
   {
     "id": "a9e7c3cfdeb7bef7",
@@ -267,7 +412,12 @@
     "year": 1986,
     "source": "dd89638a32ed475c",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C14E0-1",
+      "reveal": 6,
+      "panels": 2
+    }
   },
   {
     "id": "75e70fc42e01b289",
@@ -276,7 +426,12 @@
     "year": 1986,
     "source": "dd89638a32ed475c",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C15E0-1",
+      "reveal": 6,
+      "panels": 2
+    }
   },
   {
     "id": "b8679d676e6c4247",
@@ -285,7 +440,12 @@
     "year": 1986,
     "source": "dd89638a32ed475c",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C77",
+      "reveal": 6,
+      "panels": 1
+    }
   },
   {
     "id": "60b4d1dfb1a78457",
@@ -294,7 +454,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C28E0-1",
+      "reveal": 8,
+      "panels": 2
+    }
   },
   {
     "id": "981d1ad8c6f7a8d0",
@@ -303,7 +468,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C22E0-2",
+      "reveal": 8,
+      "panels": 3
+    }
   },
   {
     "id": "0018bc1f211be7cd",
@@ -312,7 +482,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C06E0-2",
+      "reveal": 8,
+      "panels": 3
+    }
   },
   {
     "id": "8dea818b779a3693",
@@ -321,7 +496,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C14E0-2",
+      "reveal": 8,
+      "panels": 3
+    }
   },
   {
     "id": "a91b6ec4c23edfc1",
@@ -330,7 +510,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C30E0-1",
+      "reveal": 8,
+      "panels": 2
+    }
   },
   {
     "id": "1a6ad09f8f6052d5",
@@ -339,7 +524,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C31",
+      "reveal": 8,
+      "panels": 1
+    }
   },
   {
     "id": "51d500598a6eb58c",
@@ -348,7 +538,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C17",
+      "reveal": 8,
+      "panels": 1
+    }
   },
   {
     "id": "2044796d43b61fe0",
@@ -357,7 +552,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C07",
+      "reveal": 8,
+      "panels": 1
+    }
   },
   {
     "id": "212380411e5b9b57",
@@ -366,7 +566,12 @@
     "year": 1953,
     "source": "9c1a2fc37aaf47e8",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C24",
+      "reveal": 9,
+      "panels": 1
+    }
   },
   {
     "id": "7777825109a7b34b",
@@ -375,7 +580,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C23E0-1",
+      "reveal": 8,
+      "panels": 2
+    }
   },
   {
     "id": "0d333b0da4874053",
@@ -384,7 +594,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C37E0-1",
+      "reveal": 8,
+      "panels": 2
+    }
   },
   {
     "id": "a2979dfd41f37cec",
@@ -393,7 +608,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C76",
+      "reveal": 3,
+      "panels": 1
+    }
   },
   {
     "id": "4b69ffae6e30097a",
@@ -402,7 +622,12 @@
     "year": 2019,
     "source": "004d54e0874c4937",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C22",
+      "reveal": 4,
+      "panels": 1
+    }
   },
   {
     "id": "ac081c5a0e915263",
@@ -411,7 +636,12 @@
     "year": 2019,
     "source": "dd89638a32ed475c",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C14",
+      "reveal": 6,
+      "panels": 1
+    }
   },
   {
     "id": "fb663c3b646b9c69",
@@ -420,7 +650,12 @@
     "year": 2019,
     "source": "dd89638a32ed475c",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C15",
+      "reveal": 6,
+      "panels": 1
+    }
   },
   {
     "id": "add1e30d09eb0fc7",
@@ -429,7 +664,12 @@
     "year": 2019,
     "source": "9c1a2fc37aaf47e8",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C28E19",
+      "reveal": 10,
+      "panels": 1
+    }
   },
   {
     "id": "de9eb530ca7ca7d7",
@@ -438,7 +678,12 @@
     "year": 2019,
     "source": "554442f15e0c4cc7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C02",
+      "reveal": 2,
+      "panels": 1
+    }
   },
   {
     "id": "522a4e2b5023e00a",
@@ -447,7 +692,12 @@
     "year": 2019,
     "source": "004d54e0874c4937",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C32",
+      "reveal": 4,
+      "panels": 1
+    }
   },
   {
     "id": "fbaa712254e1a7b4",
@@ -456,7 +706,12 @@
     "year": 1921,
     "source": "3046f752c72844f0",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C32E6",
+      "reveal": 11,
+      "panels": 2
+    }
   },
   {
     "id": "ca194f56f4424c89",
@@ -465,7 +720,12 @@
     "year": 1921,
     "source": "3046f752c72844f0",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C03",
+      "reveal": 11,
+      "panels": 1
+    }
   },
   {
     "id": "593224e13be96fc2",
@@ -483,7 +743,12 @@
     "year": 2053,
     "source": "98ae364c74cf4aa4",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C33",
+      "reveal": 12,
+      "panels": 1
+    }
   },
   {
     "id": "37630b87d86f1964",
@@ -492,7 +757,12 @@
     "year": 2053,
     "source": "3046f752c72844f0",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C19E0-1",
+      "reveal": 11,
+      "panels": 2
+    }
   },
   {
     "id": "f92e9180061270fc",
@@ -510,7 +780,12 @@
     "year": 2020,
     "source": "3046f752c72844f0",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C39",
+      "reveal": 11,
+      "panels": 1
+    }
   },
   {
     "id": "1df5175dc8bf0b33",
@@ -519,7 +794,12 @@
     "year": 2019,
     "source": "004d54e0874c4937",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C34",
+      "reveal": 4,
+      "panels": 1
+    }
   },
   {
     "id": "a5516cae3871c42f",
@@ -528,7 +808,12 @@
     "year": 2019,
     "source": "004d54e0874c4937",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C35",
+      "reveal": 4,
+      "panels": 1
+    }
   },
   {
     "id": "3e5f5f94a446828a",
@@ -537,7 +822,12 @@
     "year": 2019,
     "source": "554442f15e0c4cc7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C36",
+      "reveal": 2,
+      "panels": 1
+    }
   },
   {
     "id": "fd38be2a19212bcb",
@@ -546,7 +836,12 @@
     "year": 2019,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O13",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "8cf3bf248b53be29",
@@ -555,7 +850,12 @@
     "year": 1986,
     "source": "dd89638a32ed475c",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C13",
+      "reveal": 6,
+      "panels": 1
+    }
   },
   {
     "id": "95155599b0130443",
@@ -564,7 +864,12 @@
     "year": 1921,
     "source": "3046f752c72844f0",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "T02E0",
+      "reveal": 11,
+      "panels": 1
+    }
   },
   {
     "id": "2a0820aa984f0eff",
@@ -573,7 +878,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C29",
+      "reveal": 8,
+      "panels": 1
+    }
   },
   {
     "id": "9d46a40ab7e870ce",
@@ -581,7 +891,12 @@
     "reveal": 1,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O08",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "16f05012ab8e89bf",
@@ -589,7 +904,12 @@
     "reveal": 1,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O15",
+      "reveal": 9,
+      "panels": 1
+    }
   },
   {
     "id": "74ec1b1ecfd0c4f4",
@@ -605,7 +925,12 @@
     "reveal": 3,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O22E3",
+      "reveal": 3,
+      "panels": 1
+    }
   },
   {
     "id": "8d5aaf31454bf75b",
@@ -613,7 +938,12 @@
     "reveal": 3,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O19",
+      "reveal": 7,
+      "panels": 1
+    }
   },
   {
     "id": "e182e7391267c064",
@@ -621,7 +951,12 @@
     "reveal": 4,
     "source": "004d54e0874c4937",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C01E3",
+      "reveal": 4,
+      "panels": 1
+    }
   },
   {
     "id": "35236fbe79cf1df9",
@@ -629,7 +964,12 @@
     "reveal": 4,
     "source": "004d54e0874c4937",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O05",
+      "reveal": 4,
+      "panels": 1
+    }
   },
   {
     "id": "c147f9edc502bb81",
@@ -637,7 +977,12 @@
     "reveal": 5,
     "source": "04979d14fb144a68",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C01E5",
+      "reveal": 5,
+      "panels": 1
+    }
   },
   {
     "id": "b81273a98c4d7dab",
@@ -661,7 +1006,12 @@
     "reveal": 8,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C37E1",
+      "reveal": 8,
+      "panels": 1
+    }
   },
   {
     "id": "c47e522e15c17877",
@@ -669,7 +1019,12 @@
     "reveal": 8,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O06",
+      "reveal": 8,
+      "panels": 1
+    }
   },
   {
     "id": "38cbe8c3e3bad593",
@@ -709,7 +1064,12 @@
     "reveal": 11,
     "source": "3046f752c72844f0",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O01",
+      "reveal": 11,
+      "panels": 1
+    }
   },
   {
     "id": "8c0d456de2292fd8",
@@ -717,7 +1077,12 @@
     "reveal": 11,
     "source": "3046f752c72844f0",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O07",
+      "reveal": 11,
+      "panels": 1
+    }
   },
   {
     "id": "41ac0f0c7e1df8a2",
@@ -741,7 +1106,12 @@
     "reveal": 1,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O27E2",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "d3321f84b7b46757",
@@ -749,7 +1119,12 @@
     "reveal": 1,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "T05E0",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "f1a167cc9e4740d7",
@@ -757,7 +1132,12 @@
     "reveal": 1,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O27",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "2f390d5f029b44ca",
@@ -773,7 +1153,12 @@
     "reveal": 1,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O23",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "403e0fc772659092",
@@ -781,7 +1166,12 @@
     "reveal": 1,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O25",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "2cef01559d7384a6",
@@ -789,7 +1179,12 @@
     "reveal": 1,
     "source": "3289c556c61c4bfa",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C25E1",
+      "reveal": 1,
+      "panels": 1
+    }
   },
   {
     "id": "ae99621381d9535f",
@@ -805,7 +1200,12 @@
     "reveal": 2,
     "source": "554442f15e0c4cc7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O22",
+      "reveal": 2,
+      "panels": 1
+    }
   },
   {
     "id": "cb20adcc254b9086",
@@ -821,7 +1221,12 @@
     "reveal": 2,
     "source": "554442f15e0c4cc7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O30",
+      "reveal": 2,
+      "panels": 1
+    }
   },
   {
     "id": "976bfb08da61b88e",
@@ -829,7 +1234,12 @@
     "reveal": 2,
     "source": "554442f15e0c4cc7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O26",
+      "reveal": 2,
+      "panels": 1
+    }
   },
   {
     "id": "582adbedbf2293af",
@@ -845,7 +1255,12 @@
     "reveal": 3,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C30E5",
+      "reveal": 3,
+      "panels": 1
+    }
   },
   {
     "id": "4f9d2c355de7762c",
@@ -861,7 +1276,12 @@
     "reveal": 5,
     "source": "04979d14fb144a68",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O28",
+      "reveal": 5,
+      "panels": 1
+    }
   },
   {
     "id": "be59c9feed33f6ea",
@@ -885,7 +1305,12 @@
     "reveal": 7,
     "source": "db62bda53e354b23",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O29",
+      "reveal": 7,
+      "panels": 1
+    }
   },
   {
     "id": "876332c9f752ef6a",
@@ -893,7 +1318,12 @@
     "reveal": 8,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "O06E1",
+      "reveal": 9,
+      "panels": 1
+    }
   },
   {
     "id": "904e449f3b8eae7d",
@@ -942,7 +1372,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C15E0-2",
+      "reveal": 8,
+      "panels": 3
+    }
   },
   {
     "id": "4dcd0acfc71d1e92",
@@ -951,7 +1386,12 @@
     "year": 1986,
     "source": "cd0343b12f0a4921",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C10E2",
+      "reveal": 3,
+      "panels": 1
+    }
   },
   {
     "id": "fd9bc56cc9dfa7f4",
@@ -960,7 +1400,12 @@
     "year": 1953,
     "source": "2272a449baba47d7",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C11E7",
+      "reveal": 9,
+      "panels": 1
+    }
   },
   {
     "id": "4b52c2ec7180d392",
@@ -969,6 +1414,11 @@
     "year": 1954,
     "source": "466c76149ad941d5",
     "rights": "original illustration",
-    "review": "approved"
+    "review": "approved",
+    "guide": {
+      "asset": "C28E0-2",
+      "reveal": 13,
+      "panels": 3
+    }
   }
 ]

@@ -49,6 +49,7 @@ export function illustrationsAt(data: Archive, limit: number) {
 		if (node.review !== "approved") continue;
 		if (
 			seen.has(id) ||
+			(entry.guide && entry.guide.reveal < reveal) ||
 			node.reveal > reveal ||
 			!data.ledger.some(
 				(row) => row.episode === reveal && row.sources.includes(source),
@@ -59,7 +60,9 @@ export function illustrationsAt(data: Archive, limit: number) {
 		const pictures = bySubject.get(subject) ?? [];
 		if (pictures.some((p) => p.year === year))
 			throw Error(`Duplicate illustration period ${id}`);
-		pictures.push({ reveal, year, src: readIllustration(id) });
+		const guide =
+			entry.guide && entry.guide.reveal <= limit ? entry.guide : undefined;
+		pictures.push({ reveal, year, guide, src: readIllustration(id) });
 		bySubject.set(subject, pictures);
 	}
 	for (const pictures of bySubject.values())

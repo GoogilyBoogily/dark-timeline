@@ -20,7 +20,13 @@ function picturesAt(d: typeof full, limit: number) {
 	return d.nodes.flatMap((n) =>
 		(n.illustrations ?? [])
 			.filter((p) => p.reveal <= limit)
-			.map((p) => [n.id, p.year, p.reveal, p.src]),
+			.map((p) => [
+				n.id,
+				p.year,
+				p.reveal,
+				p.src,
+				p.guide && p.guide.reveal <= limit ? p.guide : undefined,
+			]),
 	);
 }
 for (let i = 0; i <= 26; i++)
@@ -271,4 +277,31 @@ test("portraits respect appearance boundaries and validated formats", () => {
 	pictures[0] = { ...first, src: "https://example.org/a.webp" };
 	expect(snapshot.safeParse(d).success).toBe(false);
 	expect(new Set(picturesAt(full, 26).map((p) => p[3])).size).toBe(113);
+});
+test("guide references open independently and reject unsafe asset names", () => {
+	const d = project(data, 3, key);
+	const regina = (s: typeof full) =>
+		s.nodes
+			.find((n) => n.label === "Regina")
+			?.illustrations?.find((p) => p.year === 1986);
+	const early = regina(d);
+	if (!early) throw Error("Expected an illustrated appearance");
+	expect(early.guide).toBeUndefined();
+	const later = regina(full)?.guide;
+	if (!later) throw Error("Expected a guide reference");
+	expect(later.reveal).toBe(9);
+	early.guide = later;
+	expect(snapshot.safeParse(d).success).toBe(false);
+	for (const asset of [
+		"../outside",
+		"C01C02E0",
+		"C01.jpg",
+		"https://example.com",
+	]) {
+		early.guide = { ...later, reveal: 3, asset };
+		expect(snapshot.safeParse(d).success).toBe(false);
+	}
+	expect(
+		full.nodes.flatMap((n) => n.illustrations ?? []).filter((p) => p.guide),
+	).toHaveLength(90);
 });
