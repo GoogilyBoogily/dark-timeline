@@ -18,9 +18,11 @@ Photo coverage ends at S2E3. A photo can unlock later than its illustration if i
 
 ## Start the viewer
 
-With the release archive extracted, use Node 24 from the repository root.
+Open the [hosted viewer](https://googilyboogily.github.io/dark-timeline/) or build from the repository root with Node 24 and pnpm 12.29.0.
 
 ```sh
+pnpm install --frozen-lockfile
+pnpm build
 node serve.mjs
 ```
 
