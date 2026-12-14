@@ -1,3 +1,4 @@
+import { Navigation, useRecords } from "./navigation.tsx";
 import { Gallery, GuideContext, PictureLink } from "./gallery.tsx";
 import { Menu } from "./menu.tsx";
 import { Inspector, Records } from "./records.tsx";
@@ -20,7 +21,11 @@ import {
 	people,
 } from "../../packages/knowledge-graph/index.ts";
 import { journey } from "../../packages/temporal-engine/index.ts";
-import { Timeline, Network } from "../../packages/visualization/index.tsx";
+import { lazy, Suspense } from "react";
+import { Timeline } from "../../packages/visualization/timeline.tsx";
+const Network = lazy(async () => ({
+	default: (await import("../../packages/visualization/index.tsx")).Network,
+}));
 import {
 	base,
 	initial,
@@ -61,6 +66,7 @@ function App() {
 			);
 		}
 	}
+	const [view, go] = useState(saved?.boundary ? "Synopsis" : "Timeline");
 	const [prefs, update] = useState(saved ?? initial);
 	const [persist, setPersistence] = useState(!!saved);
 	const [message, notify] = useState("");
@@ -68,6 +74,7 @@ function App() {
 	const limit = prefs.boundary;
 	function change(next: Settings) {
 		if (!next.boundary) {
+			go("Timeline");
 			prune(0).catch(() => notify("Offline cleanup failed"));
 		}
 		show(undefined);
@@ -103,6 +110,8 @@ function App() {
 			const latest = restore();
 			if (!latest) {
 				if (persist) {
+					go("Timeline");
+					prune(0).catch(() => notify("Offline cleanup failed"));
 					setPersistence(false);
 					update(initial);
 					show(undefined);
@@ -110,7 +119,13 @@ function App() {
 				return;
 			}
 			if (latest.boundary > limit) return;
-			if (latest.boundary < limit) show(undefined);
+			if (latest.boundary < limit) {
+				show(undefined);
+				if (!latest.boundary) {
+					go("Timeline");
+					prune(0).catch(() => notify("Offline cleanup failed"));
+				}
+			}
 			update(latest);
 			setPersistence(true);
 		}
@@ -254,7 +269,15 @@ function App() {
 					</label>
 				</main>
 			) : snapshot?.boundary === limit ? (
-				<Explore key={limit} data={snapshot} prefs={prefs} set={set} />
+				<Explore
+					requested={view}
+					go={go}
+					advance={() => change({ ...prefs, boundary: limit + 1 })}
+					key={limit}
+					data={snapshot}
+					prefs={prefs}
+					set={set}
+				/>
 			) : (
 				<main>
 					{message ? (
@@ -269,48 +292,39 @@ function App() {
 		</GuideContext.Provider>
 	);
 }
-type Props = { data: Snapshot; prefs: Settings; set: (s: Settings) => void };
-function Explore({ data, prefs, set }: Props) {
+type Props = {
+	requested: string;
+	go: (view: string) => void;
+	advance: () => void;
+	data: Snapshot;
+	prefs: Settings;
+	set: (s: Settings) => void;
+};
+function Explore({ data, prefs, set, requested, go, advance }: Props) {
+	const worlds = data.nodes.some((n) => n.kind === "world");
+	const view = requested === "Worlds" && !worlds ? "Objects" : requested;
 	function navigate(name: string) {
 		setActive("");
 		go(name);
+		if (view !== name && name !== "Search") find("");
 		showFilters(false);
 		if (name === "Search" && view !== "Search") {
 			filterBy("");
 			narrow(0);
 		}
 	}
-	const [view, go] = useState("Timeline");
-	const navigation = useRef<HTMLElement>(null);
-	useEffect(() => {
-		const strip = navigation.current;
-		const selected = strip?.querySelector<HTMLButtonElement>(
-			'[aria-pressed="true"]',
-		);
-		if (!strip || !selected) return;
-		function centerTab() {
-			if (strip && selected)
-				strip.scrollLeft =
-					selected.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2;
-		}
-		centerTab();
-		const observer = new ResizeObserver(centerTab);
-		observer.observe(strip);
-		return () => observer.disconnect();
-	}, [view]);
 	const [query, find] = useState("");
-	const [active, setActive] = useState("");
+	const { active, setActive, year, setYear, recent, history } = useRecords();
 	const [filters, showFilters] = useState(false);
 	const opener = useRef<HTMLElement | null>(null);
-	const [year, setYear] = useState<number>();
+
 	function pick(id: string, appearance?: number) {
-		setYear(appearance);
 		if (
 			document.activeElement instanceof HTMLElement &&
 			!document.activeElement.closest("aside")
 		)
 			opener.current = document.activeElement;
-		setActive(id);
+		setActive(id, appearance);
 	}
 	function close() {
 		setActive("");
@@ -355,7 +369,7 @@ function Explore({ data, prefs, set }: Props) {
 	const timeline = view === "Timeline" || prefs.split;
 	const network = !!networks[view] || prefs.split;
 	const { bookmarks } = prefs;
-	const { categories, allowed, rows, times, nodes, edges } = useMemo(
+	const { allowed, rows, times, nodes, edges } = useMemo(
 		() =>
 			selectView(data, graph, {
 				view,
@@ -444,20 +458,9 @@ function Explore({ data, prefs, set }: Props) {
 	}
 	return (
 		<main className="explorer">
-			<nav ref={navigation} aria-label="Explorer views">
-				{Object.keys(categories).map((name) => (
-					<button
-						type="button"
-						key={name}
-						aria-pressed={name === view}
-						onClick={() => navigate(name)}
-					>
-						{name}
-					</button>
-				))}
-			</nav>
+			<Navigation view={view} navigate={navigate} worlds={worlds} />
 			{view === "Synopsis" ? (
-				<Synopsis data={data} />
+				<Synopsis data={data} advance={advance} />
 			) : (
 				<>
 					<div className="tools filters">
@@ -628,6 +631,20 @@ function Explore({ data, prefs, set }: Props) {
 									</>
 								)}
 							</div>
+							{view === "Search" &&
+								!query &&
+								!facet &&
+								!episode &&
+								recent.length > 0 && (
+									<div className="tools recent">
+										<small>Recently viewed</small>
+										{recent.map((id) => (
+											<button key={id} type="button" onClick={() => pick(id)}>
+												{graph.items.get(id)?.label}
+											</button>
+										))}
+									</div>
+								)}
 							{view === "Journeys" && subject && (
 								<>
 									<div className="tools">
@@ -672,21 +689,23 @@ function Explore({ data, prefs, set }: Props) {
 								)}
 								{network &&
 									(nodes.length ? (
-										<Network
-											preferred={
-												facet || (view === "Journeys" ? subject : undefined)
-											}
-											nodes={nodes}
-											edges={edges}
-											select={pick}
-											active={active}
-										/>
+										<Suspense fallback={<p role="status">Loading graph…</p>}>
+											<Network
+												preferred={
+													facet || (view === "Journeys" ? subject : undefined)
+												}
+												nodes={nodes}
+												edges={edges}
+												select={pick}
+												active={active}
+											/>
+										</Suspense>
 									) : (
 										<p>No connections match this view.</p>
 									))}
 							</div>
 							{network && (
-								<details>
+								<details key={view + "-links"} className="connections-table">
 									<summary>Connections table ({edges.length})</summary>
 									<table>
 										<thead>
@@ -734,7 +753,14 @@ function Explore({ data, prefs, set }: Props) {
 									open={pick}
 								/>
 							) : rows.length ? (
-								<Records items={rows} active={active} pick={pick} />
+								network || timeline ? (
+									<details key={view} className="record-list">
+										<summary>Records table ({rows.length})</summary>
+										<Records items={rows} active={active} pick={pick} />
+									</details>
+								) : (
+									<Records items={rows} active={active} pick={pick} />
+								)
 							) : (
 								<p className="empty">
 									{view === "Bookmarks" && !bookmarks.length
@@ -745,6 +771,7 @@ function Explore({ data, prefs, set }: Props) {
 						</article>
 						{focused ? (
 							<Inspector
+								history={history}
 								allowed={allowed}
 								chooseYear={setYear}
 								item={focused}

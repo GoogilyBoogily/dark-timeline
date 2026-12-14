@@ -720,3 +720,54 @@ label:has(input[type="checkbox"]) {
 	display: block;
 	color: var(--mint);
 }
+.primary {
+	display: flex;
+	align-items: center;
+	border-bottom: 1px solid var(--line);
+}
+.primary nav {
+	flex: 1;
+	border: 0;
+}
+.primary > button {
+	display: flex;
+	padding: 10px;
+}
+.explorer nav.secondary {
+	flex-wrap: wrap;
+}
+.secondary button {
+	font-size: 14px;
+	padding: 8px 12px;
+}
+.history,
+.recent {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 10px 0;
+}
+.history button,
+.recent button {
+	font-size: 13px;
+	padding: 6px;
+}
+.records td:nth-child(2):last-child {
+	width: auto;
+	white-space: normal;
+	color: inherit;
+}
+@media (max-width: 730px) {
+	.primary nav {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.primary nav button,
+	.secondary button {
+		font-size: 14px;
+		padding: 9px 3px;
+	}
+	.secondary button {
+		flex: 1;
+	}
+}

@@ -48,6 +48,20 @@ export function selectView(
 				? bookmarks.includes(n.id)
 				: view === "Search" || categories[view]?.includes(n.kind),
 	);
+	if (view === "Search" && hits) {
+		const term = query.trim().toLowerCase();
+		function rank(n: Item) {
+			const name = n.label.toLowerCase();
+			return name === term
+				? 0
+				: name.startsWith(term)
+					? 1
+					: name.includes(term)
+						? 2
+						: 3;
+		}
+		rows.sort((a, b) => rank(a) - rank(b));
+	}
 	if (view === "Timeline") rows.sort(calendarOrder);
 	if (view === "Narrative")
 		rows.sort(

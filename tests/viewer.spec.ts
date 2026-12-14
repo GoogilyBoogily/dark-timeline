@@ -1,6 +1,7 @@
-import { test, expect } from "./browser.ts";
 import { readFileSync } from "node:fs";
 import { snapshot } from "../packages/schema/index.ts";
+import { expect, test } from "./browser.ts";
+
 const bundle = (i: number) =>
 	snapshot.parse(
 		JSON.parse(readFileSync(`apps/explorer/dist/b/${i}.json`, "utf8")),
@@ -21,6 +22,8 @@ test("all boundaries, graph rendering, offline isolation and rollback", async ({
 	const progress = page.getByLabel("Last completed");
 	const times: number[] = [];
 	for (let i = 1; i <= 26; i++) {
+		if (i > 1)
+			await page.getByRole("button", { name: "Timeline", exact: true }).click();
 		const start = Date.now();
 		await progress.selectOption(String(i));
 		await expect(page.locator("article tbody tr")).toHaveCount(
@@ -69,6 +72,7 @@ test("all boundaries, graph rendering, offline isolation and rollback", async ({
 			}
 		}
 		await page.getByText("Export", { exact: true }).click();
+		await page.getByRole("button", { name: "People", exact: true }).click();
 		await page.getByRole("button", { name: "Family", exact: true }).click();
 		await expect(page.locator(".graph canvas").first()).toBeAttached();
 		const current = bundle(i);
@@ -82,7 +86,9 @@ test("all boundaries, graph rendering, offline isolation and rollback", async ({
 				"counterpart",
 			].includes(e.kind),
 		);
-		await expect(page.locator("article details tbody tr")).toHaveCount(
+		await expect(
+			page.locator("article .connections-table tbody tr"),
+		).toHaveCount(
 			relatives.filter((e) =>
 				current.nodes.some(
 					(n) =>
@@ -147,6 +153,7 @@ test("persistence, tours, offline reload and images", async ({
 		);
 	}
 	await page.getByText("Export", { exact: true }).click();
+	await page.getByRole("button", { name: "Saved", exact: true }).click();
 	await page.getByText("Tours", { exact: true }).first().click();
 	await page.locator("tbody button").first().click();
 	await page.getByText("Start tour").click();
@@ -155,6 +162,7 @@ test("persistence, tours, offline reload and images", async ({
 	await context.setOffline(true);
 	await page.reload();
 	await expect(page.locator("article")).toBeVisible();
+	await page.getByRole("button", { name: "Saved", exact: true }).click();
 	await page.getByText("Bookmarks", { exact: true }).first().click();
 	await expect(page.locator("tbody tr")).toHaveCount(1);
 });
@@ -193,6 +201,7 @@ test("keyboard, comparison, split screen and responsive layout", async ({
 	await target.focus();
 	await page.keyboard.press("Enter");
 	await expect(page.getByText("Bookmark", { exact: true })).toBeVisible();
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await page.getByRole("button", { name: "Journeys", exact: true }).click();
 	await page.getByLabel("Compare").selectOption({ index: 2 });
 	await expect(page.locator("section h3")).toHaveCount(2);
@@ -364,6 +373,7 @@ test("S2E3 captions, jumps and graph controls stay separate", async ({
 	await page.keyboard.press("Escape");
 	await expect(page.locator(".inspector")).toHaveCount(0);
 	await expect(first).toBeFocused();
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await page.getByRole("button", { name: "Family", exact: true }).click();
 	await page.getByLabel("Next connections").click();
 	await expect(page.getByLabel("Previous connections")).toBeEnabled();
@@ -435,7 +445,8 @@ test("recaps isolate target, season and cumulative scopes without fetching", asy
 	await page.locator("[data-event]").first().click();
 	const button = (name: string) =>
 		page.getByRole("button", { name, exact: true });
-	await button("Synopsis").click();
+	await button("Catch up").click();
+	await button("Episode").click();
 	await expect(page.locator("aside")).toHaveCount(0);
 	const target = page.getByLabel("Recap target");
 	const chapters = page.locator(".chapters section");
@@ -477,7 +488,8 @@ test("missing episode records leave recap navigation usable", async ({
 	await page.route("**/b/2.json", (route) => route.fulfill({ json: data }));
 	await page.goto("/");
 	await page.getByLabel("Last completed").selectOption("2");
-	await page.getByRole("button", { name: "Synopsis", exact: true }).click();
+	await page.getByRole("button", { name: "Catch up", exact: true }).click();
+	await page.getByRole("button", { name: "Episode", exact: true }).click();
 	await expect(page.getByText(/no recap for the selection/)).toBeVisible();
 	await page.getByLabel("Previous recap").click();
 	await expect(page.locator("#recap-1 .takeaway")).toBeVisible();
@@ -502,7 +514,7 @@ test("Before you watch isolates every target without advancing progress", async 
 	await expect(page.getByText(/No prior viewing needed/)).toBeVisible();
 	for (let i = 1; i <= 26; i++) {
 		await progress.selectOption(String(i));
-		await button("Synopsis").click();
+		await button("Catch up").click();
 		await button("Before you watch").click();
 		const next = Math.min(i + 1, 26);
 		await expect(target).toHaveValue(String(next));
@@ -530,7 +542,7 @@ test("Before you watch isolates every target without advancing progress", async 
 	await expect(progress).toHaveValue("26");
 	await page.setViewportSize({ width: 320, height: 770 });
 	await progress.selectOption("13");
-	await button("Synopsis").click();
+	await button("Catch up").click();
 	await button("Before you watch").click();
 	await expect(target).toHaveValue("14");
 	expect(
@@ -550,7 +562,7 @@ test("old offline data never substitutes a target recap for missing prior contex
 	await page.route("**/b/2.json", (route) => route.fulfill({ json: data }));
 	await page.goto("/");
 	await page.getByLabel("Last completed").selectOption("2");
-	await page.getByRole("button", { name: "Synopsis" }).click();
+	await page.getByRole("button", { name: "Catch up" }).click();
 	await page.getByRole("button", { name: "Before you watch" }).click();
 	await page.getByLabel("Episode to watch").selectOption("2");
 	await expect(page.locator(".briefing")).toContainText("no briefing");
@@ -594,4 +606,29 @@ test("event pictures open at the recorded appearance", async ({ page }) => {
 		.filter({ hasText: "Ines" })
 		.click();
 	await expect(page.locator("dialog h2")).toContainText("1986");
+});
+
+test("search shortcut, inspector history and recent records respect the current snapshot", async ({
+	page,
+}) => {
+	await page.goto("/");
+	const progress = page.getByLabel("Last completed");
+	await progress.selectOption("13");
+	await expect(page.locator(".primary nav button")).toHaveCount(6);
+	await page.locator("[data-event]").first().click();
+	const heading = page.locator(".inspector h2");
+	const initial = await heading.innerText();
+	await page.locator(".connection button").first().click();
+	const linked = await heading.innerText();
+	expect(linked).not.toEqual(initial);
+	await page.getByText(/Previous record/).click();
+	await expect(heading).toHaveText(initial);
+	await page.getByText(/Next record/).click();
+	await expect(heading).toHaveText(linked);
+	await page.keyboard.press("Control+k");
+	await expect(page.getByRole("searchbox")).toBeFocused();
+	await expect(page.locator(".recent button")).toHaveCount(2);
+	await progress.selectOption("1");
+	await expect(page.locator("article h1")).toHaveText("Search");
+	await expect(page.locator(".recent")).toHaveCount(0);
 });

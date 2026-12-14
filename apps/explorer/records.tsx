@@ -19,13 +19,14 @@ export function Records({
 	active: string;
 	pick: (id: string, year?: number) => void;
 }) {
+	const dated = items.some((n) => n.when);
 	return (
 		<table className="records">
 			<thead>
 				<tr>
 					<th>Reveal</th>
 					<th>Record</th>
-					<th>Calendar</th>
+					{dated && <th>Calendar</th>}
 				</tr>
 			</thead>
 			<tbody>
@@ -43,7 +44,7 @@ export function Records({
 							</button>
 							<small>{n.kind}</small>
 						</td>
-						<td>{dateLabel(n)}</td>
+						{dated && <td>{dateLabel(n)}</td>}
 					</tr>
 				))}
 			</tbody>
@@ -51,6 +52,7 @@ export function Records({
 	);
 }
 type InspectorProps = {
+	history: React.ReactNode;
 	chooseYear: (year?: number) => void;
 	year?: number;
 	item: Item;
@@ -64,6 +66,7 @@ type InspectorProps = {
 };
 export function Inspector({
 	item: n,
+	history,
 	chooseYear,
 	year,
 	graph,
@@ -145,6 +148,7 @@ export function Inspector({
 			<small>
 				{n.kind} / {code(n.reveal)}
 			</small>
+			{history}
 			<h2 aria-live="polite">{n.label}</h2>
 			<Artwork choose={chooseYear} item={n} year={year} />
 			{!n.illustrations &&

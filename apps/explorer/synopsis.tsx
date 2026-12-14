@@ -59,9 +59,15 @@ function BeforeYouWatch({ data, target }: { data: Snapshot; target: number }) {
 	);
 }
 
-export function Synopsis({ data }: { data: Snapshot }) {
+export function Synopsis({
+	data,
+	advance,
+}: {
+	data: Snapshot;
+	advance: () => void;
+}) {
 	const [scope, changeScope] = useState<"episode" | "season" | "before">(
-		"episode",
+		data.boundary === episodeCount ? "episode" : "before",
 	);
 	const [number, select] = useState(data.boundary);
 	const [include, includeEarlier] = useState(false);
@@ -99,8 +105,13 @@ export function Synopsis({ data }: { data: Snapshot }) {
 	return (
 		<article className="synopsis">
 			<header className="synopsis-head">
-				<h1>Synopsis</h1>
+				<h1>Catch up</h1>
 				<small>Watched through {episodeCode(data.boundary)}</small>
+				{preparing && target === data.boundary + 1 && (
+					<button type="button" onClick={advance}>
+						Finished {episodeCode(target)} · Advance progress
+					</button>
+				)}
 			</header>
 			<div className="recap-options">
 				<div className="switcher">

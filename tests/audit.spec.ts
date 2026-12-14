@@ -1,4 +1,4 @@
-import { test, expect } from "./browser.ts";
+import { expect, test } from "./browser.ts";
 
 test("project path isolates the offline shell, settings and rollback", async ({
 	page,
@@ -37,6 +37,8 @@ test("project path isolates the offline shell, settings and rollback", async ({
 	]);
 	await context.setOffline(true);
 	await page.goto(`${url}index.html?offline`);
+	await expect(page.getByLabel("Episode to watch")).toHaveValue("14");
+	await page.getByRole("button", { name: "Timeline", exact: true }).click();
 	await expect(page.locator(".date-rail")).toBeVisible();
 	await expect(progress).toHaveValue("13");
 	await progress.selectOption("1");
@@ -93,6 +95,7 @@ test("menus, inspector and search use predictable focus and scope", async ({
 	await expect(page.getByLabel("Revealed in")).toHaveValue("2");
 	await page.getByText("Clear filters").click();
 	await expect(page.getByRole("searchbox")).toHaveValue("");
+	await page.getByRole("button", { name: "Saved", exact: true }).click();
 	await page.getByText("Tours", { exact: true }).first().click();
 	await page.locator("tbody button").first().click();
 	await page.getByText("Start tour").click();
@@ -151,6 +154,7 @@ test("active navigation stays visible when the viewport narrows", async ({
 	await page.goto("/");
 	await page.getByLabel("Last completed").selectOption("13");
 	const tab = page.getByRole("button", { name: "Family", exact: true });
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await tab.click();
 	for (const width of [390, 320, 900]) {
 		await page.setViewportSize({ width, height: 850 });
@@ -182,6 +186,7 @@ test("illustrations decode locally and the selected appearance follows the inspe
 	await page.getByText("Preferences").click();
 	const progress = page.getByLabel("Last completed");
 	await progress.selectOption("13");
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await gallery.click();
 	const cards = page.locator(".gallery button");
 	const claudia = cards.filter({ hasText: /Claudia.*1986/ });
@@ -222,6 +227,7 @@ test("illustrations decode locally and the selected appearance follows the inspe
 		network.filter((url) => url !== new URL("/icon.svg", page.url()).href),
 	).toEqual([]);
 	await progress.selectOption("3");
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await gallery.click();
 	await expect(claudia).toHaveCount(1);
 	await expect(cards.filter({ hasText: /Claudia/ })).toHaveCount(1);
@@ -248,6 +254,7 @@ test("photos default on, fall back locally and retain opt-out across reload and 
 	expect(requests).toEqual([]);
 	await menu.click();
 	await progress.selectOption("13");
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await gallery.click();
 	await expect(page.locator("article .guide-toggle")).toHaveCount(0);
 	const first = page.locator(".gallery button").first();
@@ -266,6 +273,7 @@ test("photos default on, fall back locally and retain opt-out across reload and 
 	await expect(progress).toHaveValue("0");
 	requests.length = 0;
 	await progress.selectOption("13");
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await gallery.click();
 	await expect(first).toBeVisible();
 	await expect(page.locator('.gallery img[src^="https"]')).toHaveCount(0);
@@ -273,6 +281,7 @@ test("photos default on, fall back locally and retain opt-out across reload and 
 	await progress.selectOption("0");
 	await expect(page.getByRole("heading")).toContainText("leave off");
 	await progress.selectOption("1");
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await gallery.click();
 	await menu.click();
 	await expect(toggle).not.toBeChecked();
@@ -302,7 +311,17 @@ test("picture viewer preserves the event and opens people, objects and places", 
 	await page.keyboard.press("Escape");
 	await expect(page.locator(".inspector")).toHaveCount(0);
 	for (const view of ["Family", "Objects", "Places"]) {
-		await page.getByRole("button", { name: view, exact: true }).click();
+		await page
+			.getByRole("button", {
+				name: view === "Family" ? "People" : "Explore",
+				exact: true,
+			})
+			.click();
+		await page
+			.locator("nav")
+			.getByRole("button", { name: view, exact: true })
+			.click();
+		await page.locator(".record-list summary").click();
 		const record = page.locator("article .records button:has(img)").first();
 		const label = (await record.textContent())?.trim();
 		if (!label) throw Error("Missing record label");
@@ -323,6 +342,7 @@ test("journey portraits follow the selected year on a phone", async ({
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto("/");
 	await page.getByLabel("Last completed").selectOption("13");
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await page.getByRole("button", { name: "Journeys", exact: true }).click();
 	const select = page.getByRole("combobox", { name: "Character", exact: true });
 	await select.focus();
@@ -356,6 +376,7 @@ test("journey portraits follow the selected year on a phone", async ({
 	);
 	await page.getByLabel("Close inspector").click();
 	await page.getByLabel("Last completed").selectOption("3");
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await page.getByRole("button", { name: "Journeys", exact: true }).click();
 	await select.selectOption({ label: "Claudia" });
 	await page.locator("h3 .picture-link").click();
@@ -382,6 +403,7 @@ test("photo preference survives reload with progress saved and fails closed with
 	await page.reload();
 	await expect(page.getByLabel("Last completed")).toHaveValue("13");
 	const gallery = page.getByRole("button", { name: "Gallery", exact: true });
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await gallery.click();
 	await expect(page.locator(".gallery img").first()).toHaveAttribute(
 		"src",
@@ -395,6 +417,7 @@ test("photo preference survives reload with progress saved and fails closed with
 		page.locator('.gallery img[src^="https"]').first(),
 	).toBeVisible();
 	await page.reload();
+	await page.getByRole("button", { name: "People", exact: true }).click();
 	await gallery.click();
 	await expect(
 		page.locator('.gallery img[src^="https"]').first(),
