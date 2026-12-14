@@ -24,9 +24,6 @@ import {
 import { journey } from "../../packages/temporal-engine/index.ts";
 import { lazy, Suspense } from "react";
 import { Timeline } from "../../packages/visualization/timeline.tsx";
-const Network = lazy(async () => ({
-	default: (await import("../../packages/visualization/index.tsx")).Network,
-}));
 import {
 	base,
 	initial,
@@ -40,6 +37,28 @@ import {
 	photosEnabled,
 } from "./storage";
 import "./style.css";
+const Network = lazy(async () => {
+	try {
+		return {
+			default: (await import("../../packages/visualization/index.tsx")).Network,
+		};
+	} catch (error) {
+		console.error(
+			"Could not load the graph module. Reconnect and reload.",
+			error,
+		);
+		return {
+			default: function GraphUnavailable() {
+				return (
+					<p role="alert">
+						Graph unavailable. Use the connections table below, or reconnect and
+						reload to retry.
+					</p>
+				);
+			},
+		};
+	}
+});
 const options = Array.from({ length: 27 }, (_, i) => (
 	<option key={i} value={i}>
 		{code(i)}
@@ -112,13 +131,7 @@ function App() {
 			if (event && event.key !== key && event.key !== null) return;
 			const latest = restore();
 			if (!latest) {
-				if (persist) {
-					go("Timeline");
-					prune(0).catch(() => notify("Offline cleanup failed"));
-					setPersistence(false);
-					update(initial);
-					show(undefined);
-				}
+				setPersistence(false);
 				return;
 			}
 			if (!persist || latest.boundary > limit) return;
@@ -806,10 +819,12 @@ function Explore({ data, prefs, set, requested, go, advance }: Props) {
 									view === "Family"
 										? undefined
 										: (id) => {
-												navigate("Family");
+												go("Family");
+												showFilters(false);
+												find("");
 												filterBy("");
 												narrow(0);
-												pick(id);
+												pick(id, year);
 											}
 								}
 								history={history}

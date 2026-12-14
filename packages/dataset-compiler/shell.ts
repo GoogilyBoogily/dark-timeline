@@ -76,8 +76,7 @@ const page = readFileSync(`${root}index.html`, "utf8");
 const offline = bundle.output
 	.filter(
 		(file) =>
-			file.type === "chunk" &&
-			file.isDynamicEntry &&
+			file.fileName.startsWith("assets/") &&
 			!page.includes(`"./${file.fileName}"`),
 	)
 	.map((file) => `<meta name="offline-asset" content="./${file.fileName}">`)

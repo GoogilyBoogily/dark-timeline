@@ -440,3 +440,51 @@ test("photo preference survives reload with progress saved and fails closed with
 	await photos.check();
 	await expect(page.getByText(/Could not save photo preference/)).toBeVisible();
 });
+
+test.describe("incomplete offline installation", () => {
+	test.use({ serviceWorkers: "block" });
+	test("a failed graph download leaves tables and progress usable", async ({
+		page,
+	}) => {
+		await page.route("**/assets/visualization-*.js", (route) => route.abort());
+		await page.goto("/");
+		const progress = page.getByLabel("Last completed");
+		await progress.selectOption("13");
+		for (const name of ["People", "Family"])
+			await page.getByRole("button", { name, exact: true }).click();
+		await expect(page.getByRole("alert")).toContainText("Graph unavailable");
+		await page.locator(".connections-table summary").click();
+		await page.locator(".connections-table button").first().click();
+		await expect(page.locator(".inspector")).toBeVisible();
+		await progress.selectOption("0");
+		await expect(page.locator("h1")).toContainText("leave off");
+	});
+});
+
+test("disabling remembered progress preserves other open tabs and explicitly saved episodes", async ({
+	page,
+	context,
+}) => {
+	await page.goto("/");
+	await page.getByLabel("Last completed").selectOption("2");
+	const menu = page.getByText("Preferences", { exact: true });
+	const remember = page.getByLabel("Remember on this device");
+	await menu.click();
+	await remember.check();
+	await menu.click();
+	await page.getByText("Save episode offline").click();
+	await expect(page.getByText(/Saved offline/)).toBeVisible();
+	const second = await context.newPage();
+	await second.goto("/");
+	await expect(second.getByLabel("Episode to watch")).toHaveValue("3");
+	await menu.click();
+	await remember.uncheck();
+	await second.getByText("Preferences", { exact: true }).click();
+	await expect(second.getByLabel("Remember on this device")).not.toBeChecked();
+	await expect(second.getByLabel("Last completed")).toHaveValue("2");
+	await context.setOffline(true);
+	await second.reload();
+	await expect(second.getByLabel("Last completed")).toHaveValue("0");
+	await second.getByLabel("Last completed").selectOption("2");
+	await expect(second.getByText("Update offline copy")).toBeVisible();
+});

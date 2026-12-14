@@ -83,7 +83,10 @@ export function pin(data: Snapshot) {
 			const current = restore();
 			return current && current.boundary < data.boundary;
 		}
-		if (outdated()) throw Error("Progress changed. Select the episode again.");
+		if (outdated())
+			throw Error(
+				"Saved progress is earlier. Update remembered progress before saving this episode offline.",
+			);
 		await cache.put(path(data.boundary), new Response(JSON.stringify(data)));
 		if (outdated()) {
 			await cache.delete(path(data.boundary));

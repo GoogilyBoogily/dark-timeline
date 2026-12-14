@@ -22,14 +22,15 @@ function BeforeYouWatch({ data, target }: { data: Snapshot; target: number }) {
 	const [review, showReview] = useState(false);
 	const notes = beforeEpisode(data.nodes, target);
 	const reminders = Object.values(notes ?? {});
-	const names = new Set(
-		reminders.flatMap((note) => note.detail.match(/[\p{L}]+/gu) ?? []),
-	);
+	function words(text: string) {
+		return (text.match(/[\p{L}]+/gu) ?? []).join(" ");
+	}
+	const descriptions = reminders.map((note) => ` ${words(note.detail)} `);
 	const portraits = data.nodes.flatMap((item) => {
 		if (
 			item.kind !== "person" ||
 			item.reveal >= target ||
-			!names.has(item.label)
+			!descriptions.some((text) => text.includes(` ${words(item.label)} `))
 		)
 			return [];
 		const illustrations = item.illustrations?.filter(

@@ -100,6 +100,14 @@ export function relationship(edge: Edge, center: string) {
 	const pair: Partial<Record<Edge["kind"], [string, string]>> = {
 		identity: ["same identity", "same identity"],
 		kin: ["relative", "relative"],
+		deceives: ["deceives", "deceived by"],
+		reveals: ["reveals", "revealed by"],
+		contradicts: ["contradicts", "contradicted by"],
+		corrects: ["corrects", "corrected by"],
+		sibling: ["sibling", "sibling"],
+		counterpart: ["counterpart", "counterpart"],
+		partner: ["partner", "partner"],
+		copy: ["copy", "copy"],
 		knows: ["knows", "known by"],
 		wants: ["wants", "goal of"],
 		believes: ["believes", "belief of"],
@@ -118,5 +126,8 @@ export function relationship(edge: Edge, center: string) {
 		exists: ["setting", "occurs here"],
 		branch: ["branch", "origin"],
 	};
-	return pair[edge.kind]?.[edge.from === center ? 0 : 1] ?? edge.kind;
+	return (
+		pair[edge.kind]?.[edge.from === center ? 0 : 1] ??
+		`${edge.from === center ? "→" : "←"} ${edge.kind}`
+	);
 }
