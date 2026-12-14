@@ -77,6 +77,12 @@ for (let i = 0; i <= 26; i++) {
 	for (const n of data.nodes) {
 		assert(!n.position || n.position.episode <= n.reveal);
 		assert(!n.synopsis || n.kind === "episode");
+		if (n.kind === "episode")
+			assert.equal(
+				Boolean(n.synopsis?.briefing),
+				n.reveal < 26,
+				`Invalid briefing coverage after episode ${n.reveal}`,
+			);
 	}
 	for (const edge of data.edges) {
 		for (const id of [edge.from, edge.to, ...(edge.travelers ?? [])])

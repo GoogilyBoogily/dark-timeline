@@ -482,3 +482,77 @@ test("missing episode records leave recap navigation usable", async ({
 	await page.getByLabel("Previous recap").click();
 	await expect(page.locator("#recap-1 .takeaway")).toBeVisible();
 });
+
+test("Before you watch isolates every target without advancing progress", async ({
+	page,
+}) => {
+	const calls: string[] = [];
+	page.on("request", (r) => {
+		const url = new URL(r.url());
+		if (url.pathname.includes("/b/") || url.hostname === "dark.netflix.io")
+			calls.push(url.pathname);
+	});
+	await page.goto("/");
+	const progress = page.getByLabel("Last completed");
+	const button = (name: string) =>
+		page.getByRole("button", { name, exact: true });
+	const target = page.getByLabel("Episode to watch");
+	const body = page.locator(".briefing");
+	const episodes = bundle(26).nodes.filter((n) => n.kind === "episode");
+	await expect(page.getByText(/No prior viewing needed/)).toBeVisible();
+	for (let i = 1; i <= 26; i++) {
+		await progress.selectOption(String(i));
+		await button("Synopsis").click();
+		await button("Before you watch").click();
+		const next = Math.min(i + 1, 26);
+		await expect(target).toHaveValue(String(next));
+		await expect(target.locator("option")).toHaveCount(next);
+		await expect(button("Next briefing")).toBeDisabled();
+		await expect(progress).toHaveValue(String(i));
+		await expect(body.locator("section")).toHaveCount(4);
+	}
+	await expect(body).toContainText("Series complete");
+	for (let i = 26; i >= 2; i--) {
+		await target.selectOption(String(i));
+		const notes = episodes.find((n) => n.reveal === i - 1)?.synopsis?.briefing;
+		if (!notes) throw Error("Missing reminders");
+		await expect(body.locator("section p")).toHaveText(
+			Object.values(notes).map((n) => n.detail),
+		);
+		const selected = episodes.find((n) => n.reveal === i)?.synopsis;
+		if (!selected) throw Error("Missing episode");
+		await expect(page.locator(".synopsis")).not.toContainText(selected.heading);
+		await expect(page.locator(".synopsis")).not.toContainText(selected.story);
+	}
+	await button("Previous briefing").click();
+	await expect(body).toContainText("No prior viewing needed");
+	await expect(body.locator("section")).toHaveCount(0);
+	await expect(progress).toHaveValue("26");
+	await page.setViewportSize({ width: 320, height: 770 });
+	await progress.selectOption("13");
+	await button("Synopsis").click();
+	await button("Before you watch").click();
+	await expect(target).toHaveValue("14");
+	expect(
+		await page.evaluate(() => document.documentElement.scrollWidth),
+	).toBeLessThanOrEqual(320);
+	expect(calls).toEqual([
+		...Array.from({ length: 26 }, (_, i) => `/b/${i + 1}.json`),
+		"/b/13.json",
+	]);
+});
+
+test("old offline data never substitutes a target recap for missing prior context", async ({
+	page,
+}) => {
+	const data = bundle(2);
+	for (const n of data.nodes) if (n.synopsis) delete n.synopsis.briefing;
+	await page.route("**/b/2.json", (route) => route.fulfill({ json: data }));
+	await page.goto("/");
+	await page.getByLabel("Last completed").selectOption("2");
+	await page.getByRole("button", { name: "Synopsis" }).click();
+	await page.getByRole("button", { name: "Before you watch" }).click();
+	await page.getByLabel("Episode to watch").selectOption("2");
+	await expect(page.locator(".briefing")).toContainText("no briefing");
+	await expect(page.locator(".chapters h2")).toHaveCount(0);
+});

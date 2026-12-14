@@ -2,26 +2,94 @@ import { useState } from "react";
 import type { Snapshot } from "../../packages/schema/index.ts";
 import {
 	episodeCode,
+	episodeCount,
+	beforeEpisode,
 	seasonOf,
 	seasonEnd,
 	recapRange,
 } from "../../packages/temporal-engine/episodes.ts";
 import "./synopsis.css";
 
+const sections = [
+	["people", "People & motives"],
+	["events", "What happened"],
+	["clues", "Clues & connections"],
+	["question", "Still unresolved"],
+] as const;
+
+function BeforeYouWatch({ data, target }: { data: Snapshot; target: number }) {
+	const notes = beforeEpisode(data.nodes, target);
+	return (
+		<div className="recap-body briefing">
+			<div className="recap-index">
+				<small>Before you watch</small>
+				<h2 aria-live="polite">{episodeCode(target)}</h2>
+				{target > 1 && <p>Through {episodeCode(target - 1)} only</p>}
+				{data.boundary === episodeCount && (
+					<small>Series complete · Rewatch</small>
+				)}
+			</div>
+			<div className="chapters">
+				{target === 1 ? (
+					<p>No prior viewing needed. Start with the first episode.</p>
+				) : !notes ? (
+					<p role="status">
+						This snapshot has no briefing for that episode. Reconnect and reload
+						to update it.
+					</p>
+				) : (
+					sections.map(([key, title]) => {
+						const note = notes[key];
+						return (
+							<section
+								key={key}
+								className={key === "question" ? "open-question" : undefined}
+							>
+								<div className="reminder-title">
+									<h3>{title}</h3>
+									<small>{note.episodes.map(episodeCode).join(" / ")}</small>
+								</div>
+								<p>{note.detail}</p>
+							</section>
+						);
+					})
+				)}
+			</div>
+		</div>
+	);
+}
+
 export function Synopsis({ data }: { data: Snapshot }) {
-	const [scope, changeScope] = useState<"episode" | "season">("episode");
+	const [scope, changeScope] = useState<"episode" | "season" | "before">(
+		"episode",
+	);
 	const [number, select] = useState(data.boundary);
 	const [include, includeEarlier] = useState(false);
 	const [brief, condense] = useState(false);
+	const preparing = scope === "before";
+	const next = Math.min(data.boundary + 1, episodeCount);
+	const [target, setTarget] = useState(next);
 	const season = seasonOf(number);
 	const limit = scope === "episode" ? number : seasonEnd(season, data.boundary);
-	const records = recapRange(data.nodes, limit, scope, include);
+	const records = preparing
+		? []
+		: recapRange(data.nodes, limit, scope, include);
 	const choices = Array.from(
-		{ length: scope === "episode" ? data.boundary : seasonOf(data.boundary) },
+		{
+			length: preparing
+				? next
+				: scope === "episode"
+					? data.boundary
+					: seasonOf(data.boundary),
+		},
 		(_, i) => i + 1,
 	);
-	const current = scope === "episode" ? number : season;
+	const current = preparing ? target : scope === "episode" ? number : season;
 	function changeTarget(value: number) {
+		if (preparing) {
+			setTarget(value);
+			return;
+		}
 		select(scope === "episode" ? value : seasonEnd(value, data.boundary));
 	}
 	return (
@@ -32,121 +100,133 @@ export function Synopsis({ data }: { data: Snapshot }) {
 			</header>
 			<div className="recap-options">
 				<div className="switcher">
-					{(["episode", "season"] as const).map((mode) => (
+					{(["episode", "season", "before"] as const).map((mode) => (
 						<button
 							type="button"
 							key={mode}
 							aria-pressed={mode === scope}
 							onClick={() => changeScope(mode)}
 						>
-							{mode === "season" ? "Season" : "Episode"}
+							{mode === "before"
+								? "Before you watch"
+								: mode === "season"
+									? "Season"
+									: "Episode"}
 						</button>
 					))}
 				</div>
 				<div className="switcher">
 					<button
 						type="button"
-						aria-label="Previous recap"
+						aria-label={preparing ? "Previous briefing" : "Previous recap"}
 						disabled={current === 1}
 						onClick={() => changeTarget(current - 1)}
 					>
 						‹
 					</button>
 					<select
-						aria-label="Recap target"
+						aria-label={preparing ? "Episode to watch" : "Recap target"}
 						value={current}
 						onChange={(event) => changeTarget(+event.target.value)}
 					>
 						{choices.map((i) => (
 							<option key={i} value={i}>
 								{scope === "season"
-									? `Season ${i}${seasonEnd(i, 26) > data.boundary ? " so far" : ""}`
+									? `Season ${i}${seasonEnd(i, episodeCount) > data.boundary ? " so far" : ""}`
 									: episodeCode(i)}
 							</option>
 						))}
 					</select>
 					<button
 						type="button"
-						aria-label="Next recap"
+						aria-label={preparing ? "Next briefing" : "Next recap"}
 						disabled={current === choices.length}
 						onClick={() => changeTarget(current + 1)}
 					>
 						›
 					</button>
 				</div>
-				<label>
-					<input
-						type="checkbox"
-						checked={include}
-						onChange={() => includeEarlier(!include)}
-					/>{" "}
-					Include earlier episodes
-				</label>
-				<label>
-					<input
-						type="checkbox"
-						checked={brief}
-						onChange={() => condense(!brief)}
-					/>{" "}
-					Key points only
-				</label>
+				{!preparing && (
+					<>
+						<label>
+							<input
+								type="checkbox"
+								checked={include}
+								onChange={() => includeEarlier(!include)}
+							/>{" "}
+							Include earlier episodes
+						</label>
+						<label>
+							<input
+								type="checkbox"
+								checked={brief}
+								onChange={() => condense(!brief)}
+							/>{" "}
+							Key points only
+						</label>
+					</>
+				)}
 			</div>
-			<div className="recap-body">
-				<div className="recap-index">
-					<small aria-live="polite">
-						{records.length <= 1
-							? episodeCode(limit)
-							: `${episodeCode(records[0].reveal)} – ${episodeCode(limit)}`}
-					</small>
-					<p>
-						{include
-							? "Story so far"
-							: scope === "episode"
-								? "This episode only"
-								: "This season only"}
-					</p>
-					{records.length > 1 && (
-						<div className="chapter-links">
-							{records.map((n) => (
-								<button
-									type="button"
-									key={n.id}
-									onClick={() =>
-										document.getElementById(`recap-${n.reveal}`)?.focus()
-									}
-								>
-									{episodeCode(n.reveal)}
-								</button>
-							))}
-						</div>
-					)}
-				</div>
-				<div className="chapters">
-					{!records.length && (
-						<p role="status">
-							This snapshot has no recap for the selection. Choose another
-							episode or reconnect and reload.
+			{preparing ? (
+				<BeforeYouWatch data={data} target={target} />
+			) : (
+				<div className="recap-body">
+					<div className="recap-index">
+						<small aria-live="polite">
+							{records.length <= 1
+								? episodeCode(limit)
+								: `${episodeCode(records[0].reveal)} – ${episodeCode(limit)}`}
+						</small>
+						<p>
+							{include
+								? "Story so far"
+								: scope === "episode"
+									? "This episode only"
+									: "This season only"}
 						</p>
-					)}
-					{records.map((n) => (
-						<section key={n.id} tabIndex={-1} id={`recap-${n.reveal}`}>
-							<small>{episodeCode(n.reveal)}</small>
-							{n.synopsis ? (
-								<>
-									<h2>{n.synopsis.heading}</h2>
-									{!brief && <p>{n.synopsis.story}</p>}
-									<p className="takeaway">{n.synopsis.takeaway}</p>
-								</>
-							) : (
-								<p>
-									This offline bundle has no synopsis. Reconnect and save the
-									episode again.
-								</p>
-							)}
-						</section>
-					))}
+						{records.length > 1 && (
+							<div className="chapter-links">
+								{records.map((n) => (
+									<button
+										type="button"
+										key={n.id}
+										onClick={() =>
+											document.getElementById(`recap-${n.reveal}`)?.focus()
+										}
+									>
+										{episodeCode(n.reveal)}
+									</button>
+								))}
+							</div>
+						)}
+					</div>
+					<div className="chapters">
+						{!records.length && (
+							<p role="status">
+								This snapshot has no recap for the selection. Choose another
+								episode or reconnect and reload.
+							</p>
+						)}
+						{records.map((n) => (
+							<section key={n.id} tabIndex={-1} id={`recap-${n.reveal}`}>
+								<small>{episodeCode(n.reveal)}</small>
+								{n.synopsis ? (
+									<>
+										<h2>{n.synopsis.heading}</h2>
+										{!brief && <p>{n.synopsis.story}</p>}
+										<p className="takeaway">{n.synopsis.takeaway}</p>
+									</>
+								) : (
+									<p>
+										This offline bundle has no synopsis. Reconnect and save the
+										episode again.
+									</p>
+								)}
+							</section>
+						))}
+					</div>
 				</div>
-			</div>
+			)}
 		</article>
 	);
 }

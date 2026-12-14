@@ -1,6 +1,12 @@
 import type { Item } from "../schema/index.ts";
 
 const finales = [10, 18, 26];
+export const episodeCount = finales[finales.length - 1];
+export function beforeEpisode(nodes: Item[], target: number) {
+	if (target <= 1 || target > episodeCount) return undefined;
+	return nodes.find((n) => n.kind === "episode" && n.reveal === target - 1)
+		?.synopsis?.briefing;
+}
 export function seasonOf(number: number) {
 	return finales.findIndex((end) => end >= number) + 1;
 }

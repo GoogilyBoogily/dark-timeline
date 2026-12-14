@@ -67,6 +67,9 @@ export function search(data: Snapshot, query: string) {
 					n.synopsis?.heading,
 					n.synopsis?.story,
 					n.synopsis?.takeaway,
+					...Object.values(n.synopsis?.briefing ?? {}).map(
+						(note) => note.detail,
+					),
 					n.kind,
 					n.status,
 					n.when?.start,

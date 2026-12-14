@@ -15,7 +15,33 @@
     "synopsis": {
       "heading": "A second disappearance",
       "story": "Jonas returns to school after his father Michael’s suicide. His friend Bartosz is dating Martha, the girl Jonas still has feelings for. While Ulrich investigates the disappearance of Erik Obendorf, he’s also hiding an affair with Jonas’s mother Hannah. The teenagers head to the caves to find Erik’s stash. When the lights flicker and everyone runs, Martha’s little brother Mikkel disappears.",
-      "takeaway": "Two boys are missing. The body found in the woods is neither Mikkel nor Erik. Ines has kept Michael’s letter."
+      "takeaway": "Two boys are missing. The body found in the woods is neither Mikkel nor Erik. Ines has kept Michael’s letter.",
+      "briefing": {
+        "people": {
+          "detail": "Jonas still has feelings for Martha. She’s now dating his friend Bartosz.",
+          "episodes": [
+            1
+          ]
+        },
+        "events": {
+          "detail": "Erik was already missing when the teenagers went looking for his stash. When the lights flickered at the caves, Martha’s little brother Mikkel vanished too.",
+          "episodes": [
+            1
+          ]
+        },
+        "clues": {
+          "detail": "Jonas’s father Michael left a sealed letter before taking his life. Ines has kept it.",
+          "episodes": [
+            1
+          ]
+        },
+        "question": {
+          "detail": "If the body in the woods is neither Erik nor Mikkel, who died?",
+          "episodes": [
+            1
+          ]
+        }
+      }
     }
   },
   {
@@ -250,7 +276,34 @@
     "synopsis": {
       "heading": "The wrong year",
       "story": "Ulrich searches the caves and finds a locked entrance to the power plant. Its director, Aleksander, refuses access. The unidentified boy’s injuries and outdated clothes puzzle Charlotte. A stranger checks into Regina’s hotel, and birds fall from the sky. Mikkel makes it home, but the people at the house are wrong for the life he remembers.",
-      "takeaway": "Mikkel reads the date on a newspaper. He’s in Winden on November 5, 1986, 33 years before he disappeared."
+      "takeaway": "Mikkel reads the date on a newspaper. He’s in Winden on November 5, 1986, 33 years before he disappeared.",
+      "briefing": {
+        "people": {
+          "detail": "Ulrich is both a police officer on the case and Mikkel’s father. His search has brought him up against Aleksander, the power plant director.",
+          "episodes": [
+            1,
+            2
+          ]
+        },
+        "events": {
+          "detail": "Mikkel reached the right house in the wrong year. The newspaper puts him in Winden on November 5, 1986, 33 years earlier.",
+          "episodes": [
+            2
+          ]
+        },
+        "clues": {
+          "detail": "A locked entrance connects the caves to the plant. Aleksander refused to let Ulrich through.",
+          "episodes": [
+            2
+          ]
+        },
+        "question": {
+          "detail": "Why was the unidentified boy wearing clothes from another era?",
+          "episodes": [
+            2
+          ]
+        }
+      }
     }
   },
   {
@@ -431,7 +484,35 @@
     "synopsis": {
       "heading": "Familiar faces in 1986",
       "story": "Egon Tiedemann questions Mikkel, who recognizes his parents as teenagers. Ines, a nurse, offers him shelter at the hospital. Egon is already investigating the disappearance of Ulrich’s younger brother Mads. Claudia takes over the power plant and learns that her predecessor Bernd hid radioactive waste in the caves. Helge gives her a book about time travel.",
-      "takeaway": "Mikkel calls out in the caves. Ulrich hears him from 2019. The dead birds and livestock suggest that the disturbances span both periods."
+      "takeaway": "Mikkel calls out in the caves. Ulrich hears him from 2019. The dead birds and livestock suggest that the disturbances span both periods.",
+      "briefing": {
+        "people": {
+          "detail": "Mikkel has seen his parents as teenagers. Ines, a nurse, has given him a place to stay at the hospital.",
+          "episodes": [
+            2,
+            3
+          ]
+        },
+        "events": {
+          "detail": "In 1986, Egon is looking for Mads, Ulrich’s little brother. In 2019, Ulrich is looking for his own son in the same caves.",
+          "episodes": [
+            1,
+            3
+          ]
+        },
+        "clues": {
+          "detail": "Claudia inherited a secret along with the power plant. Bernd had hidden radioactive waste in the caves.",
+          "episodes": [
+            3
+          ]
+        },
+        "question": {
+          "detail": "How could Ulrich hear Mikkel calling from 33 years away?",
+          "episodes": [
+            3
+          ]
+        }
+      }
     }
   },
   {
@@ -666,7 +747,35 @@
     "synopsis": {
       "heading": "A watch for Charlotte",
       "story": "Jonas finds his father’s maps of the caves. Charlotte connects the dead birds to the boy’s injuries and finds evidence that Peter was driving on the night Mikkel vanished. Their daughter Elisabeth returns late with a pocket watch bearing Charlotte’s name. A man called Noah gave it to her. Peter’s father Helge is wandering the woods, determined to stop Noah.",
-      "takeaway": "Noah’s name turns up again when a stranger approaches Elisabeth’s friend Yasin. Charlotte’s family now has several links to the case."
+      "takeaway": "Noah’s name turns up again when a stranger approaches Elisabeth’s friend Yasin. Charlotte’s family now has several links to the case.",
+      "briefing": {
+        "people": {
+          "detail": "Charlotte found evidence that her husband Peter was driving the night Mikkel vanished. His father Helge wants to stop a man called Noah.",
+          "episodes": [
+            4
+          ]
+        },
+        "events": {
+          "detail": "Mikkel is still in 1986 with Ines. Back in 2019, Charlotte has found a similarity between the dead birds and the boy’s injuries.",
+          "episodes": [
+            3,
+            4
+          ]
+        },
+        "clues": {
+          "detail": "Jonas found Michael’s maps of the caves. Elisabeth brought home a watch engraved with her mother Charlotte’s name.",
+          "episodes": [
+            1,
+            4
+          ]
+        },
+        "question": {
+          "detail": "Why did Noah give Elisabeth that watch, and why has his name come up again around her friend Yasin?",
+          "episodes": [
+            4
+          ]
+        }
+      }
     }
   },
   {
@@ -829,7 +938,35 @@
     "synopsis": {
       "heading": "Michael’s letter",
       "story": "In 1986, Noah visits Mikkel in the hospital. Hannah falsely accuses Ulrich of assaulting Katharina, and Egon arrests him. In 2019, Yasin is missing. A call on Erik’s phone brings Bartosz to Noah. The stranger arranges for Jonas to receive a lamp, a Geiger counter and Michael’s letter.",
-      "takeaway": "Mikkel grew up with Ines, took the name Michael Kahnwald and became Jonas’s father. Martha is Jonas’s aunt."
+      "takeaway": "Mikkel grew up with Ines, took the name Michael Kahnwald and became Jonas’s father. Martha is Jonas’s aunt.",
+      "briefing": {
+        "people": {
+          "detail": "Mikkel grew up as Michael Kahnwald, Jonas’s father. That makes Mikkel’s sister Martha the aunt of the boy who loves her.",
+          "episodes": [
+            1,
+            5
+          ]
+        },
+        "events": {
+          "detail": "In 1986, Hannah falsely accused Ulrich of assaulting Katharina. Egon arrested him. In 2019, another child, Yasin, is missing.",
+          "episodes": [
+            5
+          ]
+        },
+        "clues": {
+          "detail": "The stranger sent Jonas Michael’s letter, a lamp and a Geiger counter. Jonas already has his father’s cave maps.",
+          "episodes": [
+            4,
+            5
+          ]
+        },
+        "question": {
+          "detail": "Noah has visited Mikkel in 1986 and made contact with Bartosz in 2019. How can he be present in both periods?",
+          "episodes": [
+            5
+          ]
+        }
+      }
     }
   },
   {
@@ -1028,7 +1165,37 @@
     "synopsis": {
       "heading": "The boy in the woods",
       "story": "Ulrich learns that his father Tronte was seeing Claudia when Mads vanished. Regina, who has just learned she has cancer, helps Ulrich realize Hannah was behind his arrest in 1986. At the morgue he recognizes a scar on the dead boy. Jonas takes the stranger’s equipment and follows the map through a door in the caves.",
-      "takeaway": "The body is Mads, still a child after 33 years. Jonas emerges in 1986 and sees a missing-person notice for him."
+      "takeaway": "The body is Mads, still a child after 33 years. Jonas emerges in 1986 and sees a missing-person notice for him.",
+      "briefing": {
+        "people": {
+          "detail": "Jonas has followed his father’s map through the caves to 1986, the year his father arrived there as a child named Mikkel.",
+          "episodes": [
+            5,
+            6
+          ]
+        },
+        "events": {
+          "detail": "Ulrich recognized his brother Mads by a scar at the morgue. Mads disappeared in 1986, yet his body is still that of a child.",
+          "episodes": [
+            3,
+            6
+          ]
+        },
+        "clues": {
+          "detail": "The stranger supplied the equipment Jonas used to cross over. The missing-person notice on the other side is for Mads.",
+          "episodes": [
+            5,
+            6
+          ]
+        },
+        "question": {
+          "detail": "What would bringing Mikkel home mean for Jonas’s own life?",
+          "episodes": [
+            5,
+            6
+          ]
+        }
+      }
     }
   },
   {
@@ -1191,7 +1358,35 @@
     "synopsis": {
       "heading": "The cost of bringing Mikkel home",
       "story": "The stranger finds Jonas near the hospital and explains what bringing Mikkel back would mean for Jonas’s own existence. In 2019, Charlotte finds a sealed door beneath the plant. Egon’s old notes lead Ulrich to Helge. Suspended after confronting him, Ulrich follows the older man into the caves.",
-      "takeaway": "Ulrich suspects Helge is moving children through time. In 1953, Noah and Helge are together in the bunker with Yasin’s body."
+      "takeaway": "Ulrich suspects Helge is moving children through time. In 1953, Noah and Helge are together in the bunker with Yasin’s body.",
+      "briefing": {
+        "people": {
+          "detail": "The stranger warned Jonas that rescuing Mikkel could cost Jonas his existence. Ulrich, still searching for his son, suspects Helge.",
+          "episodes": [
+            1,
+            6,
+            7
+          ]
+        },
+        "events": {
+          "detail": "After his suspension, Ulrich followed the elderly Helge into the caves. In 1953, Noah and Helge were together with Yasin’s body.",
+          "episodes": [
+            7
+          ]
+        },
+        "clues": {
+          "detail": "Egon’s old police notes led Ulrich to Helge. Charlotte also found a sealed door beneath the plant.",
+          "episodes": [
+            7
+          ]
+        },
+        "question": {
+          "detail": "How does the bunker in 1953 fit into disappearances in 2019?",
+          "episodes": [
+            7
+          ]
+        }
+      }
     }
   },
   {
@@ -1372,7 +1567,34 @@
     "synopsis": {
       "heading": "Ulrich’s intervention",
       "story": "Ulrich emerges in 1953, where two children’s bodies have been found at the future site of the plant. He meets his father Tronte as a boy and shows clockmaker H. G. Tannhaus a book he hasn’t written yet. Convinced he can prevent the abductions, Ulrich attacks young Helge and leaves him in the bunker.",
-      "takeaway": "Ulrich leaves his phone in the clock shop. In 1986, the stranger brings Tannhaus a damaged machine, and the clockmaker has a second version."
+      "takeaway": "Ulrich leaves his phone in the clock shop. In 1986, the stranger brings Tannhaus a damaged machine, and the clockmaker has a second version.",
+      "briefing": {
+        "people": {
+          "detail": "Ulrich believes Helge is responsible for the abductions. In 1953 he attacked Helge as a child and left him in the bunker.",
+          "episodes": [
+            7,
+            8
+          ]
+        },
+        "events": {
+          "detail": "In 1953, two children’s bodies have been found where the plant will stand. Ulrich has also met his own father, Tronte, as a boy.",
+          "episodes": [
+            8
+          ]
+        },
+        "clues": {
+          "detail": "Ulrich left his phone at Tannhaus’s shop in 1953. In 1986 the stranger brought the clockmaker a damaged machine, and Tannhaus had another version.",
+          "episodes": [
+            8
+          ]
+        },
+        "question": {
+          "detail": "How could Ulrich show Tannhaus a book the clockmaker hadn’t yet written?",
+          "episodes": [
+            8
+          ]
+        }
+      }
     }
   },
   {
@@ -1553,7 +1775,37 @@
     "synopsis": {
       "heading": "Secrets used as leverage",
       "story": "In 1986, Hannah discovers that the young man calling himself Aleksander Köhler has papers identifying him as Boris Niewald. Claudia hires him to seal the waste away. She also finds her childhood dog Gretchen, unchanged since disappearing in 1953. In 2019, Hannah uses Aleksander’s secret against him, and Bartosz agrees to work with Noah.",
-      "takeaway": "Egon arrests Ulrich in 1953. An older Claudia gives Tannhaus plans for the machine the stranger will later bring him."
+      "takeaway": "Egon arrests Ulrich in 1953. An older Claudia gives Tannhaus plans for the machine the stranger will later bring him.",
+      "briefing": {
+        "people": {
+          "detail": "The stranger warned Jonas that bringing Mikkel back could erase Jonas’s own life. Ulrich is under arrest in 1953, and Bartosz has agreed to work with Noah.",
+          "episodes": [
+            7,
+            9
+          ]
+        },
+        "events": {
+          "detail": "Claudia hired Aleksander to seal away the waste. In 2019, Hannah is using what she knows about his other name, Boris Niewald, against him.",
+          "episodes": [
+            3,
+            9
+          ]
+        },
+        "clues": {
+          "detail": "An older Claudia gave Tannhaus the machine’s plans. In 1986 he has two versions of the device in his shop.",
+          "episodes": [
+            8,
+            9
+          ]
+        },
+        "question": {
+          "detail": "Can Ulrich prevent the abductions by attacking Helge as a child?",
+          "episodes": [
+            8,
+            9
+          ]
+        }
+      }
     }
   },
   {
@@ -1770,7 +2022,36 @@
     "synopsis": {
       "heading": "The bunker opens",
       "story": "Peter saw Mads’s body appear in the bunker. Claudia instructed him and Tronte to move it to the woods. Older Helge tries to stop his younger self and dies in a crash. Jonas returns to rescue Mikkel, but Noah and Helge imprison him. The stranger visits and explains why he won’t let Jonas out.",
-      "takeaway": "The stranger is Jonas as an adult. When he activates the machine, a rift connects the boys in the bunker. Young Helge moves from 1953 to 1986, and Jonas wakes in a devastated future."
+      "takeaway": "The stranger is Jonas as an adult. When he activates the machine, a rift connects the boys in the bunker. Young Helge moves from 1953 to 1986, and Jonas wakes in a devastated future.",
+      "briefing": {
+        "people": {
+          "detail": "The stranger is an adult Jonas. He refused to free his younger self, even though both know what happened to Mikkel.",
+          "episodes": [
+            5,
+            10
+          ]
+        },
+        "events": {
+          "detail": "Peter saw Mads’s body appear in the bunker. Claudia told Peter and Tronte to move it to the woods, where police found it.",
+          "episodes": [
+            6,
+            10
+          ]
+        },
+        "clues": {
+          "detail": "When adult Jonas activated the machine, a rift linked the bunker across time. Young Helge went from 1953 to 1986. Jonas woke in a devastated future.",
+          "episodes": [
+            8,
+            10
+          ]
+        },
+        "question": {
+          "detail": "Older Helge died trying to stop his younger self. Can someone who remembers an event prevent it from happening?",
+          "episodes": [
+            10
+          ]
+        }
+      }
     }
   },
   {
@@ -2059,7 +2340,35 @@
     "synopsis": {
       "heading": "Six days left",
       "story": "In 1921, a young Noah kills his fellow excavator. His older self takes orders from Adam, the leader of Sic Mundus, who wants missing diary pages. In June 2020, investigator Clausen joins Charlotte’s inquiry. Katharina searches for her family, and the adult Jonas reveals himself to Hannah. In 2053, Elisabeth leads the survivors and forbids entry to the power plant.",
-      "takeaway": "An apocalypse is due on June 27, 2020. In the ruins of the plant, teenage Jonas discovers a suspended mass of dark matter."
+      "takeaway": "An apocalypse is due on June 27, 2020. In the ruins of the plant, teenage Jonas discovers a suspended mass of dark matter.",
+      "briefing": {
+        "people": {
+          "detail": "Adult Jonas has revealed himself to Hannah. Katharina is still searching for her husband Ulrich and their son Mikkel.",
+          "episodes": [
+            1,
+            10,
+            11
+          ]
+        },
+        "events": {
+          "detail": "In June 2020 Clausen joined Charlotte’s inquiry. An apocalypse is due on June 27. In 2053 Elisabeth leads the survivors and forbids entry to the plant.",
+          "episodes": [
+            11
+          ]
+        },
+        "clues": {
+          "detail": "Adam leads Sic Mundus and wants the missing diary pages. Noah takes orders from him.",
+          "episodes": [
+            11
+          ]
+        },
+        "question": {
+          "detail": "What is the suspended mass that teenage Jonas found inside the ruined plant?",
+          "episodes": [
+            11
+          ]
+        }
+      }
     }
   },
   {
@@ -2276,7 +2585,36 @@
     "synopsis": {
       "heading": "A visit to the past",
       "story": "Claudia’s older self visits her in 1987 and supplies the coordinates of a buried time machine. Retired Egon questions Helge and visits an elderly Ulrich in a psychiatric facility. In 2020, Regina turns over the stranger’s papers. Adult Jonas takes Hannah to 1987 to see Mikkel for herself.",
-      "takeaway": "Hannah understands who Michael was. In 2053, Claudia’s recordings help teenage Jonas stabilize the mass. With Silja’s help he enters it, leaving his destination unknown."
+      "takeaway": "Hannah understands who Michael was. In 2053, Claudia’s recordings help teenage Jonas stabilize the mass. With Silja’s help he enters it, leaving his destination unknown.",
+      "briefing": {
+        "people": {
+          "detail": "Adult Jonas took Hannah to 1987. Seeing Mikkel there helped her understand that her husband Michael and the missing boy were the same person.",
+          "episodes": [
+            5,
+            12
+          ]
+        },
+        "events": {
+          "detail": "Egon arrested Ulrich in 1953. In 1987 the retired officer has found him again, now an elderly patient in a psychiatric facility.",
+          "episodes": [
+            8,
+            9,
+            12
+          ]
+        },
+        "clues": {
+          "detail": "An older Claudia gave her younger self the coordinates of a buried time machine. In 2053, Claudia’s recordings helped Jonas stabilize the dark mass.",
+          "episodes": [
+            12
+          ]
+        },
+        "question": {
+          "detail": "With Silja’s help, teenage Jonas entered the mass. Where did he go?",
+          "episodes": [
+            12
+          ]
+        }
+      }
     }
   },
   {
@@ -2493,7 +2831,39 @@
     "synopsis": {
       "heading": "The missing pages",
       "story": "Young Helge returns to 1954. Agnes gives her brother Noah information about Claudia, who delivers Tannhaus a copy of his own book before he writes it. Noah kills Claudia, reads the missing pages and conceals what he learned from Adam. In 1987, Egon shows the elderly Ulrich a photo of Mikkel and gets a desperate reaction.",
-      "takeaway": "Egon tells Claudia he has cancer. She uses the machine to reach 2020 and sees Regina gravely ill. The book raises a question about where its contents originated."
+      "takeaway": "Egon tells Claudia he has cancer. She uses the machine to reach 2020 and sees Regina gravely ill. The book raises a question about where its contents originated.",
+      "briefing": {
+        "people": {
+          "detail": "Agnes is Noah’s sister. Noah serves Adam, yet he kept what he learned from the missing diary pages to himself after killing Claudia.",
+          "episodes": [
+            11,
+            13
+          ]
+        },
+        "events": {
+          "detail": "Teenage Jonas entered the mass in 2053. Adult Jonas has shown Hannah the truth about Mikkel. In 1987, a picture of Mikkel provoked a desperate reaction from Ulrich.",
+          "episodes": [
+            11,
+            12,
+            13
+          ]
+        },
+        "clues": {
+          "detail": "Claudia used the buried machine to reach 2020 and saw her daughter Regina gravely ill. In 1987, her father Egon had just told her he had cancer.",
+          "episodes": [
+            3,
+            12,
+            13
+          ]
+        },
+        "question": {
+          "detail": "Claudia gave Tannhaus a copy of his book before he wrote it. Where did the ideas in the book come from?",
+          "episodes": [
+            8,
+            13
+          ]
+        }
+      }
     }
   },
   {
@@ -2728,7 +3098,37 @@
     "synopsis": {
       "heading": "Behind the unfinished passage",
       "story": "The injured Jonas reaches 1921, where the tunnel isn’t open yet. Young Noah takes him to Adam. In 2020, the adult Jonas and Hannah share what they know with the Dopplers and Katharina. A school photograph convinces Katharina that Mikkel was in 1986. Martha and the others find Bartosz carrying a time machine and take it from him.",
-      "takeaway": "Adam identifies himself as an older Jonas. Claudia finds a report of Egon’s death in the library and returns to 1987 knowing when she could lose him."
+      "takeaway": "Adam identifies himself as an older Jonas. Claudia finds a report of Egon’s death in the library and returns to 1987 knowing when she could lose him.",
+      "briefing": {
+        "people": {
+          "detail": "The teenager who reached 1921, the adult who returned to Hannah and the man calling himself Adam are all Jonas at different ages.",
+          "episodes": [
+            10,
+            14
+          ]
+        },
+        "events": {
+          "detail": "A school photo finally convinced Katharina that Mikkel was in 1986. Ulrich, who recognized the boy in another photo, is still confined in 1987.",
+          "episodes": [
+            12,
+            13,
+            14
+          ]
+        },
+        "clues": {
+          "detail": "Martha and her friends took a time machine from Bartosz. In 1921 the cave passage isn’t open yet.",
+          "episodes": [
+            14
+          ]
+        },
+        "question": {
+          "detail": "Claudia has seen a report of Egon’s death. Does knowing when it happens give her the power to save him?",
+          "episodes": [
+            13,
+            14
+          ]
+        }
+      }
     }
   },
   {
@@ -2945,7 +3345,38 @@
     "synopsis": {
       "heading": "A route outside the cycle",
       "story": "Adam shows Jonas a portal that can reach a chosen day without following the usual 33-year interval. Jonas wants to prevent Michael’s suicide. In 1987, Ulrich escapes the clinic and reunites with Mikkel, but police catch them before they can leave together. Bartosz demonstrates his machine by taking the others back to 1987.",
-      "takeaway": "Noah tells Charlotte he is her father. Jonas chooses to visit the day before Michael’s death."
+      "takeaway": "Noah tells Charlotte he is her father. Jonas chooses to visit the day before Michael’s death.",
+      "briefing": {
+        "people": {
+          "detail": "Jonas wants to stop his father’s suicide. Michael was once Mikkel, the boy whose disappearance made Jonas’s birth possible.",
+          "episodes": [
+            1,
+            5,
+            15
+          ]
+        },
+        "events": {
+          "detail": "Ulrich reached Mikkel in 1987, but police stopped them from leaving together. Noah has told Charlotte that he is her father.",
+          "episodes": [
+            14,
+            15
+          ]
+        },
+        "clues": {
+          "detail": "Adam’s portal can reach a chosen date without the usual 33-year jump. Jonas chose the day before Michael died.",
+          "episodes": [
+            15
+          ]
+        },
+        "question": {
+          "detail": "Why would Adam help his younger self try to undo the past that made him Adam?",
+          "episodes": [
+            10,
+            14,
+            15
+          ]
+        }
+      }
     }
   },
   {
@@ -3108,7 +3539,39 @@
     "synopsis": {
       "heading": "The warning that starts it",
       "story": "On June 20, 2019, the visiting Jonas sees his younger self at the lake. At the Nielsens’ party, relationships begin that will shape the months ahead. Jonas goes to Michael with the letter, only to learn that Michael had no plan to die. Michael recalls that Jonas himself guided Mikkel into the passage.",
-      "takeaway": "The warning gives Michael the idea Jonas hoped to prevent. Claudia persuades them that these events are necessary for Jonas to exist."
+      "takeaway": "The warning gives Michael the idea Jonas hoped to prevent. Claudia persuades them that these events are necessary for Jonas to exist.",
+      "briefing": {
+        "people": {
+          "detail": "Michael remembered Jonas guiding him through the caves as a child. Claudia persuaded father and son that these events were necessary for Jonas to exist.",
+          "episodes": [
+            5,
+            16
+          ]
+        },
+        "events": {
+          "detail": "Jonas went back to prevent Michael’s death. Michael had no plan to die until Jonas warned him about it.",
+          "episodes": [
+            15,
+            16
+          ]
+        },
+        "clues": {
+          "detail": "Michael’s letter helped set his decision in motion. Claudia has also seen a written account of a death that hasn’t happened yet in her time, her father’s.",
+          "episodes": [
+            3,
+            13,
+            14,
+            16
+          ]
+        },
+        "question": {
+          "detail": "If a warning can help cause the event it describes, how can a traveler tell whether anything has changed?",
+          "episodes": [
+            10,
+            16
+          ]
+        }
+      }
     }
   },
   {
@@ -3289,7 +3752,38 @@
     "synopsis": {
       "heading": "Trying to save Egon",
       "story": "Hannah takes the machine to 1954, visits Ulrich and leaves him imprisoned. In 1987, Egon realizes Claudia knows about the caves. As they struggle over a call to the police, he falls and suffers a fatal injury. Jonas arrives to take Claudia with him. In 2020, Martha meets the adult Jonas.",
-      "takeaway": "Claudia’s attempt to save Egon helped cause his death. Clausen’s missing brother was named Aleksander Köhler, the name the plant director took."
+      "takeaway": "Claudia’s attempt to save Egon helped cause his death. Clausen’s missing brother was named Aleksander Köhler, the name the plant director took.",
+      "briefing": {
+        "people": {
+          "detail": "Martha has met the adult Jonas. Hannah used the machine to visit Ulrich in 1954 and chose to leave him imprisoned.",
+          "episodes": [
+            14,
+            17
+          ]
+        },
+        "events": {
+          "detail": "Claudia tried to keep Egon from dying. During their struggle over his call to the police, he fell and suffered a fatal injury. Jonas came for her.",
+          "episodes": [
+            14,
+            17
+          ]
+        },
+        "clues": {
+          "detail": "The plant’s waste was sealed away on Claudia’s orders. The man she hired took the name Aleksander Köhler, the name of Clausen’s missing brother.",
+          "episodes": [
+            3,
+            9,
+            17
+          ]
+        },
+        "question": {
+          "detail": "June 27 is almost here. What can anyone still do to prevent the catastrophe?",
+          "episodes": [
+            11,
+            17
+          ]
+        }
+      }
     }
   },
   {
@@ -3470,7 +3964,35 @@
     "synopsis": {
       "heading": "The day of the disaster",
       "story": "In 1921, Noah confronts Adam and Agnes kills Noah. Adam explains that Elisabeth is Charlotte’s mother as well as her daughter. In 2020, Clausen has the waste containers opened. Charlotte and Elisabeth see one another across a portal. Several survivors gather in the bunker, while adult Jonas escapes with Magnus, Franziska and Bartosz.",
-      "takeaway": "Adam kills Martha in front of teenage Jonas. Another Martha appears with a golden sphere and says she comes from a different world."
+      "takeaway": "Adam kills Martha in front of teenage Jonas. Another Martha appears with a golden sphere and says she comes from a different world.",
+      "briefing": {
+        "people": {
+          "detail": "Noah told Charlotte he was her father. According to Adam, Elisabeth is both Charlotte’s daughter and her mother.",
+          "episodes": [
+            15,
+            18
+          ]
+        },
+        "events": {
+          "detail": "Clausen ordered the containers opened. During the disaster, adult Jonas escaped with Magnus, Franziska and Bartosz. Several others sheltered in the bunker.",
+          "episodes": [
+            11,
+            18
+          ]
+        },
+        "clues": {
+          "detail": "Adam killed Martha in front of teenage Jonas. Another Martha arrived carrying a golden sphere and said she came from a different world.",
+          "episodes": [
+            18
+          ]
+        },
+        "question": {
+          "detail": "How can Martha be standing in front of Jonas when he has just seen her die?",
+          "episodes": [
+            18
+          ]
+        }
+      }
     }
   },
   {
@@ -3723,7 +4245,35 @@
     "synopsis": {
       "heading": "A world without Jonas",
       "story": "The visiting Martha takes Jonas to November 2019 in a second Winden. He has no counterpart there. Martha is dating Kilian, Ulrich is married to Hannah, and the teenagers find Mads’s body in the bunker. An older Martha warns Jonas that this world faces destruction too. Three figures of different ages burn the Sic Mundus headquarters and steal the plant keys.",
-      "takeaway": "The group that escaped with adult Jonas is stranded in 1888. The visiting Martha finds him there, but he doesn’t remember being rescued by her."
+      "takeaway": "The group that escaped with adult Jonas is stranded in 1888. The visiting Martha finds him there, but he doesn’t remember being rescued by her.",
+      "briefing": {
+        "people": {
+          "detail": "Jonas is in a second Winden where he has no counterpart. Here Martha is dating Kilian, and Ulrich is married to Hannah.",
+          "episodes": [
+            18,
+            19
+          ]
+        },
+        "events": {
+          "detail": "The teenagers found Mads in the bunker. An older Martha warned Jonas that this world also faces destruction.",
+          "episodes": [
+            19
+          ]
+        },
+        "clues": {
+          "detail": "The three figures who burned the Sic Mundus headquarters took the power plant keys. Adult Jonas and the group he rescued are stranded in 1888.",
+          "episodes": [
+            19
+          ]
+        },
+        "question": {
+          "detail": "Why does adult Jonas have no memory of the rescue that brought teenage Jonas to the second world?",
+          "episodes": [
+            18,
+            19
+          ]
+        }
+      }
     }
   },
   {
@@ -3922,7 +4472,37 @@
     "synopsis": {
       "heading": "The other family tree",
       "story": "In 1888, Martha explains the second world to the stranded travelers and tells Bartosz that Jonas becomes Adam. In 1987, Katharina finds Ulrich at the clinic and promises to free him. In the aftermath of the disaster, Tronte kills the dying Regina. Peter and Elisabeth keep searching for their family.",
-      "takeaway": "The older Martha shows Jonas a genealogy connecting both worlds. The second Winden has only three days until its own apocalypse."
+      "takeaway": "The older Martha shows Jonas a genealogy connecting both worlds. The second Winden has only three days until its own apocalypse.",
+      "briefing": {
+        "people": {
+          "detail": "In 1888, Martha told Bartosz that the man trying to get them home will become Adam. Katharina has found Ulrich in 1987 and promised to free him.",
+          "episodes": [
+            14,
+            20
+          ]
+        },
+        "events": {
+          "detail": "In the first world, Peter and Elisabeth are searching for their family after the disaster. The second Winden has three days left before its own catastrophe.",
+          "episodes": [
+            19,
+            20
+          ]
+        },
+        "clues": {
+          "detail": "The older Martha showed Jonas a family tree linking both worlds. The second Winden has no Jonas of its own.",
+          "episodes": [
+            19,
+            20
+          ]
+        },
+        "question": {
+          "detail": "How can the two worlds share a family history when some of the people in it have different lives?",
+          "episodes": [
+            19,
+            20
+          ]
+        }
+      }
     }
   },
   {
@@ -4121,7 +4701,36 @@
     "synopsis": {
       "heading": "Eva’s bargain",
       "story": "In 1888, Martha gives the adult Jonas a sample of dark matter. His experiment fails, and she travels to Adam in 2053. The older Martha calls herself Eva. She tells Jonas that preserving both worlds depends on guiding the younger Martha. The three visitors bring Eva the keys, while Helge confesses to killing Mads.",
-      "takeaway": "Jonas takes the younger Martha through the caves. They emerge in a barren 2052 and meet her adult self."
+      "takeaway": "Jonas takes the younger Martha through the caves. They emerge in a barren 2052 and meet her adult self.",
+      "briefing": {
+        "people": {
+          "detail": "The older Martha calls herself Eva. She says Jonas must guide the younger Martha to preserve both worlds. A traveling Martha has gone to Adam in 2053.",
+          "episodes": [
+            19,
+            21
+          ]
+        },
+        "events": {
+          "detail": "Jonas and the younger Martha crossed through the caves and emerged in a barren 2052, where they met her adult self.",
+          "episodes": [
+            21
+          ]
+        },
+        "clues": {
+          "detail": "The three visitors delivered the plant keys to Eva. In 1888, even a sample of dark matter from Martha failed to get the travelers home.",
+          "episodes": [
+            19,
+            21
+          ]
+        },
+        "question": {
+          "detail": "Adam helped Jonas try to change the past. Eva wants him to preserve both worlds. Whose instructions can he trust?",
+          "episodes": [
+            15,
+            21
+          ]
+        }
+      }
     }
   },
   {
@@ -4320,7 +4929,37 @@
     "synopsis": {
       "heading": "The child at the center",
       "story": "In 1954, Hannah becomes pregnant by Egon and meets a young Helene Albers. The mysterious visitor hints that he is Tronte’s father and secures approval for construction of the plant. In the second world, adult Martha tells Jonas and her younger self to prevent the barrels from being opened. The pair return to 2019 and sleep together.",
-      "takeaway": "Adam says the three visitors are one person at different ages, the son of Jonas and the other Martha. He believes the child is the origin of the knot."
+      "takeaway": "Adam says the three visitors are one person at different ages, the son of Jonas and the other Martha. He believes the child is the origin of the knot.",
+      "briefing": {
+        "people": {
+          "detail": "Jonas and Martha returned from 2052 to 2019. Adam says the three visitors are their son at different ages and believes he is the origin of the knot.",
+          "episodes": [
+            21,
+            22
+          ]
+        },
+        "events": {
+          "detail": "Katharina wants to free Ulrich in 1987. In 1954 Hannah is pregnant by Egon and has met a young Helene Albers.",
+          "episodes": [
+            17,
+            20,
+            22
+          ]
+        },
+        "clues": {
+          "detail": "Adult Martha told Jonas and her younger self to stop the barrels from being opened. In the first world, Clausen had them opened just before the disaster.",
+          "episodes": [
+            18,
+            22
+          ]
+        },
+        "question": {
+          "detail": "The mysterious visitor implied he was Tronte’s father. How much of the family tree depends on travel between worlds?",
+          "episodes": [
+            22
+          ]
+        }
+      }
     }
   },
   {
@@ -4501,7 +5140,37 @@
     "synopsis": {
       "heading": "The path repeats",
       "story": "Katharina tries to obtain a key to free Ulrich. Her own mother Helene kills her by the lake. Tannhaus tells Charlotte that two women brought her to him after his family died in a crash. After the apocalypse, Peter is killed defending Elisabeth. She turns to Noah, and Claudia receives a journal from her counterpart.",
-      "takeaway": "Jonas recognizes the cut on Martha’s face and realizes they’re repeating events. At Eva’s headquarters, another version of young Martha shoots him dead."
+      "takeaway": "Jonas recognizes the cut on Martha’s face and realizes they’re repeating events. At Eva’s headquarters, another version of young Martha shoots him dead.",
+      "briefing": {
+        "people": {
+          "detail": "After Peter died protecting Elisabeth, she turned to Noah. Charlotte learned that two women brought her to Tannhaus after his family died in a crash.",
+          "episodes": [
+            18,
+            23
+          ]
+        },
+        "events": {
+          "detail": "Katharina’s attempt to free Ulrich ended with her death at the hands of her mother, Helene. Another version of young Martha shot Jonas at Eva’s headquarters.",
+          "episodes": [
+            20,
+            23
+          ]
+        },
+        "clues": {
+          "detail": "Claudia has received a journal from her counterpart. Jonas recognized the cut on Martha’s face as a sign that events were repeating.",
+          "episodes": [
+            23
+          ]
+        },
+        "question": {
+          "detail": "If Jonas died at Eva’s headquarters, how did he live long enough to become Adam?",
+          "episodes": [
+            14,
+            19,
+            23
+          ]
+        }
+      }
     }
   },
   {
@@ -4682,7 +5351,37 @@
     "synopsis": {
       "heading": "Two outcomes",
       "story": "A surviving Jonas works with Claudia on the dormant mass. Eva describes two outcomes at the moment of the disaster. In one, Martha saves Jonas. In another, he survives alone and goes on to become Adam. The three visitors cause the 1986 plant incident in both worlds. In the second Winden, opening the barrels brings the apocalypse.",
-      "takeaway": "Adam uses the energy of both disasters to kill the pregnant Martha who rescued Jonas. He expects this to end the knot."
+      "takeaway": "Adam uses the energy of both disasters to kill the pregnant Martha who rescued Jonas. He expects this to end the knot.",
+      "briefing": {
+        "people": {
+          "detail": "Eva described two outcomes. One Jonas left with Martha and was later killed. Another survived alone, worked with Claudia and grew up to become Adam.",
+          "episodes": [
+            19,
+            23,
+            24
+          ]
+        },
+        "events": {
+          "detail": "The visitors caused the 1986 plant incident in both worlds. Opening the barrels also brought catastrophe to the second Winden.",
+          "episodes": [
+            18,
+            24
+          ]
+        },
+        "clues": {
+          "detail": "Adam used the energy of both disasters to kill the pregnant Martha who had rescued Jonas. He believed her child was the origin of the knot.",
+          "episodes": [
+            22,
+            24
+          ]
+        },
+        "question": {
+          "detail": "If the rescue can both happen and fail to happen, does ending one outcome settle what happens in the other?",
+          "episodes": [
+            24
+          ]
+        }
+      }
     }
   },
   {
@@ -4881,7 +5580,40 @@
     "synopsis": {
       "heading": "How the pieces fit",
       "story": "In one branch, Bartosz stops Martha before she can rescue Jonas. In the past, Bartosz and Silja become parents to Hanno, who becomes Noah, and Agnes. Hannah brings a younger Silja to Jonas, who kills Hannah. Charlotte and Elisabeth take baby Charlotte into the past and leave her with Tannhaus. Noah’s search for his daughter brings him to Adam.",
-      "takeaway": "Claudia has replaced her counterpart and studied both worlds. When Adam’s attempt to destroy the knot fails, she arrives with an explanation."
+      "takeaway": "Claudia has replaced her counterpart and studied both worlds. When Adam’s attempt to destroy the knot fails, she arrives with an explanation.",
+      "briefing": {
+        "people": {
+          "detail": "Bartosz and Silja are the parents of Agnes and Hanno, the boy who becomes Noah. Charlotte and Elisabeth took baby Charlotte back to Tannhaus.",
+          "episodes": [
+            18,
+            23,
+            25
+          ]
+        },
+        "events": {
+          "detail": "In one branch, Bartosz stopped Martha from rescuing Jonas. In the other, she reached him. Those different outcomes account for the two histories of Jonas.",
+          "episodes": [
+            23,
+            24,
+            25
+          ]
+        },
+        "clues": {
+          "detail": "Claudia received her counterpart’s journal, took her place and studied both worlds. Noah’s search for his missing daughter led him to Adam.",
+          "episodes": [
+            23,
+            25
+          ]
+        },
+        "question": {
+          "detail": "Adam’s attempt to destroy the knot failed. Claudia has arrived to explain why. What did his theory about the origin leave out?",
+          "episodes": [
+            22,
+            24,
+            25
+          ]
+        }
+      }
     }
   },
   {

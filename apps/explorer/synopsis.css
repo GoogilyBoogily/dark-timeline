@@ -116,3 +116,42 @@
 		padding-top: 18px;
 	}
 }
+.briefing .recap-index h2 {
+	font-size: 30px;
+	margin: 6px 0;
+}
+.reminder-title {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px 16px;
+	flex-wrap: wrap;
+}
+.reminder-title h3 {
+	margin: 0;
+	font-size: 20px;
+}
+.reminder-title small {
+	font-size: 12px;
+	letter-spacing: 0;
+	color: var(--muted);
+}
+.briefing .chapters p {
+	margin: 10px 0 8px;
+}
+.briefing .open-question h3 {
+	color: var(--gold);
+}
+@media (max-width: 480px) {
+	.recap-options .switcher:first-child {
+		width: 100%;
+	}
+	.recap-options .switcher:first-child button {
+		flex: auto;
+		padding-inline: 6px;
+		font-size: 14px;
+	}
+	.briefing .chapters section + section {
+		padding-top: 16px;
+	}
+}

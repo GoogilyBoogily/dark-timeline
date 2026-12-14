@@ -194,7 +194,8 @@ function App() {
 					</h1>
 					<p>
 						Choose the last episode you finished. Only information available up
-						to that point will appear.
+						to that point will appear. Starting S1 · E01? No prior viewing
+						needed.
 					</p>
 					<label>
 						Completed through{" "}

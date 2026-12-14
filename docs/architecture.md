@@ -25,3 +25,11 @@ Photos default on. The viewer checks a path-scoped local opt-out before renderin
 The optional `guide` entry contains an opaque asset code, a separate reveal episode and the number of panels in the source image. The compiler omits the entry until both boundaries are met. The viewer builds URLs only on the pinned guide path and suppresses referrers. Each external image falls back to the embedded illustration if loading fails.
 
 Review the entire source before adding a mapping. Check its character, period and any incidental disclosures. Only use split photos with the target on the right. The browser receives all panels, so gate the entire photo by the latest disclosure. Reject filenames containing combined character codes. Recheck these mappings whenever the guide version changes.
+
+## Before you watch
+
+Each episode record through episode 25 carries four reminders in `synopsis.briefing`. Write them from the perspective of a viewer who has just finished that episode. Cite completed episodes in ascending order and check their evidence and relationships. Avoid selecting clues because of later payoffs.
+
+For target T the viewer reads only the briefing on episode T − 1. The selector stops at the next unwatched episode or the finale. It never requests another snapshot, consults later character names or loads pictures. Episode 1 has a neutral introduction. An old snapshot without a briefing shows a refresh message. Release verification requires all 25 briefings.
+
+JSON includes the structured briefing in the completed episode synopsis. CSV adds a trailing `briefing` column containing JSON. Consumers that rely on an exact column count should accept this additional column.

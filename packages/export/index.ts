@@ -28,6 +28,7 @@ export function encode(data: Snapshot, format: string) {
 				"heading",
 				"story",
 				"takeaway",
+				"briefing",
 			],
 			...[...data.nodes, ...data.edges].map((n) => [
 				n.id,
@@ -43,6 +44,9 @@ export function encode(data: Snapshot, format: string) {
 				"synopsis" in n ? (n.synopsis?.heading ?? "") : "",
 				"synopsis" in n ? (n.synopsis?.story ?? "") : "",
 				"synopsis" in n ? (n.synopsis?.takeaway ?? "") : "",
+				"synopsis" in n && n.synopsis?.briefing
+					? JSON.stringify(n.synopsis.briefing)
+					: "",
 			]),
 		]
 			.map((row) => row.map(quote).join(","))

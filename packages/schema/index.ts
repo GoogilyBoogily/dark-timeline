@@ -106,10 +106,41 @@ export const relations = [
 	"involves",
 ] as const;
 const base = { id, reveal: episode, status };
+const reminder = z.strictObject({
+	detail: text,
+	episodes: z
+		.array(episode)
+		.min(1)
+		.refine(
+			(numbers) => numbers.every((n, i) => i === 0 || n > numbers[i - 1]),
+			"Use distinct episodes in order",
+		),
+});
+const briefing = z.strictObject({
+	people: reminder,
+	events: reminder,
+	clues: reminder,
+	question: reminder,
+});
+export type Briefing = z.infer<typeof briefing>;
+function validBriefing(n: {
+	reveal: number;
+	synopsis?: { briefing?: Briefing };
+}) {
+	const notes = n.synopsis?.briefing;
+	return (
+		!notes ||
+		(n.reveal < 26 &&
+			Object.values(notes).every((note) =>
+				note.episodes.every((source) => source <= n.reveal),
+			))
+	);
+}
 export const synopsis = z.strictObject({
 	heading: text,
 	story: text,
 	takeaway: text,
+	briefing: briefing.optional(),
 });
 const node = z.strictObject({
 	synopsis: synopsis.optional(),
@@ -154,6 +185,10 @@ export const record = node
 			})
 			.optional(),
 	})
+	.refine(
+		validBriefing,
+		"Briefing must cite only completed episodes before the finale",
+	)
 	.refine((n) => (n.kind === "media" ? !!n.media : !n.media));
 export const link = edge.extend(provenance);
 export const archive = z.strictObject({
@@ -229,6 +264,7 @@ export const snapshot = z
 									).includes(n.kind),
 							))) &&
 					(!n.synopsis || n.kind === "episode") &&
+					validBriefing(n) &&
 					(!n.position || n.position.episode <= n.reveal),
 			) &&
 			data.edges.every(

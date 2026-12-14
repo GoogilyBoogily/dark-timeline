@@ -3,9 +3,9 @@
 Local run with Node 24 and Chrome on macOS.
 
 - Biome lint, TypeScript checking, Vite builds for both apps, and the Docker Compose image build passed.
-- Vitest passed 39 tests. All nine original harness tests passed. Playwright passed 21 tests in 1.1 minutes.
-- For the 26 consecutive selections in the last Chrome run, elapsed time from selection to expected table row count ranged from 109 to 335 ms. Import of a synthetic 1,000-node, 999-edge editor graph through the table and two animation frames took 522 ms. These are single-run timings. They do not measure sustained frame rate or establish a performance guarantee.
-- Viewer JavaScript was 823.60 kB uncompressed, 260.91 kB gzip. Editor JavaScript was 1,527.73 kB uncompressed, 328.58 kB gzip. Vite warned about both chunk sizes.
+- Vitest passed 40 tests. All nine original harness tests passed. Playwright passed 23 tests in 1.3 minutes.
+- For the 26 consecutive selections in the last Chrome run, elapsed time from selection to expected table row count ranged from 49 to 407 ms. Import of a synthetic 1,000-node, 999-edge editor graph through the table and two animation frames took 547 ms. These are single-run timings. They do not measure sustained frame rate or establish a performance guarantee.
+- Viewer JavaScript was 825.70 kB uncompressed, 261.62 kB gzip. Editor JavaScript was 1,544.48 kB uncompressed, 332.50 kB gzip. Vite warned about both chunk sizes.
 - All boundaries received structural and export checks. The browser test inspected requests, saved cache paths, the family connections table, visible search rows and downloaded JSON, SVG and PNG files. The PNG assertion checks signature and rendered dimensions. CSV and GraphML content checks run in Vitest.
 - Independent reviews used the standalone Claude client. The reported model was claude-opus-5-5 for architecture, code and episode review. Research review used episode summaries and reviewer recall. Dates alone did not justify moving disclosures between episodes. Recap checks supported retaining several apparent outliers. Corrections included a duplicate travel edge, ambiguous traveler attribution and an early object disclosure.
 - The inventory has 274 events, 273 scene records, 38 travel edges and nine tours. These are counts of records in the build. No denominator for complete coverage is known.
@@ -32,6 +32,12 @@ The full network can still contain intersecting paths. Fit prioritizes the overa
 The default view groups events into date columns. Playwright checks whole column widths, year label separation, calendar navigation, both directions of travel, undated endpoints and filtering at S2E3. The keyboard test now activates the default event card. The existing caption and path checks open Row view explicitly. Image exports retain the full row plot and the original export checks.
 
 Recap tests check the selected episode, season, cumulative range, brief mode, missing episode recovery and network isolation. The distribution suite checks each synopsis against all 27 boundaries. A separate local Playwright run checked cumulative and season counts at each watched boundary and navigated both ends of 38 jumps at 390 and 1360 pixels. Each destination card received focus within the visible area. The independent standalone Claude reviewer reported claude-opus-5-5 for planning, synopsis and code review. Episode review relied on recall and was checked against available secondary evidence. Automated tests cannot verify narrative accuracy.
+
+## Before you watch
+
+The release includes 25 briefings with four cited reminders each and a neutral introduction for the premiere. Playwright checks every target, next-episode limits, progress rollback, rewatch text, narrow screens and old snapshots. An offline Chrome run navigated all 14 choices available at S2E3 with zero additional requests after opening Synopsis.
+
+Standalone Claude Opus 5.5 reviewed the plan, code diff and text against the cumulative episode summaries. Review led to less leading questions and narrower claims. The full cited recaps confirmed two family relationships omitted from the short summaries. The review did not include direct episode playback.
 
 ## Code and UX review
 

@@ -5,7 +5,11 @@ import { validate } from "../packages/validation/index.ts";
 import { project } from "../packages/spoiler-engine/index.ts";
 import { indexGraph, search } from "../packages/knowledge-graph/index.ts";
 import { encode } from "../packages/export/index.ts";
-import { recapRange, seasonEnd } from "../packages/temporal-engine/episodes.ts";
+import {
+	beforeEpisode,
+	recapRange,
+	seasonEnd,
+} from "../packages/temporal-engine/episodes.ts";
 import {
 	scale,
 	journey,
@@ -53,6 +57,19 @@ for (let i = 0; i <= 26; i++)
 		expect(recaps).toHaveLength(i);
 		for (const episode of full.nodes.filter((n) => n.kind === "episode")) {
 			if (!episode.synopsis) throw Error("Missing recap");
+			const notes = episode.synopsis.briefing;
+			expect(Boolean(notes)).toBe(episode.reveal < 26);
+			if (notes) {
+				expect(beforeEpisode(d.nodes, episode.reveal + 1)).toEqual(
+					episode.reveal <= i ? notes : undefined,
+				);
+				for (const note of Object.values(notes)) {
+					expect(
+						note.episodes.every((source) => source <= episode.reveal),
+					).toBe(true);
+					expect(output.includes(note.detail)).toBe(episode.reveal <= i);
+				}
+			}
 			expect(output.includes(episode.synopsis.story)).toBe(episode.reveal <= i);
 			expect(recaps.find((n) => n.id === episode.id)?.synopsis).toEqual(
 				episode.reveal <= i ? episode.synopsis : undefined,
@@ -304,4 +321,23 @@ test("guide references open independently and reject unsafe asset names", () => 
 	expect(
 		full.nodes.flatMap((n) => n.illustrations ?? []).filter((p) => p.guide),
 	).toHaveLength(90);
+});
+
+test("briefings reject out-of-order or future evidence at both trust boundaries", () => {
+	expect(beforeEpisode(full.nodes, 1)).toBeUndefined();
+	expect(beforeEpisode(full.nodes, 27)).toBeUndefined();
+	const copy = structuredClone(data);
+	const published = project(data, 5, key);
+	const note = (nodes: typeof data.nodes | typeof published.nodes) =>
+		nodes.find((n) => n.reveal === 5 && n.kind === "episode")?.synopsis
+			?.briefing?.people;
+	const canonicalNote = note(copy.nodes);
+	const publishedNote = note(published.nodes);
+	if (!canonicalNote || !publishedNote) throw Error("Missing briefing");
+	for (const episodes of [[], [0], [1, 1], [3, 2], [5, 6]]) {
+		canonicalNote.episodes = episodes;
+		publishedNote.episodes = episodes;
+		expect(() => validate(copy)).toThrow();
+		expect(snapshot.safeParse(published).success).toBe(false);
+	}
 });
