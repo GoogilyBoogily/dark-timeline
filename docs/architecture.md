@@ -6,7 +6,7 @@ The dataset loader validates references, sequence requirements and reveal order.
 
 Canonical IDs are random. Publication uses a versioned namespace to generate stable opaque handles. The namespace is part of the source distribution. It provides stable mapping, not access control. Never regenerate identifiers when updating existing records. The viewer gets reference codes without titles, URLs or research notes. It never loads the compiler or unrestricted archive. The build checks the output file list.
 
-The service worker stores a versioned application shell. Hashed static assets may match independent of the Vary header during offline fallback. Snapshot paths bypass the worker. The viewer requests one boundary with no-store and checks the returned boundary, schema and endpoint closure. Explicit offline saves use a separate cache. Serialized cleanup prevents a pending save from restoring a removed snapshot. The local server only exposes the viewer file allowlist.
+The service worker stores a versioned application shell. The build lists dynamic entry chunks in offline-asset metadata. Installation caches the graph module so a first visit to Family works offline. The browser defers parsing and running that module until a graph opens. Hashed static assets may match independent of the Vary header during offline fallback. Snapshot paths bypass the worker. The viewer requests one boundary with no-store and checks the returned boundary, schema and endpoint closure. Explicit offline saves use a separate cache. Serialized cleanup prevents a pending save from restoring a removed snapshot. The local server only exposes the viewer file allowlist.
 
 ## Verification scope
 
@@ -20,7 +20,7 @@ Each snapshot embeds its available illustrations as data URLs. This duplicates b
 
 ## Online photo references
 
-Photos default on. The viewer checks a path-scoped local opt-out before rendering. An unreadable or invalid value selects illustrations. The photo choice survives progress changes, syncs across tabs and stays out of settings imports and exports. If saving fails, the current tab keeps the choice until reload and shows a warning.
+Photos default on. The viewer checks a path-scoped local opt-out before rendering. An unreadable or invalid value selects illustrations. The photo choice survives progress changes, syncs across tabs and travels with settings backups. Older files without a photo preference leave the current choice unchanged. If saving fails, the current tab keeps the choice until reload and shows a warning.
 
 The optional `guide` entry contains an opaque asset code, a separate reveal episode and the number of panels in the source image. The compiler omits the entry until both boundaries are met. The viewer builds URLs only on the pinned guide path and suppresses referrers. Each external image falls back to the embedded illustration if loading fails.
 
@@ -30,6 +30,13 @@ Review the entire source before adding a mapping. Check its character, period an
 
 Each episode record through episode 25 carries four reminders in `synopsis.briefing`. Write them from the perspective of a viewer who has just finished that episode. Cite completed episodes in ascending order and check their evidence and relationships. Avoid selecting clues because of later payoffs.
 
-For target T the viewer reads only the briefing on episode T − 1. The selector stops at the next unwatched episode or the finale. It never requests another snapshot, consults later character names or loads pictures. Episode 1 has a neutral introduction. An old snapshot without a briefing shows a refresh message. Release verification requires all 25 briefings.
+For target T the viewer uses the briefing on episode T − 1. Expanding the citations shows takeaways from the cited earlier episodes. The portrait drawer matches exact single-word names in the reminders to already introduced people and restricts local illustrations to reveals before T. The selector stops at the next unwatched episode or the finale. Changing the target makes no requests for snapshots or external photos. Episode 1 has a neutral introduction. An old snapshot without a briefing shows a refresh message. Release verification requires all 25 briefings.
 
 JSON includes the structured briefing in the completed episode synopsis. CSV adds a trailing `briefing` column containing JSON. Consumers that rely on an exact column count should accept this additional column.
+
+
+## Viewer state
+
+The viewer keeps the selected section while changing progress. A new snapshot remounts the explorer, clearing its search, graph selection, recent records and timeline position. A remembered rollback takes precedence over stale changes from another tab. Advancing in another tab does not automatically reveal more in this one.
+
+Each appearance can reference a portrait year. The year identifies an available illustration period and can differ from the event date. The compiler omits the hint until that illustration is visible. Missing hints leave the default portrait selected. These matches are editorial choices, including adjacent-year matches and traveler exceptions.

@@ -10,7 +10,7 @@ self.addEventListener("install", (event) =>
 			if (!page.ok) throw Error("Cannot cache shell");
 			const html = await page.clone().text();
 			const files = Array.from(
-				html.matchAll(/(?:href|src)="([^"]+)"/g),
+				html.matchAll(/(?:href|src|name="offline-asset" content)="([^"]+)"/g),
 				(match) => asset(match[1]),
 			).filter((url) => url.startsWith(asset("assets/")));
 			if (!files.length) throw Error("Missing viewer assets");

@@ -72,7 +72,17 @@ const notices = [
 		.map(([name, license]) => `${name}\n${license}`),
 ].join("\n");
 if (/--!?>/.test(notices)) throw Error("Cannot embed license comment");
-const index = readFileSync(`${root}index.html`, "utf8");
+const page = readFileSync(`${root}index.html`, "utf8");
+const offline = bundle.output
+	.filter(
+		(file) =>
+			file.type === "chunk" &&
+			file.isDynamicEntry &&
+			!page.includes(`"./${file.fileName}"`),
+	)
+	.map((file) => `<meta name="offline-asset" content="./${file.fileName}">`)
+	.join("\n");
+const index = page.replace("</head>", `${offline}\n</head>`);
 writeFileSync(
 	`${root}index.html`,
 	`${index}\n<!-- License notices\n${notices}\n-->\n`,

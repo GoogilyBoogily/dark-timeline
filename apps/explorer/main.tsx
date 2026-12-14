@@ -34,6 +34,7 @@ import {
 	key,
 	load,
 	pin,
+	isPinned,
 	prune,
 	photoKey,
 	photosEnabled,
@@ -88,10 +89,11 @@ function App() {
 				const latest = restore();
 				if (
 					latest &&
-					latest.boundary < limit &&
+					(latest.boundary < limit || !persist) &&
 					next.boundary > latest.boundary
 				) {
 					update(latest);
+					setPersistence(true);
 					notify(
 						"Progress changed in another tab. Review the selected episode.",
 					);
@@ -119,7 +121,7 @@ function App() {
 				}
 				return;
 			}
-			if (latest.boundary > limit) return;
+			if (!persist || latest.boundary > limit) return;
 			if (latest.boundary < limit) {
 				show(undefined);
 				if (!latest.boundary) {
@@ -346,6 +348,7 @@ function Explore({ data, prefs, set, requested, go, advance }: Props) {
 		document.addEventListener("keydown", handleEscape);
 		return () => document.removeEventListener("keydown", handleEscape);
 	}, [active]);
+	const position = useRef("");
 	const [horizontal, setHorizontal] = useState(true);
 	const board = view === "Timeline" && horizontal;
 	const [zoom, magnify] = useState(1);
@@ -354,6 +357,12 @@ function Explore({ data, prefs, set, requested, go, advance }: Props) {
 	const [facet, filterBy] = useState("");
 	const [episode, narrow] = useState(0);
 	const [status, say] = useState("");
+	const [available, markSaved] = useState(false);
+	useEffect(() => {
+		isPinned(data.boundary)
+			.then(markSaved)
+			.catch(() => say("Could not read offline status."));
+	}, [data.boundary]);
 	const graph = useMemo(() => indexGraph(data), [data]);
 	const focused = graph.items.get(active);
 
@@ -559,11 +568,14 @@ function Explore({ data, prefs, set, requested, go, advance }: Props) {
 								type="button"
 								onClick={() =>
 									pin(data)
-										.then(() => say(`Saved offline · ${code(data.boundary)}`))
+										.then(() => {
+											markSaved(true);
+											say(`Saved offline · ${code(data.boundary)}`);
+										})
 										.catch((e) => say(reason(e)))
 								}
 							>
-								Save episode offline
+								{available ? "Update offline copy" : "Save episode offline"}
 							</button>
 							<Menu title="Export">
 								{board && <small>Images use the row layout</small>}
@@ -684,7 +696,11 @@ function Explore({ data, prefs, set, requested, go, advance }: Props) {
 							)}
 							<div className={prefs.split ? "dual" : ""}>
 								{board ? (
-									<Horizontal {...timelineProps} items={graph.items} />
+									<Horizontal
+										position={position}
+										{...timelineProps}
+										items={graph.items}
+									/>
 								) : (
 									timeline && <Timeline {...timelineProps} />
 								)}

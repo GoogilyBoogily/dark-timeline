@@ -116,3 +116,7 @@ export async function load(n: number, signal: AbortSignal) {
 		throw Error("Snapshot boundary mismatch");
 	return data;
 }
+export async function isPinned(boundary: number) {
+	if (!window.caches || !(await caches.has(cacheName))) return false;
+	return !!(await (await caches.open(cacheName)).match(path(boundary)));
+}

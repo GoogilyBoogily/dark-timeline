@@ -821,3 +821,13 @@ label:has(input[type="checkbox"]) {
 .question button {
 	margin: 6px 0;
 }
+.question summary {
+	background: none;
+	padding: 0;
+	border: none;
+	width: 100%;
+	white-space: normal;
+}
+.kin {
+	min-inline-size: 0;
+}

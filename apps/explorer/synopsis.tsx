@@ -1,3 +1,4 @@
+import { GuideContext, PictureLink } from "./gallery.tsx";
 import { useState } from "react";
 import type { Snapshot } from "../../packages/schema/index.ts";
 import {
@@ -18,7 +19,27 @@ const sections = [
 ] as const;
 
 function BeforeYouWatch({ data, target }: { data: Snapshot; target: number }) {
+	const [review, showReview] = useState(false);
 	const notes = beforeEpisode(data.nodes, target);
+	const reminders = Object.values(notes ?? {});
+	const names = new Set(
+		reminders.flatMap((note) => note.detail.match(/[\p{L}]+/gu) ?? []),
+	);
+	const portraits = data.nodes.flatMap((item) => {
+		if (
+			item.kind !== "person" ||
+			item.reveal >= target ||
+			!names.has(item.label)
+		)
+			return [];
+		const illustrations = item.illustrations?.filter(
+			(image) => image.reveal < target,
+		);
+		return illustrations?.length ? [{ ...item, illustrations }] : [];
+	});
+	const citations = [...new Set(reminders.flatMap((note) => note.episodes))]
+		.filter((i) => i < target)
+		.sort((a, b) => b - a);
 	return (
 		<div className="recap-body briefing">
 			<div className="recap-index">
@@ -27,6 +48,16 @@ function BeforeYouWatch({ data, target }: { data: Snapshot; target: number }) {
 				{target > 1 && <p>Through {episodeCode(target - 1)} only</p>}
 				{data.boundary === episodeCount && (
 					<small>Series complete · Rewatch</small>
+				)}
+				{portraits.length > 0 && (
+					<details key={target} className="brief-cast">
+						<summary>Faces to remember ({portraits.length})</summary>
+						<GuideContext.Provider value={false}>
+							{portraits.map((item) => (
+								<PictureLink key={item.id} item={item} />
+							))}
+						</GuideContext.Provider>
+					</details>
 				)}
 			</div>
 			<div className="chapters">
@@ -53,6 +84,26 @@ function BeforeYouWatch({ data, target }: { data: Snapshot; target: number }) {
 							</section>
 						);
 					})
+				)}
+				{citations.length > 0 && (
+					<details
+						className="brief-sources"
+						onToggle={(e) => showReview(e.currentTarget.open)}
+					>
+						<summary>Review earlier episodes</summary>
+						{review &&
+							citations.map((i) => {
+								const recap = data.nodes.find(
+									(item) => item.kind === "episode" && item.reveal === i,
+								)?.synopsis;
+								return (
+									<div key={i}>
+										<small>{episodeCode(i)}</small>
+										{recap?.takeaway ?? "Recap unavailable"}
+									</div>
+								);
+							})}
+					</details>
 				)}
 			</div>
 		</div>
@@ -183,7 +234,7 @@ export function Synopsis({
 				)}
 			</div>
 			{preparing ? (
-				<BeforeYouWatch data={data} target={target} />
+				<BeforeYouWatch key={target} data={data} target={target} />
 			) : (
 				<div className="recap-body">
 					<div className="recap-index">

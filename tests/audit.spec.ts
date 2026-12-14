@@ -41,6 +41,11 @@ test("project path isolates the offline shell, settings and rollback", async ({
 	await page.getByRole("button", { name: "Timeline", exact: true }).click();
 	await expect(page.locator(".date-rail")).toBeVisible();
 	await expect(progress).toHaveValue("13");
+	await expect(page.getByText("Update offline copy")).toBeVisible();
+	await page.getByRole("button", { name: "People", exact: true }).click();
+	await page.getByRole("button", { name: "Family", exact: true }).click();
+	await expect(page.locator(".graph canvas").first()).toBeVisible();
+	await page.getByRole("button", { name: "Timeline", exact: true }).click();
 	await progress.selectOption("1");
 	await expect(page.locator(".date-rail")).toBeVisible();
 	await expect

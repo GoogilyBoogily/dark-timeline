@@ -6,6 +6,7 @@ import { useWidth } from "./layout.ts";
 import "./horizontal.css";
 
 type Props = {
+	position: React.MutableRefObject<string>;
 	nodes: Item[];
 	edges: Edge[];
 	items: Map<string, Item>;
@@ -30,9 +31,11 @@ function YearTrack({
 	go: (item: Item) => void;
 }) {
 	const { width, ref } = useWidth();
+	const counts = new Map<string, number>();
 	const first = new Map<string, Item>();
 	for (const item of events) {
 		const key = item.when?.start.slice(0, 4);
+		if (key) counts.set(key, (counts.get(key) ?? 0) + 1);
 		if (key && !first.has(key)) first.set(key, item);
 	}
 	const years = [...first.keys()];
@@ -79,7 +82,11 @@ function YearTrack({
 								key={key}
 								cx={measure(key)}
 								cy={53}
-								r={year === key ? 7 : 4}
+								r={
+									year === key
+										? 8
+										: Math.min(7, 2 + Math.sqrt(counts.get(key) ?? 0))
+								}
 								fill={key === year ? "#ffd066" : "#87aaa9"}
 							/>
 						))}
@@ -115,6 +122,7 @@ function YearTrack({
 								type="button"
 								key={key}
 								style={{ left }}
+								title={`${counts.get(key)} events in ${key}`}
 								aria-pressed={key === year}
 								onClick={() => {
 									const target = first.get(key);
@@ -132,6 +140,7 @@ function YearTrack({
 }
 
 export function Horizontal({
+	position,
 	nodes,
 	edges,
 	items,
@@ -185,11 +194,19 @@ export function Horizontal({
 		setAnchor(item.id);
 	}
 	useEffect(() => {
+		const previous = nodes.find((n) => n.id === position.current);
+		if (previous && width) {
+			visit(previous);
+			return;
+		}
 		if (rail.current) rail.current.scrollLeft = 0;
 		remember(0);
 		setAnchor("");
 		setRoute("");
-	}, [key]);
+	}, [key, width, zoom]);
+	useEffect(() => {
+		if (width) position.current = highlighted?.id ?? "";
+	}, [highlighted, width, position]);
 	useEffect(() => {
 		if (!active) return;
 		const button = rail.current?.querySelector<HTMLButtonElement>(
@@ -292,12 +309,23 @@ export function Horizontal({
 							{jump.direction} · {jump.edge.status}
 						</small>
 					</div>
-					<button type="button" onClick={() => follow(jump, jump.from)}>
-						<small>FROM · {dateLabel(jump.from)}</small>
+					<button
+						type="button"
+						aria-current={anchor === jump.from.id}
+						onClick={() => follow(jump, jump.from)}
+					>
+						<small>
+							FROM · {dateLabel(jump.from)}
+							{anchor === jump.to.id ? " · Return" : ""}
+						</small>
 						{jump.from.label}
 					</button>
 					<span aria-hidden="true">→</span>
-					<button type="button" onClick={() => follow(jump, jump.to)}>
+					<button
+						type="button"
+						aria-current={anchor === jump.to.id}
+						onClick={() => follow(jump, jump.to)}
+					>
 						<small>TO · {dateLabel(jump.to)}</small>
 						{jump.to.label}
 					</button>

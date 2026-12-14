@@ -665,3 +665,40 @@ test("family cards recenter the graph and the profile links to an unfiltered jou
 	await expect(page.locator("details.question[open]")).toHaveCount(1);
 	await expect(page.locator("details.question:not([open])")).toHaveCount(3);
 });
+
+test("rewatch faces and episode reminders use only earlier material", async ({
+	page,
+}) => {
+	const requests: string[] = [];
+	page.on("request", (r) => {
+		if (r.url().includes("/b/") || r.url().includes("dark.netflix.io"))
+			requests.push(r.url());
+	});
+	await page.goto("/");
+	await page.getByLabel("Last completed").selectOption("13");
+	const button = (name: string) =>
+		page.getByRole("button", { name, exact: true });
+	await button("Catch up").click();
+	await page.getByLabel("Episode to watch").selectOption("3");
+	await page.locator(".brief-cast summary").click();
+	const images = page.locator(".brief-cast img");
+	await expect(images.first()).toBeVisible();
+	const prior = new Set(
+		bundle(2).nodes.flatMap((n) => n.illustrations?.map((p) => p.src) ?? []),
+	);
+	for (const src of await images.evaluateAll((els) =>
+		els.map((img) => img.getAttribute("src")),
+	))
+		expect(prior.has(src ?? "")).toBe(true);
+	await page.locator(".brief-sources summary").click();
+	await expect(page.locator(".brief-sources")).not.toContainText("S1 · E03");
+	await expect(page.getByText(/Advance progress/)).toHaveCount(0);
+	await button("Episode").click();
+	await expect(page.getByLabel("Recap target")).toHaveValue("3");
+	expect(requests).toHaveLength(1);
+	await button("Before you watch").click();
+	await page.getByLabel("Episode to watch").selectOption("14");
+	await page.getByText(/Advance progress/).click();
+	await expect(page.getByLabel("Last completed")).toHaveValue("14");
+	await expect(page.getByLabel("Episode to watch")).toHaveValue("15");
+});

@@ -155,3 +155,21 @@
 		padding-top: 16px;
 	}
 }
+.brief-cast {
+	max-height: 55vh;
+	overflow: auto;
+}
+.brief-cast button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px;
+	margin-top: 6px;
+}
+.brief-sources > div {
+	margin: 12px 0;
+}
+.brief-sources small {
+	display: block;
+	color: var(--mint);
+}

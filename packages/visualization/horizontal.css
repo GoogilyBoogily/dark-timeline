@@ -194,3 +194,12 @@
 		flex: 1;
 	}
 }
+.jump-summary button[aria-current="true"] {
+	border-color: var(--mint);
+	background: var(--hover);
+}
+.date-rail:has(.entry[data-jump="true"])
+	.entry[data-jump="false"]:not(:focus-within, :hover) {
+	background: var(--surface);
+	color: var(--muted);
+}
