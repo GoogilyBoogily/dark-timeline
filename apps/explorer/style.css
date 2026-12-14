@@ -771,3 +771,53 @@ label:has(input[type="checkbox"]) {
 		flex: 1;
 	}
 }
+.kin,
+.profile,
+.question {
+	margin: 12px 0;
+	padding: 10px;
+	background: var(--surface);
+	border-radius: 8px;
+	border: 1px solid var(--line);
+}
+.kin > div {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	flex-wrap: wrap;
+	padding: 4px 0;
+}
+.kin small {
+	width: 7em;
+	color: var(--mint);
+	text-transform: capitalize;
+}
+.kin button,
+.profile button,
+.question button {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	text-align: left;
+	font-size: 14px;
+	padding: 6px;
+	white-space: normal;
+}
+.profile > .kin {
+	border: 0;
+	padding: 0;
+}
+.profile .kin small,
+.question small,
+.profile small {
+	display: block;
+	width: 100%;
+	margin-top: 8px;
+	color: var(--mint);
+}
+.question summary {
+	font-size: 17px;
+}
+.question button {
+	margin: 6px 0;
+}

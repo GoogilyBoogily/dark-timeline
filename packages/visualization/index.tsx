@@ -1,3 +1,4 @@
+import { relationship } from "../knowledge-graph/index.ts";
 import { useEffect, useRef, useState } from "react";
 import cytoscape from "cytoscape";
 import type { Item, Edge } from "../schema/index.ts";
@@ -11,6 +12,7 @@ type Props = {
 	active?: string;
 	preferred?: string;
 	editor?: boolean;
+	context?: (center: Item) => React.ReactNode;
 };
 
 const reciprocal = new Set([
@@ -21,24 +23,6 @@ const reciprocal = new Set([
 	"counterpart",
 	"copy",
 ]);
-function relationship(edge: Edge, center: string) {
-	const pair: Partial<Record<Edge["kind"], [string, string]>> = {
-		parent: ["child", "parent"],
-		cause: ["effect", "cause"],
-		information: ["informed by this", "source"],
-		contains: ["inside", "contains"],
-		at: ["location", "happened here"],
-		jump: ["arrival", "departure"],
-		appearance: ["participant", "appears here"],
-		involves: ["involved", "appears here"],
-		custody: ["held item", "holder"],
-		transfer: ["transferred item", "transferred by"],
-		before: ["later", "earlier"],
-		exists: ["setting", "occurs here"],
-		branch: ["branch", "origin"],
-	};
-	return pair[edge.kind]?.[edge.from === center ? 0 : 1] ?? edge.kind;
-}
 function neighborhood(
 	nodes: Item[],
 	edges: Edge[],
@@ -131,6 +115,7 @@ export function Network({
 	active,
 	preferred,
 	editor = false,
+	context,
 }: Props) {
 	const { ref, width } = useWidth();
 	const graph = useRef<cytoscape.Core | null>(null);
@@ -374,6 +359,7 @@ export function Network({
 					)}
 				</div>
 			)}
+			{!overview && center && context?.(center)}
 			{overview && !editor && (
 				<small className="graph-tip">
 					Drag to pan · Select a node to zoom in · Fit shows the whole network

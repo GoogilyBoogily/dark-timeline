@@ -1,3 +1,4 @@
+import { Questions, Relatives } from "./context.tsx";
 import { Navigation, useRecords } from "./navigation.tsx";
 import { Gallery, GuideContext, PictureLink } from "./gallery.tsx";
 import { Menu } from "./menu.tsx";
@@ -691,6 +692,18 @@ function Explore({ data, prefs, set, requested, go, advance }: Props) {
 									(nodes.length ? (
 										<Suspense fallback={<p role="status">Loading graph…</p>}>
 											<Network
+												context={
+													view === "Family"
+														? (person) => (
+																<Relatives
+																	person={person}
+																	edges={edges}
+																	graph={graph}
+																	pick={pick}
+																/>
+															)
+														: undefined
+												}
 												preferred={
 													facet || (view === "Journeys" ? subject : undefined)
 												}
@@ -705,7 +718,7 @@ function Explore({ data, prefs, set, requested, go, advance }: Props) {
 									))}
 							</div>
 							{network && (
-								<details key={view + "-links"} className="connections-table">
+								<details key={`${view}-links`} className="connections-table">
 									<summary>Connections table ({edges.length})</summary>
 									<table>
 										<thead>
@@ -752,6 +765,8 @@ function Explore({ data, prefs, set, requested, go, advance }: Props) {
 									year={year}
 									open={pick}
 								/>
+							) : rows.length && view === "Mysteries" ? (
+								<Questions rows={rows} graph={graph} pick={pick} />
 							) : rows.length ? (
 								network || timeline ? (
 									<details key={view} className="record-list">
@@ -771,6 +786,16 @@ function Explore({ data, prefs, set, requested, go, advance }: Props) {
 						</article>
 						{focused ? (
 							<Inspector
+								seeFamily={
+									view === "Family"
+										? undefined
+										: (id) => {
+												navigate("Family");
+												filterBy("");
+												narrow(0);
+												pick(id);
+											}
+								}
 								history={history}
 								allowed={allowed}
 								chooseYear={setYear}

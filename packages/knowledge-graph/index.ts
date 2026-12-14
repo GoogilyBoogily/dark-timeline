@@ -95,3 +95,28 @@ export function search(data: Snapshot, query: string) {
 			}
 	return hits;
 }
+
+export function relationship(edge: Edge, center: string) {
+	const pair: Partial<Record<Edge["kind"], [string, string]>> = {
+		identity: ["same identity", "same identity"],
+		kin: ["relative", "relative"],
+		knows: ["knows", "known by"],
+		wants: ["wants", "goal of"],
+		believes: ["believes", "belief of"],
+		explains: ["explains", "explained by"],
+		parent: ["child", "parent"],
+		cause: ["effect", "cause"],
+		information: ["informed by this", "source"],
+		contains: ["inside", "contains"],
+		at: ["location", "happened here"],
+		jump: ["arrival", "departure"],
+		appearance: ["participant", "appears here"],
+		involves: ["involved", "appears here"],
+		custody: ["held item", "holder"],
+		transfer: ["transferred item", "transferred by"],
+		before: ["later", "earlier"],
+		exists: ["setting", "occurs here"],
+		branch: ["branch", "origin"],
+	};
+	return pair[edge.kind]?.[edge.from === center ? 0 : 1] ?? edge.kind;
+}

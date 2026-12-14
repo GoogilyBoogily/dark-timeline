@@ -617,9 +617,9 @@ test("search shortcut, inspector history and recent records respect the current 
 	await expect(page.locator(".primary nav button")).toHaveCount(6);
 	await page.locator("[data-event]").first().click();
 	const heading = page.locator(".inspector h2");
-	const initial = await heading.innerText();
+	const initial = (await heading.textContent()) ?? "";
 	await page.locator(".connection button").first().click();
-	const linked = await heading.innerText();
+	const linked = (await heading.textContent()) ?? "";
 	expect(linked).not.toEqual(initial);
 	await page.getByText(/Previous record/).click();
 	await expect(heading).toHaveText(initial);
@@ -631,4 +631,37 @@ test("search shortcut, inspector history and recent records respect the current 
 	await progress.selectOption("1");
 	await expect(page.locator("article h1")).toHaveText("Search");
 	await expect(page.locator(".recent")).toHaveCount(0);
+});
+
+test("family cards recenter the graph and the profile links to an unfiltered journey", async ({
+	page,
+}) => {
+	await page.goto("/");
+	await page.getByLabel("Last completed").selectOption("13");
+	const button = (name: string) =>
+		page.getByRole("button", { name, exact: true });
+	await button("People").click();
+	await button("Family").click();
+	const link = page
+		.locator(".network .kin button")
+		.filter({ hasText: "Mikkel" })
+		.first();
+	await link.press("Enter");
+	await expect(page.locator(".inspector h2")).toHaveText("Mikkel");
+	await expect(
+		page.getByLabel("Center graph on").locator("option:checked"),
+	).toHaveText("Mikkel");
+	await expect(page.locator(".profile")).toContainText(
+		"Latest recorded appearance",
+	);
+	await button("See journey").click();
+	await expect(
+		page
+			.getByRole("combobox", { name: "Character", exact: true })
+			.locator("option:checked"),
+	).toHaveText("Mikkel");
+	await expect(page.locator("section .records").first()).toBeVisible();
+	await button("Mysteries").click();
+	await expect(page.locator("details.question[open]")).toHaveCount(1);
+	await expect(page.locator("details.question:not([open])")).toHaveCount(3);
 });

@@ -1,3 +1,4 @@
+import { Profile, answered } from "./context.tsx";
 import { Thumbnail, Artwork, PictureLink } from "./gallery.tsx";
 import { useState, useRef, useEffect } from "react";
 import type { Item, Settings } from "../../packages/schema/index.ts";
@@ -8,6 +9,7 @@ import {
 } from "../../packages/temporal-engine/index.ts";
 import {
 	type indexGraph,
+	relationship,
 	people,
 } from "../../packages/knowledge-graph/index.ts";
 export function Records({
@@ -61,6 +63,7 @@ type InspectorProps = {
 	set: (s: Settings) => void;
 	pick: (id: string, year?: number) => void;
 	close: () => void;
+	seeFamily?: (id: string) => void;
 	seeJourney: (id: string) => void;
 	allowed: (n: Item) => boolean;
 };
@@ -74,6 +77,7 @@ export function Inspector({
 	set,
 	pick,
 	close,
+	seeFamily,
 	seeJourney,
 	allowed,
 }: InspectorProps) {
@@ -260,14 +264,30 @@ export function Inspector({
 				</section>
 			)}
 			{people.includes(n.kind) && (
-				<button
-					type="button"
-					onClick={() => {
-						seeJourney(n.id);
-					}}
-				>
-					See journey
-				</button>
+				<>
+					<button
+						type="button"
+						onClick={() => {
+							seeJourney(n.id);
+						}}
+					>
+						See journey
+					</button>
+					{seeFamily &&
+						graph.related(n.id, [
+							"kin",
+							"sibling",
+							"partner",
+							"parent",
+							"identity",
+							"counterpart",
+						]).length > 0 && (
+							<button type="button" onClick={() => seeFamily(n.id)}>
+								See family
+							</button>
+						)}
+					<Profile person={n} graph={graph} pick={pick} />
+				</>
 			)}
 			{track.length > 0 && (
 				<div className="tools">
@@ -294,11 +314,7 @@ export function Inspector({
 			)}
 			{n.kind === "mystery" && (
 				<p>
-					{details.some(
-						(r) => r.edge.kind === "explains" && r.item.kind === "event",
-					)
-						? "An answer is available"
-						: "Open question"}
+					{answered(graph, n.id) ? "An answer is available" : "Open question"}
 				</p>
 			)}
 			{["object", "copy"].includes(n.kind) && (
@@ -321,7 +337,7 @@ export function Inspector({
 			{details.map(({ edge, item }) => (
 				<div className="connection" key={edge.id}>
 					<small>
-						{edge.from === active ? "→" : "←"} {edge.kind}{" "}
+						{relationship(edge, active)}{" "}
 						{edge.travelers?.map((id) => graph.items.get(id)?.label).join(", ")}{" "}
 						· {edge.status} · {code(edge.reveal)} ·{" "}
 						{edge.references.join(" · ")}
