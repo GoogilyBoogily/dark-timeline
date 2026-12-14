@@ -3,11 +3,36 @@ const prefix = `dt-shell:${scope.pathname}:`;
 const shell = `${prefix}dt-shell-v1`;
 const asset = (name) => new URL(name, scope).href;
 const index = asset("index.html");
+async function shellFile(url) {
+	const response = await fetch(url, { cache: "reload" });
+	if (!response.ok)
+		throw Error(`Shell request failed with HTTP ${response.status}`);
+	if ((await response.clone().arrayBuffer()).byteLength) return response;
+	// Some CDN responses are empty even with status 200. A full range requests the uncompressed representation.
+	const retry = await fetch(url, {
+		cache: "no-store",
+		headers: { Range: "bytes=0-" },
+	});
+	const bytes = await retry.arrayBuffer();
+	const size = bytes.byteLength;
+	if (
+		!size ||
+		(retry.status !== 200 &&
+			!(
+				retry.status === 206 &&
+				retry.headers.get("Content-Range") === `bytes 0-${size - 1}/${size}`
+			))
+	)
+		throw Error("Incomplete shell response");
+	const headers = new Headers(retry.headers);
+	for (const key of ["Content-Range", "Content-Encoding", "Content-Length"])
+		headers.delete(key);
+	return new Response(bytes, { headers });
+}
 self.addEventListener("install", (event) =>
 	event.waitUntil(
 		(async () => {
-			const page = await fetch(scope, { cache: "reload" });
-			if (!page.ok) throw Error("Cannot cache shell");
+			const page = await shellFile(scope.href);
 			const html = await page.clone().text();
 			const files = Array.from(
 				html.matchAll(/(?:href|src|name="offline-asset" content)="([^"]+)"/g),
@@ -15,11 +40,10 @@ self.addEventListener("install", (event) =>
 			).filter((url) => url.startsWith(asset("assets/")));
 			if (!files.length) throw Error("Missing viewer assets");
 			const cache = await caches.open(shell);
-			await cache.addAll([
-				...files,
-				asset("icon.svg"),
-				asset("manifest.webmanifest"),
-			]);
+			const urls = [...files, asset("icon.svg"), asset("manifest.webmanifest")];
+			await Promise.all(
+				urls.map(async (url) => cache.put(url, await shellFile(url))),
+			);
 			await cache.put(scope, page);
 			await self.skipWaiting();
 		})(),
@@ -53,12 +77,17 @@ self.addEventListener("fetch", (event) => {
 	)
 		return;
 	event.respondWith(
-		fetch(request).catch(async () => {
+		(async () => {
+			const key = isIndex ? scope : url;
 			const cache = await caches.open(shell);
-			return (
-				(await cache.match(isIndex ? scope : url, { ignoreVary: isAsset })) ??
-				Response.error()
-			);
-		}),
+			const saved = await cache.match(key, { ignoreVary: isAsset });
+			if (isAsset && saved) return saved;
+			try {
+				return await shellFile(request.url);
+			} catch (error) {
+				if (saved) return saved;
+				throw error;
+			}
+		})(),
 	);
 });

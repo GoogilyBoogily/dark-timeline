@@ -94,23 +94,47 @@ export function pin(data: Snapshot) {
 		}
 	});
 }
+async function readEpisode(url: string, signal: AbortSignal) {
+	const response = await fetch(url, { cache: "no-store", signal });
+	if (!response.ok)
+		throw Error(`Snapshot unavailable · HTTP ${response.status}`);
+	const text = await response.text();
+	if (text) return text;
+	const retry = await fetch(url, {
+		cache: "no-store",
+		signal,
+		headers: { Range: "bytes=0-" },
+	});
+	const bytes = await retry.arrayBuffer();
+	const size = bytes.byteLength;
+	if (
+		!size ||
+		(retry.status !== 200 &&
+			!(
+				retry.status === 206 &&
+				retry.headers.get("Content-Range") === `bytes 0-${size - 1}/${size}`
+			))
+	)
+		throw Error("Incomplete episode download. Reconnect and reload.");
+	return new TextDecoder().decode(bytes);
+}
 export async function load(n: number, signal: AbortSignal) {
 	const url = path(n);
-	let response: Response;
+	let text: string;
 	try {
-		response = await fetch(url, { cache: "no-store", signal });
+		text = await readEpisode(url, signal);
 	} catch (error) {
 		if (signal.aborted || !window.caches) throw error;
 		const saved = await (await caches.open(cacheName)).match(url);
-		if (!saved)
+		if (!saved) {
+			if (error instanceof Error && !(error instanceof TypeError)) throw error;
 			throw Error("Offline. This episode has not been saved.", {
 				cause: error,
 			});
-		response = saved;
+		}
+		text = await saved.text();
 	}
-	if (!response.ok)
-		throw Error(`Snapshot unavailable · HTTP ${response.status}`);
-	const data = snapshot.parse(await response.json());
+	const data = snapshot.parse(JSON.parse(text));
 	if (
 		data.boundary !== n ||
 		data.nodes.some((item) => item.reveal > n) ||
