@@ -37,11 +37,27 @@ import {
 	photosEnabled,
 } from "./storage";
 import "./style.css";
+const worker = import.meta.env.PROD && navigator.serviceWorker;
+const installing = worker
+	? worker
+			.register(new URL("sw.js", base))
+			.then((registration) => registration && worker.ready)
+			.catch((error) => console.warn("Offline shell unavailable", error))
+	: undefined;
 const Network = lazy(async () => {
+	// An empty first import stays in the browser's module map until reload.
+	if (worker && !worker.controller)
+		await Promise.race([
+			installing,
+			new Promise((resolve) => setTimeout(resolve, 3000)),
+		]);
 	try {
-		return {
-			default: (await import("../../packages/visualization/index.tsx")).Network,
-		};
+		const { Network: component } = await import(
+			"../../packages/visualization/index.tsx"
+		);
+		if (typeof component !== "function")
+			throw Error("Missing Network export in graph module");
+		return { default: component };
 	} catch (error) {
 		console.error(
 			"Could not load the graph module. Reconnect and reload.",
@@ -877,7 +893,3 @@ function Explore({ data, prefs, set, requested, go, advance }: Props) {
 const root = document.getElementById("root");
 if (!root) throw Error("Missing mount point");
 createRoot(root).render(<App />);
-if (import.meta.env.PROD && navigator.serviceWorker)
-	navigator.serviceWorker
-		.register(new URL("sw.js", base))
-		.catch(() => console.warn("Offline shell unavailable"));

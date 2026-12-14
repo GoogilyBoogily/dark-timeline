@@ -1,10 +1,18 @@
 # Verification record
 
+## Full-series browser coverage
+
+Playwright exercises every episode at 320 and 1280 CSS pixels in isolated browser contexts. The 52 cases check all six sections, each newly revealed jump in both directions, event selection, bookmarks, episode and season recaps, gallery sources, comparisons, graph rendering, conditional navigation and rollback. The gallery checks use simulated Netflix responses. These tests verify the available image set at each boundary. They do not add coverage to the portrait collection.
+
+For a separate recovery check, a local server returned an empty HTTP 200 for every episode and the graph module, then a complete 206 for a full-range retry. Chrome opened all 26 timelines and recaps and returned to Episode 0. Chrome and Firefox both rendered Explore under these conditions.
+
+## Earlier six-section release
+
 Local run with Node 24 and Chrome on macOS.
 
 - Biome lint, TypeScript checking, Vite builds for both apps, and the Docker Compose image build passed.
 - Vitest passed 40 tests. All nine original harness tests passed. Playwright passed 30 tests in 56.0 seconds.
-- For the 26 consecutive selections in the last Chrome run, elapsed time from selection to expected table row count ranged from 48 to 275 ms. Import of a synthetic 1,000-node, 999-edge editor graph through the table and two animation frames took 356 ms. These are single-run timings. They do not measure sustained frame rate or establish a performance guarantee.
+- For the 26 consecutive selections in that Chrome run, elapsed time from selection to expected table row count ranged from 48 to 275 ms. Import of a synthetic 1,000-node, 999-edge editor graph through the table and two animation frames took 356 ms. These are single-run timings. They do not measure sustained frame rate or establish a performance guarantee.
 - The viewer entry was 390.83 kB uncompressed, 123.96 kB gzip. The separate graph chunk was 447.08 kB uncompressed, 141.88 kB gzip. Offline installation downloads both. Vite warned about the editor bundle at 1,549.91 kB uncompressed, 333.35 kB gzip.
 - All boundaries received structural and export checks. The browser test inspected requests, saved cache paths, the family connections table, visible search rows and downloaded JSON, SVG and PNG files. The PNG assertion checks signature and rendered dimensions. CSV and GraphML content checks run in Vitest.
 - Independent reviews used the standalone Claude client. The reported model was claude-opus-5-5 for architecture, code and episode review. Research review used episode summaries and reviewer recall. Dates alone did not justify moving disclosures between episodes. Recap checks supported retaining several apparent outliers. Corrections included a duplicate travel edge, ambiguous traveler attribution and an early object disclosure.

@@ -459,6 +459,31 @@ test.describe("incomplete offline installation", () => {
 		await progress.selectOption("0");
 		await expect(page.locator("h1")).toContainText("leave off");
 	});
+	test("Explore stays usable if a successful module response has no export", async ({
+		page,
+	}) => {
+		const errors: string[] = [];
+		page.on("pageerror", (error) => errors.push(error.name));
+		await page.route("**/assets/visualization-*.js", (route) =>
+			route.fulfill({
+				status: 200,
+				contentType: "application/javascript",
+				body: "",
+			}),
+		);
+		await page.goto("/");
+		const progress = page.getByLabel("Last completed");
+		await progress.selectOption("13");
+		await page.getByRole("button", { name: "Explore", exact: true }).click();
+		await expect(page.getByRole("alert")).toContainText("Graph unavailable");
+		await page.locator(".connections-table summary").click();
+		await expect(
+			page.locator(".connections-table button").first(),
+		).toBeVisible();
+		await progress.selectOption("0");
+		await expect(page.locator(".welcome")).toBeVisible();
+		expect(errors).toEqual([]);
+	});
 });
 
 test("disabling remembered progress preserves other open tabs and explicitly saved episodes", async ({
@@ -487,4 +512,51 @@ test("disabling remembered progress preserves other open tabs and explicitly sav
 	await expect(second.getByLabel("Last completed")).toHaveValue("0");
 	await second.getByLabel("Last completed").selectOption("2");
 	await expect(second.getByText("Update offline copy")).toBeVisible();
+});
+
+test("empty graph and episode downloads recover on the project path", async ({
+	page,
+	context,
+}) => {
+	const root = "http://127.0.0.1:4275/dark-timeline/";
+	const retries: string[] = [];
+	await context.route(
+		/\/(?:assets\/visualization-[\w-]+\.js|b\/3\.json)$/,
+		async (route) => {
+			const request = route.request();
+			const graph = request.url().endsWith(".js");
+			const contentType = graph ? "application/javascript" : "application/json";
+			if (request.headers().range !== "bytes=0-") {
+				await route.fulfill({ status: 200, contentType, body: "" });
+				return;
+			}
+			retries.push(graph ? "graph" : "episode");
+			const response = await route.fetch({
+				headers: { ...request.headers(), range: "bytes=0-" },
+			});
+			const body = await response.body();
+			await route.fulfill({
+				status: 206,
+				contentType,
+				headers: {
+					"Content-Range": `bytes 0-${body.length - 1}/${body.length}`,
+				},
+				body,
+			});
+		},
+	);
+	await page.goto(root);
+
+	await page.getByLabel("Last completed").selectOption("3");
+	await page.getByRole("button", { name: "Explore", exact: true }).click();
+	await expect(page.locator(".graph canvas").first()).toBeVisible();
+	expect(retries.sort()).toEqual(["episode", "graph"]);
+	await context.unrouteAll({ behavior: "wait" });
+	await page.getByText("Save episode offline").click();
+	await expect(page.getByText(/Saved offline/)).toBeVisible();
+	await context.setOffline(true);
+	await page.reload();
+	await page.getByLabel("Last completed").selectOption("3");
+	await page.getByRole("button", { name: "Explore", exact: true }).click();
+	await expect(page.locator(".graph canvas").first()).toBeVisible();
 });
