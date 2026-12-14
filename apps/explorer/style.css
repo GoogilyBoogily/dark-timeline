@@ -711,3 +711,12 @@ label:has(input[type="checkbox"]) {
 		scrollbar-color: var(--control-line) var(--surface);
 	}
 }
+.effects button:not(:last-child) {
+	display: block;
+	text-align: left;
+	width: 100%;
+}
+.effects small {
+	display: block;
+	color: var(--mint);
+}

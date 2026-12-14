@@ -57,6 +57,9 @@ export function project(data: Archive, limit: number, key: string) {
 			kind: e.kind,
 			from: publicId(e.from),
 			to: publicId(e.to),
+			portraitYear: artwork.get(e.to)?.some((p) => p.year === e.portraitYear)
+				? e.portraitYear
+				: undefined,
 			travelers: e.travelers?.map(publicId),
 			order:
 				e.kind === "experience"

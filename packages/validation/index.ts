@@ -32,6 +32,11 @@ export function validate(input: unknown): Archive {
 			}
 		}
 		if ("from" in item) {
+			if (
+				item.portraitYear !== undefined &&
+				(item.kind !== "appearance" || nodes.get(item.from)?.kind !== "event")
+			)
+				throw Error("Portrait requires an event appearance");
 			if (["experience", "step"].includes(item.kind) && !item.order)
 				throw Error("Missing sequence order");
 			if ((item.kind === "jump") !== !!item.travelers)

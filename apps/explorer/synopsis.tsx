@@ -88,9 +88,13 @@ export function Synopsis({ data }: { data: Snapshot }) {
 	function changeTarget(value: number) {
 		if (preparing) {
 			setTarget(value);
+			select(Math.min(value, data.boundary));
 			return;
 		}
-		select(scope === "episode" ? value : seasonEnd(value, data.boundary));
+		const chosen =
+			scope === "episode" ? value : seasonEnd(value, data.boundary);
+		select(chosen);
+		setTarget(chosen);
 	}
 	return (
 		<article className="synopsis">

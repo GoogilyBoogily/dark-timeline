@@ -153,6 +153,7 @@ const node = z.strictObject({
 const edge = z.strictObject({
 	...base,
 	from: id,
+	portraitYear: z.int().min(1000).max(9999).optional(),
 	travelers: z.array(id).min(1).optional(),
 	to: id,
 	kind: z.enum(relations),
@@ -272,6 +273,11 @@ export const snapshot = z
 					e.reveal <= data.boundary &&
 					ids.has(e.from) &&
 					ids.has(e.to) &&
+					(e.portraitYear === undefined ||
+						(e.kind === "appearance" &&
+							data.nodes
+								.find((n) => n.id === e.to)
+								?.illustrations?.some((p) => p.year === e.portraitYear))) &&
 					(e.kind === "jump"
 						? !!e.travelers?.every((id) => ids.has(id))
 						: e.travelers === undefined),
@@ -288,4 +294,5 @@ export const settings = z.strictObject({
 	compressed: z.boolean(),
 	split: z.boolean(),
 });
+export const backup = settings.extend({ photos: z.boolean().optional() });
 export type Settings = z.infer<typeof settings>;

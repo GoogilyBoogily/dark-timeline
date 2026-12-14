@@ -9,7 +9,7 @@ import { episodeCode as code } from "../../packages/temporal-engine/episodes.ts"
 import { useEffect, useState, useRef, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import {
-	settings,
+	backup,
 	type Settings,
 	type Snapshot,
 } from "../../packages/schema/index.ts";
@@ -61,8 +61,8 @@ function App() {
 			);
 		}
 	}
-	const [prefs, set] = useState(saved ?? initial);
-	const [persist, remember] = useState(!!saved);
+	const [prefs, update] = useState(saved ?? initial);
+	const [persist, setPersistence] = useState(!!saved);
 	const [message, notify] = useState("");
 	const [snapshot, show] = useState<Snapshot>();
 	const limit = prefs.boundary;
@@ -74,14 +74,56 @@ function App() {
 		notify("");
 		set(next);
 	}
-	useEffect(() => {
+	function set(next: Settings, save = persist) {
 		try {
-			if (persist) localStorage.setItem(key, JSON.stringify(prefs));
-			else localStorage.removeItem(key);
+			if (save) {
+				const latest = restore();
+				if (
+					latest &&
+					latest.boundary < limit &&
+					next.boundary > latest.boundary
+				) {
+					update(latest);
+					notify(
+						"Progress changed in another tab. Review the selected episode.",
+					);
+					return;
+				}
+				localStorage.setItem(key, JSON.stringify(next));
+			} else if (persist) localStorage.removeItem(key);
 		} catch {
 			notify("Storage unavailable. Preferences could not be saved.");
 		}
-	}, [prefs, persist]);
+		update(next);
+		setPersistence(save);
+	}
+	useEffect(() => {
+		function reconcile(event?: StorageEvent) {
+			if (event && event.key !== key && event.key !== null) return;
+			const latest = restore();
+			if (!latest) {
+				if (persist) {
+					setPersistence(false);
+					update(initial);
+					show(undefined);
+				}
+				return;
+			}
+			if (latest.boundary > limit) return;
+			if (latest.boundary < limit) show(undefined);
+			update(latest);
+			setPersistence(true);
+		}
+		const resume = () => {
+			if (document.visibilityState === "visible" && persist) reconcile();
+		};
+		window.addEventListener("storage", reconcile);
+		document.addEventListener("visibilitychange", resume);
+		return () => {
+			window.removeEventListener("storage", reconcile);
+			document.removeEventListener("visibilitychange", resume);
+		};
+	}, [limit, persist]);
 	useEffect(() => {
 		const cancel = new AbortController();
 		if (limit)
@@ -100,12 +142,13 @@ function App() {
 	}, [limit]);
 	async function importPrefs(file: File) {
 		try {
-			const next = settings.parse(JSON.parse(await file.text()));
+			const { photos, ...next } = backup.parse(JSON.parse(await file.text()));
 			if (
 				next.boundary > limit &&
 				!confirm(`Change progress to ${code(next.boundary)}?`)
 			)
 				return;
+			if (photos !== undefined) changePhotos(photos);
 			if (next.boundary === limit) set(next);
 			else change(next);
 		} catch {
@@ -152,14 +195,17 @@ function App() {
 						<input
 							type="checkbox"
 							checked={persist}
-							onChange={(e) => remember(e.target.checked)}
+							onChange={(e) => set(prefs, e.target.checked)}
 						/>{" "}
 						Remember on this device
 					</label>
 					<button
 						type="button"
 						onClick={() =>
-							download(new Blob([JSON.stringify(prefs)]), "preferences.json")
+							download(
+								new Blob([JSON.stringify({ ...prefs, photos: onlineImages })]),
+								"preferences.json",
+							)
 						}
 					>
 						Save settings & bookmarks
@@ -699,6 +745,7 @@ function Explore({ data, prefs, set }: Props) {
 						</article>
 						{focused ? (
 							<Inspector
+								allowed={allowed}
 								chooseYear={setYear}
 								item={focused}
 								year={year}
@@ -709,6 +756,10 @@ function Explore({ data, prefs, set }: Props) {
 								pick={pick}
 								seeJourney={(id) => {
 									choose(id);
+									compare("");
+									find("");
+									filterBy("");
+									narrow(0);
 									navigate("Journeys");
 								}}
 							/>

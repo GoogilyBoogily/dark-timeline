@@ -17,7 +17,7 @@ export function Records({
 }: {
 	items: Item[];
 	active: string;
-	pick: (id: string) => void;
+	pick: (id: string, year?: number) => void;
 }) {
 	return (
 		<table className="records">
@@ -57,9 +57,10 @@ type InspectorProps = {
 	graph: ReturnType<typeof indexGraph>;
 	prefs: Settings;
 	set: (s: Settings) => void;
-	pick: (id: string) => void;
+	pick: (id: string, year?: number) => void;
 	close: () => void;
 	seeJourney: (id: string) => void;
+	allowed: (n: Item) => boolean;
 };
 export function Inspector({
 	item: n,
@@ -71,12 +72,23 @@ export function Inspector({
 	pick,
 	close,
 	seeJourney,
+	allowed,
 }: InspectorProps) {
 	const active = n.id;
 	const marked = prefs.bookmarks.includes(active);
 	const [track, play] = useState<string[]>([]);
 	const [step, move] = useState(0);
 	const direction = useRef(1);
+	const [trail, trace] = useState<string[]>([]);
+	const tracing = trail.at(-1) === active;
+	const effects = graph
+		.related(active, ["cause", "information", "loop"], true)
+		.filter((r) => allowed(r.item));
+	function follow(path: string[]) {
+		trace(path);
+		pick(path[path.length - 1]);
+	}
+
 	function start(ids: string[]) {
 		direction.current = 1;
 		if (!ids.length) return;
@@ -86,7 +98,8 @@ export function Inspector({
 	}
 	useEffect(() => {
 		if (track.length && track[step] !== active) play([]);
-	}, [active, track, step]);
+		if (trail.length && !tracing) trace([]);
+	}, [active, track, step, trail, tracing]);
 	const panel = useRef<HTMLElement>(null);
 	useEffect(() => {
 		const current = panel.current;
@@ -141,7 +154,15 @@ export function Inspector({
 			{pictured.length > 0 && (
 				<div className="event-pictures">
 					{pictured.map((item) => (
-						<PictureLink key={item.id} item={item} />
+						<PictureLink
+							key={item.id}
+							item={item}
+							initialYear={
+								related.find(
+									(r) => r.item.id === item.id && r.edge.kind === "appearance",
+								)?.edge.portraitYear
+							}
+						/>
 					))}
 				</div>
 			)}
@@ -179,17 +200,60 @@ export function Inspector({
 					Start tour
 				</button>
 			)}
-			{n.kind === "event" && (
+			{effects.length > 0 && !tracing && (
 				<button
 					type="button"
-					onClick={() =>
-						start([
-							...graph.reachable(active, ["cause", "information", "loop"]),
-						])
-					}
+					onClick={() => {
+						play([]);
+						trace([active]);
+					}}
 				>
 					Trace effects
 				</button>
+			)}
+			{tracing && (
+				<section className="effects">
+					<h3>Cause and effect</h3>
+					{trail.slice(0, -1).map((id, i) => (
+						<button
+							key={id}
+							type="button"
+							onClick={() => follow(trail.slice(0, i + 1))}
+						>
+							↶ {graph.items.get(id)?.label}
+						</button>
+					))}
+					{!effects.length && <p>No further recorded effects in this view.</p>}
+					{effects.map(({ edge, item }) => {
+						const loop = trail.indexOf(item.id);
+						return (
+							<button
+								key={edge.id}
+								type="button"
+								onClick={() =>
+									follow(
+										loop < 0 ? [...trail, item.id] : trail.slice(0, loop + 1),
+									)
+								}
+							>
+								<small>
+									{loop >= 0
+										? "Cycle · return"
+										: edge.kind === "information"
+											? "Informs"
+											: edge.kind === "loop"
+												? "Loop"
+												: "Leads to"}{" "}
+									· {edge.status} · {code(edge.reveal)}
+								</small>
+								{item.label}
+							</button>
+						);
+					})}
+					<button type="button" onClick={() => trace([])}>
+						End trace
+					</button>
+				</section>
 			)}
 			{people.includes(n.kind) && (
 				<button
@@ -258,8 +322,11 @@ export function Inspector({
 						· {edge.status} · {code(edge.reveal)} ·{" "}
 						{edge.references.join(" · ")}
 					</small>
-					<button type="button" onClick={() => pick(item.id)}>
-						<Thumbnail item={item} />
+					<button
+						type="button"
+						onClick={() => pick(item.id, edge.portraitYear)}
+					>
+						<Thumbnail item={item} year={edge.portraitYear} />
 						{item.label}
 					</button>
 				</div>

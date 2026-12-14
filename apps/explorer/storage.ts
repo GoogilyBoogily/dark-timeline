@@ -78,10 +78,17 @@ export function pin(data: Snapshot) {
 				),
 			),
 		]);
-		await (await caches.open(cacheName)).put(
-			path(data.boundary),
-			new Response(JSON.stringify(data)),
-		);
+		const cache = await caches.open(cacheName);
+		function outdated() {
+			const current = restore();
+			return current && current.boundary < data.boundary;
+		}
+		if (outdated()) throw Error("Progress changed. Select the episode again.");
+		await cache.put(path(data.boundary), new Response(JSON.stringify(data)));
+		if (outdated()) {
+			await cache.delete(path(data.boundary));
+			throw Error("Saved episode removed after rollback.");
+		}
 	});
 }
 export async function load(n: number, signal: AbortSignal) {

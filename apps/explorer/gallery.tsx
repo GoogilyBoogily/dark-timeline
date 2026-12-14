@@ -162,13 +162,15 @@ function PictureViewer({
 
 export function PictureLink({
 	item,
+	initialYear,
 	selection,
 }: {
 	item: Item;
+	initialYear?: number;
 	selection?: Omit<Selection, "item">;
 }) {
 	const [open, setOpen] = useState(false);
-	const [localYear, setLocalYear] = useState<number>();
+	const [localYear, setLocalYear] = useState<number | undefined>(initialYear);
 	const { year, choose } = selection ?? {
 		year: localYear,
 		choose: setLocalYear,

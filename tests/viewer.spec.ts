@@ -556,3 +556,42 @@ test("old offline data never substitutes a target recap for missing prior contex
 	await expect(page.locator(".briefing")).toContainText("no briefing");
 	await expect(page.locator(".chapters h2")).toHaveCount(0);
 });
+
+test("a second tab cannot undo a progress rollback with a preference change", async ({
+	page,
+	context,
+}) => {
+	await page.goto("/");
+	const progress = page.getByLabel("Last completed");
+	await progress.selectOption("13");
+	await page.getByText("Preferences", { exact: true }).click();
+	await page.getByLabel("Remember on this device").check();
+	await page.getByLabel(/Show Netflix/).uncheck();
+	const download = page.waitForEvent("download");
+	await page.getByText("Save settings & bookmarks").click();
+	expect(
+		JSON.parse(readFileSync(await (await download).path(), "utf8")).photos,
+	).toBe(false);
+	await page.getByText("Preferences", { exact: true }).click();
+	const second = await context.newPage();
+	await second.goto("/");
+	await expect(second.getByLabel("Last completed")).toHaveValue("13");
+	await second.getByLabel("Last completed").selectOption("2");
+	await expect(progress).toHaveValue("2");
+	await page.getByLabel("Split screen").check();
+	await second.reload();
+	await expect(second.getByLabel("Last completed")).toHaveValue("2");
+});
+test("event pictures open at the recorded appearance", async ({ page }) => {
+	await page.goto("/");
+	await page.getByLabel("Last completed").selectOption("13");
+	const event = bundle(13).nodes.find(
+		(n) => n.label === "Ines looks after Mikkel",
+	);
+	await page.locator(`[data-event="${event?.id}"]`).click();
+	await page
+		.locator(".event-pictures button")
+		.filter({ hasText: "Ines" })
+		.click();
+	await expect(page.locator("dialog h2")).toContainText("1986");
+});
